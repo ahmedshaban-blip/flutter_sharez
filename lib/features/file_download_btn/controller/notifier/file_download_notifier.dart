@@ -10,7 +10,7 @@ import 'package:flutter_sharez/features/file_download_btn/state/file_download_st
 
 import 'package:flutter_sharez/features/file_download_btn/controller/chunked_transfer_manager.dart';
 import 'package:flutter_sharez/data/model/download_item.dart';
-import 'package:flutter_sharez/features/downloads/controller/download_history_pod.dart';
+import 'package:flutter_sharez/features/downloads/controller/download_history_cubit_pod.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:platform_info/platform_info.dart' as pinfo;
@@ -100,7 +100,7 @@ class FileDownloaderNotifier extends AsyncNotifier<DownloadState> {
           if (success) {
             talker.info("Transfer completed. SHA-256: $hash");
             final savePath = await getSavePath();
-            ref.read(downloadHistoryPod.notifier).addDownload(
+            ref.read(downloadHistoryCubitProvider).addDownload(
                   DownloadItem(
                     name: arg.file.name,
                     size: arg.file.size,

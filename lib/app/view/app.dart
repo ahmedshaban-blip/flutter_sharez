@@ -10,6 +10,10 @@ import 'package:flutter_sharez/core/router/router_pod.dart';
 import 'package:flutter_sharez/core/theme/app_theme.dart';
 import 'package:flutter_sharez/core/theme/theme_cubit.dart';
 import 'package:flutter_sharez/core/theme/theme_cubit_pod.dart';
+import 'package:flutter_sharez/features/downloads/controller/download_history_cubit.dart';
+import 'package:flutter_sharez/features/downloads/controller/download_history_cubit_pod.dart';
+import 'package:flutter_sharez/features/send/controller/transfer_log_cubit.dart';
+import 'package:flutter_sharez/features/send/controller/transfer_log_cubit_pod.dart';
 import 'package:flutter_sharez/features/settings/controller/settings_cubit.dart';
 import 'package:flutter_sharez/features/settings/controller/settings_cubit_pod.dart';
 import 'package:flutter_sharez/i18n/strings.g.dart';
@@ -114,6 +118,12 @@ class _AppState extends ConsumerState<App> with GlobalHelper {
             value: ref.watch(settingsCubitProvider),
           ),
           BlocProvider<ThemeCubit>.value(value: themeCubit),
+          BlocProvider<DownloadHistoryCubit>.value(
+            value: ref.watch(downloadHistoryCubitProvider),
+          ),
+          BlocProvider<TransferLogCubit>.value(
+            value: ref.watch(transferLogCubitProvider),
+          ),
         ],
         child: AppWrapper(
           currentTheme: themeMode,

@@ -1,4 +1,4 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// One line in the transfer log: what was asked for, what came back and how
 /// many bytes went out.
@@ -47,19 +47,14 @@ class TransferSession {
       );
 }
 
-final transferLogPod =
-    NotifierProvider<TransferLogNotifier, TransferSession>(
-        TransferLogNotifier.new);
-
 /// In memory only: a log of the running session, not history.
-class TransferLogNotifier extends Notifier<TransferSession> {
+class TransferLogCubit extends Cubit<TransferSession> {
+  TransferLogCubit() : super(const TransferSession());
+
   static const int maxEntries = 50;
 
-  @override
-  TransferSession build() => const TransferSession();
-
   void start(DateTime at) {
-    state = TransferSession(startedAt: at);
+    emit(TransferSession(startedAt: at));
   }
 
   void record({
@@ -76,11 +71,10 @@ class TransferLogNotifier extends Notifier<TransferSession> {
       status: status,
       bytes: bytes,
     );
-    final entries = [entry, ...state.entries].take(maxEntries).toList();
-    state = state.copyWith(entries: entries);
+    emit(state.copyWith(entries: [entry, ...state.entries].take(maxEntries).toList()));
   }
 
   void reset() {
-    state = const TransferSession();
+    emit(const TransferSession());
   }
 }

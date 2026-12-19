@@ -1,8 +1,9 @@
 import 'package:file_sizes/file_sizes.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sharez/core/theme/quvlox_palette.dart';
-import 'package:flutter_sharez/features/send/controller/transfer_log_pod.dart';
+import 'package:flutter_sharez/features/send/controller/transfer_log_cubit.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// What this portal has served since it came up.
@@ -18,7 +19,7 @@ class SessionSummaryCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final session = ref.watch(transferLogPod);
+    final session = context.watch<TransferLogCubit>().state;
     final palette = QuvloxPalette.of(context);
     final theme = ShadTheme.of(context);
 

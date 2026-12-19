@@ -5,7 +5,8 @@ import 'package:file_sizes/file_sizes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sharez/data/model/download_item.dart';
-import 'package:flutter_sharez/features/downloads/controller/download_history_pod.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_sharez/features/downloads/controller/download_history_cubit.dart';
 import 'package:flutter_sharez/shared/helper/global_helper.dart';
 import 'package:flutter_sharez/translation_pod.dart';
 import 'package:open_filex/open_filex.dart';
@@ -48,7 +49,7 @@ class _DownloadsPageState extends ConsumerState<DownloadsPage>
   @override
   Widget build(BuildContext context) {
     final t = ref.watch(translationsPod);
-    final history = ref.watch(downloadHistoryPod);
+    final history = context.watch<DownloadHistoryCubit>().state;
     final theme = ShadTheme.of(context);
 
     return Scaffold(
@@ -69,8 +70,8 @@ class _DownloadsPageState extends ConsumerState<DownloadsPage>
           if (_isSelectionMode) ...[
             IconButton(
               onPressed: () {
-                ref
-                    .read(downloadHistoryPod.notifier)
+                context
+                    .read<DownloadHistoryCubit>()
                     .deleteMultiple(_selectedItems.toList());
                 _clearSelection();
               },
@@ -81,7 +82,7 @@ class _DownloadsPageState extends ConsumerState<DownloadsPage>
               builder: (context) => const Text("Clear History"),
               child: ShadButton.ghost(
                 onPressed: () {
-                  ref.read(downloadHistoryPod.notifier).clearHistory();
+                  context.read<DownloadHistoryCubit>().clearHistory();
                 },
                 child: const Icon(LucideIcons.trash2, size: 20),
               ),

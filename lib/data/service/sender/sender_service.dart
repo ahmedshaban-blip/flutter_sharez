@@ -14,7 +14,7 @@ import 'package:flutter_sharez/data/model/sender_model.dart';
 import 'package:flutter_sharez/data/model/server_info.dart';
 import 'package:flutter_sharez/data/service/sender/sender_service_pod.dart';
 import 'package:flutter_sharez/data/service/sender/transfer_progress_pod.dart';
-import 'package:flutter_sharez/features/send/controller/transfer_log_pod.dart';
+import 'package:flutter_sharez/features/send/controller/transfer_log_cubit_pod.dart';
 import 'package:flutter_sharez/shared/exception/base_exception.dart';
 import 'package:flutter_sharez/shared/helper/file_list_html_render.dart';
 import 'package:flutter_sharez/shared/helper/network_helper.dart';
@@ -196,7 +196,7 @@ class SenderService {
 
         // Support for HEAD requests (often used to check file size before download).
         if (request.method == 'HEAD') {
-          ref.read(transferLogPod.notifier).record(
+          ref.read(transferLogCubitProvider).record(
                 method: 'HEAD',
                 file: currentFile.name,
                 status: 200,
@@ -221,7 +221,7 @@ class SenderService {
 
           // Full file download
           if (range.start == 0 && range.end == null) {
-            ref.read(transferLogPod.notifier).record(
+            ref.read(transferLogCubitProvider).record(
                   method: 'GET',
                   file: currentFile.name,
                   status: 200,
@@ -250,7 +250,7 @@ class SenderService {
                   headers: {'Content-Range': 'bytes */$fileSize'});
             }
 
-            ref.read(transferLogPod.notifier).record(
+            ref.read(transferLogCubitProvider).record(
                   method: 'GET',
                   file: currentFile.name,
                   status: 206,
