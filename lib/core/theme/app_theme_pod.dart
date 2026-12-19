@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_sharez/core/theme/quvlox_palette.dart';
+import 'package:flutter_sharez/core/theme/quvlox_shad_scheme.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// The 13 accents, all inside the Quvlox families.
@@ -82,14 +83,12 @@ class ThemeAccentState {
     );
   }
 
-  /// shadcn components keep the neutral slate surfaces; the Quvlox identity
-  /// lives in the Material theme and in [QuvloxPalette].
+  /// shadcn components sit on the Quvlox surfaces too, with the active accent
+  /// as their primary, so no screen falls back to the neutral slate defaults.
   ShadThemeData getShadTheme(Brightness brightness) {
     return ShadThemeData(
       brightness: brightness,
-      colorScheme: brightness == Brightness.dark
-          ? ShadSlateColorScheme.dark()
-          : ShadSlateColorScheme.light(),
+      colorScheme: quvloxShadScheme(brightness, activeColor),
     );
   }
 

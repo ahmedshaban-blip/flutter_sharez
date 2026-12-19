@@ -215,7 +215,7 @@ class SettingsPage extends ConsumerWidget {
 
   Widget _buildSectionHeader(BuildContext context, String title) {
     return Padding(
-      padding: const EdgeInsets.only(left: 4),
+      padding: const EdgeInsetsDirectional.only(start: 4),
       child: Text(
         title.toUpperCase(),
         style: ShadTheme.of(context).textTheme.small.copyWith(

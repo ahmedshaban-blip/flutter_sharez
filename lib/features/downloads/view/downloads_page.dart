@@ -119,7 +119,7 @@ class _DownloadsPageState extends ConsumerState<DownloadsPage>
                       children: [
                         if (_isSelectionMode)
                           Padding(
-                            padding: const EdgeInsets.only(right: 12.0),
+                            padding: const EdgeInsetsDirectional.only(end: 12.0),
                             child: Icon(
                               isSelected
                                   ? Icons.check_circle

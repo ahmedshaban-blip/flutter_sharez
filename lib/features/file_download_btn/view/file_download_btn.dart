@@ -35,7 +35,7 @@ class _FileDownloadBtnState extends ConsumerState<FileDownloadBtn> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Padding(
-                    padding: EdgeInsets.only(right: 8),
+                    padding: EdgeInsetsDirectional.only(end: 8),
                     child: Icon(LucideIcons.download, size: 16),
                   ),
                   Text('Download'),
@@ -54,7 +54,7 @@ class _FileDownloadBtnState extends ConsumerState<FileDownloadBtn> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const Padding(
-                    padding: EdgeInsets.only(right: 8),
+                    padding: EdgeInsetsDirectional.only(end: 8),
                     child: Icon(LucideIcons.play, size: 16),
                   ),
                   Text("Paused ${(progress.currentProgress * 100).toInt()}%"),
@@ -122,7 +122,7 @@ class _FileDownloadBtnState extends ConsumerState<FileDownloadBtn> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Padding(
-                    padding: EdgeInsets.only(right: 8),
+                    padding: EdgeInsetsDirectional.only(end: 8),
                     child: Icon(LucideIcons.check, size: 16),
                   ),
                   Text('Open'),
@@ -141,7 +141,7 @@ class _FileDownloadBtnState extends ConsumerState<FileDownloadBtn> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Padding(
-                      padding: EdgeInsets.only(right: 8),
+                      padding: EdgeInsetsDirectional.only(end: 8),
                       child: Icon(LucideIcons.refreshCw, size: 16),
                     ),
                     Text('Retry'),
@@ -160,7 +160,7 @@ class _FileDownloadBtnState extends ConsumerState<FileDownloadBtn> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Padding(
-                        padding: EdgeInsets.only(right: 8),
+                        padding: EdgeInsetsDirectional.only(end: 8),
                         child: Icon(LucideIcons.check, size: 16),
                       ),
                       Text('Open'),
@@ -204,7 +204,7 @@ class _FileDownloadBtnState extends ConsumerState<FileDownloadBtn> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Padding(
-                padding: EdgeInsets.only(right: 8),
+                padding: EdgeInsetsDirectional.only(end: 8),
                 child: Icon(LucideIcons.refreshCw, size: 16),
               ),
               Text('Retry'),
