@@ -17,15 +17,11 @@ import 'package:flutter_sharez/features/send/view/widgets/server_info_box.dart';
 import 'package:flutter_sharez/features/send/view/widgets/session_summary_card.dart';
 import 'package:flutter_sharez/features/send/view/widgets/shortcuts_hint_card.dart';
 import 'package:flutter_sharez/features/send/view/widgets/transfer_log_card.dart';
+import 'package:flutter_sharez/features/send/view/widgets/nearby_receivers_card.dart';
 import 'package:flutter_sharez/features/send/view/widgets/send_actions.dart';
-import 'package:flutter_sharez/features/send/view/widgets/share_on_web.dart';
-import 'package:flutter_sharez/features/send/controller/send_cubit.dart';
-import 'package:flutter_sharez/features/send/controller/receiver_discovery_cubit.dart';
+import 'package:flutter_sharez/features/send/view/widgets/server_qr_card.dart';
 import 'package:flutter_sharez/shared/helper/global_helper.dart';
-import 'package:flutter_sharez/shared/riverpod_ext/asynvalue_easy_when.dart';
-import 'package:flutter_sharez/shared/widget/os_logo.dart';
 import 'package:flutter_sharez/translation_pod.dart';
-import 'package:qr_flutter/qr_flutter.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class StartedServerView extends ConsumerStatefulWidget {
@@ -112,15 +108,15 @@ class _StartedServerViewState extends ConsumerState<StartedServerView>
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(flex: 2, child: _buildQrCard(theme, t)),
+                        Expanded(flex: 2, child: ServerQrCard(serverInfo: widget.serverInfo)),
                         const SizedBox(width: 12),
                         Expanded(flex: 3, child: _buildSecondaryActions()),
                       ],
                     )
                   else ...[
-                    _buildQrCard(theme, t),
+                    ServerQrCard(serverInfo: widget.serverInfo),
                     const SizedBox(height: 12),
-                    _buildNearbyReceivers(theme),
+                    const NearbyReceiversCard(),
                     const SizedBox(height: 12),
                     _buildSecondaryActions(),
                   ],
@@ -148,69 +144,6 @@ class _StartedServerViewState extends ConsumerState<StartedServerView>
           builder: (context) => const FilesBottomsheetView(),
         );
       },
-    );
-  }
-
-  Widget _buildQrCard(ShadThemeData theme, dynamic t) {
-    return ShadCard(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        children: [
-          Text(
-            t.shareInfoMessage,
-            style: theme.textTheme.small.copyWith(fontWeight: FontWeight.w600),
-            textAlign: TextAlign.center,
-            overflow: TextOverflow.visible,
-          ),
-          const SizedBox(height: 12),
-          Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              border: Border.all(color: Colors.black12),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: QrImageView(
-              data: 'fshare:${widget.serverInfo.ip}:${widget.serverInfo.port}',
-              version: QrVersions.auto,
-              size: 140,
-              gapless: true,
-              embeddedImage: const AssetImage(
-                  'assets/images/logo/ic_launcher_adaptive_fore.png'),
-              embeddedImageStyle: const QrEmbeddedImageStyle(size: Size(30, 30)),
-              dataModuleStyle: const QrDataModuleStyle(color: Colors.black),
-              eyeStyle: const QrEyeStyle(color: Colors.black),
-            ),
-          ),
-          const SizedBox(height: 12),
-          ShadButton.outline(
-            width: double.infinity,
-            size: ShadButtonSize.sm,
-            onPressed: () async {
-              showShadSheet(
-                context: context,
-                side: ShadSheetSide.bottom,
-                barrierColor: Colors.black.withValues(alpha: 0.4),
-                builder: (context) => ShareOnWebSheet(
-                  serverInfo: widget.serverInfo,
-                ),
-              );
-            },
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(LucideIcons.globe, size: 14),
-                const SizedBox(width: 6),
-                Text(
-                  t.shareOnWeb,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
     );
   }
 
@@ -293,105 +226,6 @@ class _StartedServerViewState extends ConsumerState<StartedServerView>
         const SizedBox(height: 12),
         const ShortcutsHintCard(),
       ],
-    );
-  }
-
-  Widget _buildNearbyReceivers(ShadThemeData theme) {
-    return Consumer(
-      builder: (context, ref, child) {
-        context.read<ReceiverDiscoveryCubit>().ensureStarted();
-        final receiversAsync = context.watch<ReceiverDiscoveryCubit>().state;
-
-        return receiversAsync.easyWhen(
-          data: (receivers) {
-            if (receivers.isEmpty) return const SizedBox.shrink();
-            return ShadCard(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Icon(LucideIcons.radar,
-                          size: 16, color: theme.colorScheme.primary),
-                      const SizedBox(width: 8),
-                      Text(
-                        "Nearby Recipients",
-                        style: theme.textTheme.small
-                            .copyWith(fontWeight: FontWeight.bold),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  ...receivers.map((receiver) => Padding(
-                        padding: const EdgeInsets.only(bottom: 8.0),
-                        child: Row(
-                          children: [
-                            OSLogo(os: receiver.os),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(receiver.host,
-                                      style: theme.textTheme.small),
-                                  Text("${receiver.ip}:${receiver.port}",
-                                      style: theme.textTheme.muted
-                                          .copyWith(fontSize: 10)),
-                                ],
-                              ),
-                            ),
-                            ShadButton.outline(
-                              size: ShadButtonSize.sm,
-                              child: const Text("Push"),
-                              onPressed: () {
-                                context.read<SendCubit>().pushTo(receiver);
-                              },
-                            ),
-                          ],
-                        ),
-                      )),
-                ],
-              ),
-            );
-          },
-          loadingWidget: () => const SizedBox.shrink(),
-          errorWidget: (error, stackTrace) {
-            return Padding(
-              padding: const EdgeInsets.only(top: 12),
-              child: ShadCard(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  children: [
-                    Icon(LucideIcons.wifiOff,
-                        size: 32, color: theme.colorScheme.destructive),
-                    const SizedBox(height: 12),
-                    Text(
-                      "Discovery Error",
-                      style: theme.textTheme.small
-                          .copyWith(fontWeight: FontWeight.bold),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      "Failed to start discovery. Please ensure Local Network permission is granted in System Settings.",
-                      style: theme.textTheme.muted.copyWith(fontSize: 12),
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 16),
-                    ShadButton.outline(
-                      size: ShadButtonSize.sm,
-                      child: const Text("Restart Discovery"),
-                      onPressed: () {
-                        context.read<ReceiverDiscoveryCubit>().restart();
-                      },
-                    ),
-                  ],
-                ),
-              ),
-            );
-          },
-        );
-      },
     );
   }
 }
