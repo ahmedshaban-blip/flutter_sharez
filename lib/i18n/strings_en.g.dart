@@ -316,6 +316,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'Go to sender'
 	String get goToSender => 'Go to sender';
+
+	/// en: 'No Downloads Yet'
+	String get noDownloadsYet => 'No Downloads Yet';
+
+	/// en: 'Files you receive will appear here.'
+	String get noDownloadsHint => 'Files you receive will appear here.';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -413,6 +419,8 @@ extension on Translations {
 			'downloadAll' => 'Download All',
 			'hostLabel' => 'Host',
 			'goToSender' => 'Go to sender',
+			'noDownloadsYet' => 'No Downloads Yet',
+			'noDownloadsHint' => 'Files you receive will appear here.',
 			_ => null,
 		};
 	}

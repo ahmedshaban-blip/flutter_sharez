@@ -139,6 +139,8 @@ class TranslationsOr with BaseTranslations<AppLocale, Translations> implements T
 	@override String get downloadAll => 'Download All';
 	@override String get hostLabel => 'Host';
 	@override String get goToSender => 'Go to sender';
+	@override String get noDownloadsYet => 'No Downloads Yet';
+	@override String get noDownloadsHint => 'Files you receive will appear here.';
 }
 
 /// The flat map containing all translations for locale <or>.
@@ -236,6 +238,8 @@ extension on TranslationsOr {
 			'downloadAll' => 'Download All',
 			'hostLabel' => 'Host',
 			'goToSender' => 'Go to sender',
+			'noDownloadsYet' => 'No Downloads Yet',
+			'noDownloadsHint' => 'Files you receive will appear here.',
 			_ => null,
 		};
 	}

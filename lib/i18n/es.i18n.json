@@ -100,5 +100,7 @@
   "retry": "Reintentar",
   "downloadAll": "Descargar todo",
   "hostLabel": "Equipo",
-  "goToSender": "Ir al emisor"
+  "goToSender": "Ir al emisor",
+  "noDownloadsYet": "Aún no hay descargas",
+  "noDownloadsHint": "Los archivos que recibas aparecerán aquí."
 }

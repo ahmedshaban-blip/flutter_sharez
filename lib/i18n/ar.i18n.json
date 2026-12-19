@@ -100,5 +100,7 @@
   "retry": "حاول تاني",
   "downloadAll": "نزّل الكل",
   "hostLabel": "الجهاز",
-  "goToSender": "روح للمرسل"
+  "goToSender": "روح للمرسل",
+  "noDownloadsYet": "مفيش تنزيلات لسه",
+  "noDownloadsHint": "أي ملف تستلمه هيظهر هنا."
 }

@@ -1,12 +1,13 @@
 import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
-import 'package:file_sizes/file_sizes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sharez/data/model/download_item.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_sharez/features/downloads/controller/download_history_cubit.dart';
+import 'package:flutter_sharez/features/downloads/view/widgets/download_tile.dart';
+import 'package:flutter_sharez/features/downloads/view/widgets/no_downloads_state.dart';
 import 'package:flutter_sharez/shared/helper/global_helper.dart';
 import 'package:flutter_sharez/translation_pod.dart';
 import 'package:open_filex/open_filex.dart';
@@ -92,7 +93,7 @@ class _DownloadsPageState extends ConsumerState<DownloadsPage>
         ],
       ),
       body: history.isEmpty
-          ? _buildEmptyState(theme, t)
+          ? const NoDownloadsState()
           : ListView.separated(
               padding: const EdgeInsets.all(16),
               itemCount: history.length,
@@ -101,8 +102,10 @@ class _DownloadsPageState extends ConsumerState<DownloadsPage>
                 final item = history[index];
                 final isSelected = _selectedItems.contains(item);
 
-                return GestureDetector(
-                  onLongPress: () => _toggleSelection(item),
+                return DownloadTile(
+                  item: item,
+                  isSelected: isSelected,
+                  isSelectionMode: _isSelectionMode,
                   onTap: () {
                     if (_isSelectionMode) {
                       _toggleSelection(item);
@@ -110,96 +113,13 @@ class _DownloadsPageState extends ConsumerState<DownloadsPage>
                       _openFile(item);
                     }
                   },
-                  child: ShadCard(
-                    padding: const EdgeInsets.all(16),
-                    backgroundColor: isSelected
-                        ? theme.colorScheme.primary.withValues(alpha: 0.1)
-                        : null,
-                    child: Row(
-                      children: [
-                        if (_isSelectionMode)
-                          Padding(
-                            padding: const EdgeInsetsDirectional.only(end: 12.0),
-                            child: Icon(
-                              isSelected
-                                  ? Icons.check_circle
-                                  : Icons.circle_outlined,
-                              color: theme.colorScheme.primary,
-                              size: 24,
-                            ),
-                          ),
-                        Container(
-                          padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(
-                            color:
-                                theme.colorScheme.primary.withValues(alpha: 0.1),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Icon(
-                            _getIconForExtension(item.name),
-                            color: theme.colorScheme.primary,
-                          ),
-                        ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                item.name,
-                                style: theme.textTheme.large.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                ),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                              const SizedBox(height: 4),
-                              Row(
-                                children: [
-                                  Text(
-                                    FileSize.getSize(item.size),
-                                    style: theme.textTheme.muted
-                                        .copyWith(fontSize: 12),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Container(
-                                    width: 4,
-                                    height: 4,
-                                    decoration: BoxDecoration(
-                                      color: theme.colorScheme.mutedForeground
-                                          .withValues(alpha: 0.3),
-                                      shape: BoxShape.circle,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Text(
-                                    DateFormat('MMM dd, HH:mm')
-                                        .format(item.downloadDate),
-                                    style: theme.textTheme.muted
-                                        .copyWith(fontSize: 12),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-                        if (!_isSelectionMode) ...[
-                          const SizedBox(width: 12),
-                          ShadButton.outline(
-                            size: ShadButtonSize.sm,
-                            onPressed: () => _openFile(item),
-                            child:
-                                const Icon(LucideIcons.externalLink, size: 16),
-                          ),
-                        ],
-                      ],
-                    ),
-                  ).animate().fadeIn(duration: 400.ms, curve: Curves.easeOut).slideX(
-                        begin: 0.2,
-                        end: 0,
-                        delay: (index * 50).ms,
-                      ),
-                );
+                  onLongPress: () => _toggleSelection(item),
+                  onOpen: () => _openFile(item),
+                ).animate().fadeIn(duration: 400.ms, curve: Curves.easeOut).slideX(
+                      begin: 0.2,
+                      end: 0,
+                      delay: (index * 50).ms,
+                    );
               },
             ),
     );
@@ -213,53 +133,4 @@ class _DownloadsPageState extends ConsumerState<DownloadsPage>
     }
   }
 
-  Widget _buildEmptyState(ShadThemeData theme, dynamic t) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              color: theme.colorScheme.primary.withValues(alpha: 0.1),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
-              LucideIcons.download,
-              size: 48,
-              color: theme.colorScheme.primary,
-            ),
-          ),
-          const SizedBox(height: 24),
-          Text(
-            "No Downloads Yet",
-            style: theme.textTheme.h3.copyWith(fontWeight: FontWeight.w600),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            "Files you receive will appear here.",
-            style: theme.textTheme.muted,
-          ),
-        ],
-      ),
-    );
-  }
-
-  IconData _getIconForExtension(String fileName) {
-    final ext = fileName.split('.').last.toLowerCase();
-    switch (ext) {
-      case 'mp4' || 'mkv' || 'mov' || 'avi':
-        return LucideIcons.video;
-      case 'mp3' || 'wav' || 'm4a' || 'flac':
-        return LucideIcons.music;
-      case 'jpg' || 'jpeg' || 'png' || 'gif' || 'webp' || 'svg':
-        return LucideIcons.image;
-      case 'pdf':
-        return LucideIcons.fileText;
-      case 'zip' || 'rar' || '7z' || 'tar' || 'gz':
-        return LucideIcons.fileArchive;
-      default:
-        return LucideIcons.file;
-    }
-  }
 }

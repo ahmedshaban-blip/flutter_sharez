@@ -100,5 +100,7 @@
   "retry": "Retry",
   "downloadAll": "Download All",
   "hostLabel": "Host",
-  "goToSender": "Go to sender"
+  "goToSender": "Go to sender",
+  "noDownloadsYet": "No Downloads Yet",
+  "noDownloadsHint": "Files you receive will appear here."
 }
