@@ -132,6 +132,13 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 	@override String get save => 'حفظ';
 	@override String get pickCustomColor => 'اختار لون';
 	@override String get pickCustomColorHint => 'اختار لون وهنعملك ثيم خاص بيه.';
+	@override String selectedCount({required Object n}) => '${n} محدد';
+	@override String get clearHistory => 'امسح السجل';
+	@override String get fileNotFound => 'الملف مش موجود';
+	@override String get retry => 'حاول تاني';
+	@override String get downloadAll => 'نزّل الكل';
+	@override String get hostLabel => 'الجهاز';
+	@override String get goToSender => 'روح للمرسل';
 }
 
 /// The flat map containing all translations for locale <ar>.
@@ -222,6 +229,13 @@ extension on TranslationsAr {
 			'save' => 'حفظ',
 			'pickCustomColor' => 'اختار لون',
 			'pickCustomColorHint' => 'اختار لون وهنعملك ثيم خاص بيه.',
+			'selectedCount' => ({required Object n}) => '${n} محدد',
+			'clearHistory' => 'امسح السجل',
+			'fileNotFound' => 'الملف مش موجود',
+			'retry' => 'حاول تاني',
+			'downloadAll' => 'نزّل الكل',
+			'hostLabel' => 'الجهاز',
+			'goToSender' => 'روح للمرسل',
 			_ => null,
 		};
 	}

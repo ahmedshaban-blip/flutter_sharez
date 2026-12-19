@@ -93,5 +93,12 @@
   "editDeviceNameHint": "Este nombre lo ven los demás dispositivos de tu red.",
   "save": "Guardar",
   "pickCustomColor": "Elige un color propio",
-  "pickCustomColorHint": "Elige un color para generar tu tema."
+  "pickCustomColorHint": "Elige un color para generar tu tema.",
+  "selectedCount": "$n seleccionados",
+  "clearHistory": "Borrar el historial",
+  "fileNotFound": "No se encontró el archivo",
+  "retry": "Reintentar",
+  "downloadAll": "Descargar todo",
+  "hostLabel": "Equipo",
+  "goToSender": "Ir al emisor"
 }

@@ -93,5 +93,12 @@
   "editDeviceNameHint": "This name is visible to the other devices on your network.",
   "save": "Save",
   "pickCustomColor": "Pick a Custom Color",
-  "pickCustomColorHint": "Select a color to generate your unique theme."
+  "pickCustomColorHint": "Select a color to generate your unique theme.",
+  "selectedCount": "$n selected",
+  "clearHistory": "Clear History",
+  "fileNotFound": "File not found",
+  "retry": "Retry",
+  "downloadAll": "Download All",
+  "hostLabel": "Host",
+  "goToSender": "Go to sender"
 }

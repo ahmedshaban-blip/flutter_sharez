@@ -295,6 +295,27 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'Select a color to generate your unique theme.'
 	String get pickCustomColorHint => 'Select a color to generate your unique theme.';
+
+	/// en: '$n selected'
+	String selectedCount({required Object n}) => '${n} selected';
+
+	/// en: 'Clear History'
+	String get clearHistory => 'Clear History';
+
+	/// en: 'File not found'
+	String get fileNotFound => 'File not found';
+
+	/// en: 'Retry'
+	String get retry => 'Retry';
+
+	/// en: 'Download All'
+	String get downloadAll => 'Download All';
+
+	/// en: 'Host'
+	String get hostLabel => 'Host';
+
+	/// en: 'Go to sender'
+	String get goToSender => 'Go to sender';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -385,6 +406,13 @@ extension on Translations {
 			'save' => 'Save',
 			'pickCustomColor' => 'Pick a Custom Color',
 			'pickCustomColorHint' => 'Select a color to generate your unique theme.',
+			'selectedCount' => ({required Object n}) => '${n} selected',
+			'clearHistory' => 'Clear History',
+			'fileNotFound' => 'File not found',
+			'retry' => 'Retry',
+			'downloadAll' => 'Download All',
+			'hostLabel' => 'Host',
+			'goToSender' => 'Go to sender',
 			_ => null,
 		};
 	}

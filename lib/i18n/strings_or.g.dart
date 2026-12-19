@@ -132,6 +132,13 @@ class TranslationsOr with BaseTranslations<AppLocale, Translations> implements T
 	@override String get save => 'Save';
 	@override String get pickCustomColor => 'Pick a Custom Color';
 	@override String get pickCustomColorHint => 'Select a color to generate your unique theme.';
+	@override String selectedCount({required Object n}) => '${n} selected';
+	@override String get clearHistory => 'Clear History';
+	@override String get fileNotFound => 'File not found';
+	@override String get retry => 'Retry';
+	@override String get downloadAll => 'Download All';
+	@override String get hostLabel => 'Host';
+	@override String get goToSender => 'Go to sender';
 }
 
 /// The flat map containing all translations for locale <or>.
@@ -222,6 +229,13 @@ extension on TranslationsOr {
 			'save' => 'Save',
 			'pickCustomColor' => 'Pick a Custom Color',
 			'pickCustomColorHint' => 'Select a color to generate your unique theme.',
+			'selectedCount' => ({required Object n}) => '${n} selected',
+			'clearHistory' => 'Clear History',
+			'fileNotFound' => 'File not found',
+			'retry' => 'Retry',
+			'downloadAll' => 'Download All',
+			'hostLabel' => 'Host',
+			'goToSender' => 'Go to sender',
 			_ => null,
 		};
 	}

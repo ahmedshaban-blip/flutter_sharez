@@ -93,5 +93,12 @@
   "editDeviceNameHint": "الاسم ده بيظهر للأجهزة التانية على شبكتك.",
   "save": "حفظ",
   "pickCustomColor": "اختار لون",
-  "pickCustomColorHint": "اختار لون وهنعملك ثيم خاص بيه."
+  "pickCustomColorHint": "اختار لون وهنعملك ثيم خاص بيه.",
+  "selectedCount": "$n محدد",
+  "clearHistory": "امسح السجل",
+  "fileNotFound": "الملف مش موجود",
+  "retry": "حاول تاني",
+  "downloadAll": "نزّل الكل",
+  "hostLabel": "الجهاز",
+  "goToSender": "روح للمرسل"
 }

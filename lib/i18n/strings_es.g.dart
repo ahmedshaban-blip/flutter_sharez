@@ -132,6 +132,13 @@ class TranslationsEs with BaseTranslations<AppLocale, Translations> implements T
 	@override String get save => 'Guardar';
 	@override String get pickCustomColor => 'Elige un color propio';
 	@override String get pickCustomColorHint => 'Elige un color para generar tu tema.';
+	@override String selectedCount({required Object n}) => '${n} seleccionados';
+	@override String get clearHistory => 'Borrar el historial';
+	@override String get fileNotFound => 'No se encontró el archivo';
+	@override String get retry => 'Reintentar';
+	@override String get downloadAll => 'Descargar todo';
+	@override String get hostLabel => 'Equipo';
+	@override String get goToSender => 'Ir al emisor';
 }
 
 /// The flat map containing all translations for locale <es>.
@@ -222,6 +229,13 @@ extension on TranslationsEs {
 			'save' => 'Guardar',
 			'pickCustomColor' => 'Elige un color propio',
 			'pickCustomColorHint' => 'Elige un color para generar tu tema.',
+			'selectedCount' => ({required Object n}) => '${n} seleccionados',
+			'clearHistory' => 'Borrar el historial',
+			'fileNotFound' => 'No se encontró el archivo',
+			'retry' => 'Reintentar',
+			'downloadAll' => 'Descargar todo',
+			'hostLabel' => 'Equipo',
+			'goToSender' => 'Ir al emisor',
 			_ => null,
 		};
 	}

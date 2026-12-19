@@ -62,7 +62,7 @@ class _DownloadsPageState extends ConsumerState<DownloadsPage>
               )
             : null,
         title: _isSelectionMode
-            ? Text("${_selectedItems.length} selected")
+            ? Text(t.selectedCount(n: _selectedItems.length))
             : Text(t.downloads),
         backgroundColor: theme.colorScheme.background,
         elevation: 0,
@@ -79,7 +79,7 @@ class _DownloadsPageState extends ConsumerState<DownloadsPage>
             ),
           ] else if (history.isNotEmpty) ...[
             ShadTooltip(
-              builder: (context) => const Text("Clear History"),
+              builder: (context) => Text(t.clearHistory),
               child: ShadButton.ghost(
                 onPressed: () {
                   context.read<DownloadHistoryCubit>().clearHistory();
@@ -209,7 +209,7 @@ class _DownloadsPageState extends ConsumerState<DownloadsPage>
     if (await File(item.path).exists()) {
       await OpenFilex.open(item.path);
     } else {
-      showErrorSnack(child: const Text("File not found"));
+      showErrorSnack(child: Text(ref.read(translationsPod).fileNotFound));
     }
   }
 

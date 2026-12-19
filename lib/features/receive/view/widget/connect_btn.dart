@@ -8,6 +8,7 @@ import 'package:flutter_sharez/features/receive/controller/connect_cubit.dart';
 import 'package:flutter_sharez/features/receive/controller/connect_cubit_pod.dart';
 import 'package:flutter_sharez/features/receive/state/connect_btn_state_pod.dart';
 import 'package:flutter_sharez/shared/helper/global_helper.dart';
+import 'package:flutter_sharez/translation_pod.dart';
 import 'package:flutter_sharez/shared/riverpod_ext/asynvalue_easy_when.dart';
 
 class ConnectBtn extends ConsumerStatefulWidget {
@@ -24,6 +25,7 @@ class ConnectBtn extends ConsumerStatefulWidget {
 class _ConnectBtnState extends ConsumerState<ConnectBtn> with GlobalHelper {
   @override
   Widget build(BuildContext context) {
+    final t = ref.watch(translationsPod);
     final cubit = ref.watch(connectCubitProvider(widget.senderModel));
     return BlocConsumer<ConnectCubit, AsyncValue<ConnectBtnState>>(
       bloc: cubit,
@@ -57,7 +59,7 @@ class _ConnectBtnState extends ConsumerState<ConnectBtn> with GlobalHelper {
           UnconnectedState() => ElevatedButton.icon(
               onPressed: cubit.connectToDevice,
               icon: const Icon(Icons.subdirectory_arrow_right),
-              label: const Text("Connect"),
+              label: Text(t.connect),
             ),
           ConnectingState() => const ElevatedButton(
               onPressed: null,
@@ -75,12 +77,12 @@ class _ConnectBtnState extends ConsumerState<ConnectBtn> with GlobalHelper {
               icon: isAccepted
                   ? const Icon(Icons.done)
                   : const Icon(Icons.subdirectory_arrow_right),
-              label: Text(isAccepted ? "Go to sender" : "Retry"),
+              label: Text(isAccepted ? t.goToSender : t.retry),
             ),
           ConnectionFailedState() => ElevatedButton.icon(
               onPressed: cubit.connectToDevice,
               icon: const Icon(Icons.subdirectory_arrow_right),
-              label: const Text("Retry"),
+              label: Text(t.retry),
             ),
         },
       ),

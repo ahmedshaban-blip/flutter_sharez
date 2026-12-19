@@ -82,12 +82,12 @@ class _SenderFilesTabPageState extends ConsumerState<SenderFilesTabPage>
                           .read(downloadsQueuePod.notifier)
                           .downloadAll(filePathsModel.paths);
                     },
-                    child: const Row(
+                    child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(LucideIcons.download, size: 16),
-                        SizedBox(width: 8),
-                        Text("Download All"),
+                        const Icon(LucideIcons.download, size: 16),
+                        const SizedBox(width: 8),
+                        Text(t.downloadAll),
                       ],
                     ),
                   )
