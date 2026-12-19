@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sharez/bootstrap.dart';
 import 'package:flutter_sharez/core/router/router.gr.dart';
 import 'package:flutter_sharez/core/router/router_pod.dart';
-import 'package:flutter_sharez/features/settings/controller/current_version_pod.dart';
+import 'package:flutter_sharez/features/settings/controller/current_version_cubit.dart';
 import 'package:flutter_sharez/features/update_app_version/view/update_app_version_icon.dart';
 
 import 'package:flutter_sharez/shared/riverpod_ext/asynvalue_easy_when.dart';
@@ -16,7 +17,8 @@ class AboutAppTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Consumer(
       builder: (context, ref, child) {
-        final currentversionAsync = ref.watch(currentVersionPod);
+        context.read<CurrentVersionCubit>().ensureLoaded();
+        final currentversionAsync = context.watch<CurrentVersionCubit>().state;
         return Padding(
           padding: const EdgeInsets.only(bottom: 16),
           child: currentversionAsync.easyWhen(

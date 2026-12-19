@@ -22,7 +22,11 @@ import 'package:flutter_sharez/features/send/controller/receiver_discovery_cubit
 import 'package:flutter_sharez/features/send/controller/receiver_discovery_cubit_pod.dart';
 import 'package:flutter_sharez/features/send/controller/transfer_log_cubit.dart';
 import 'package:flutter_sharez/features/send/controller/transfer_log_cubit_pod.dart';
+import 'package:flutter_sharez/features/settings/controller/current_version_cubit.dart';
 import 'package:flutter_sharez/features/settings/controller/settings_cubit.dart';
+import 'package:flutter_sharez/features/update_app_version/controller/changelog_cubit.dart';
+import 'package:flutter_sharez/features/update_app_version/controller/update_cubit.dart';
+import 'package:flutter_sharez/features/update_app_version/controller/update_cubit_pod.dart';
 import 'package:flutter_sharez/features/settings/controller/settings_cubit_pod.dart';
 import 'package:flutter_sharez/i18n/strings.g.dart';
 
@@ -142,6 +146,13 @@ class _AppState extends ConsumerState<App> with GlobalHelper {
             value: ref.watch(receiveServersCubitProvider),
           ),
           BlocProvider<SendCubit>.value(value: ref.watch(sendCubitProvider)),
+          BlocProvider<UpdateCubit>.value(value: ref.watch(updateCubitProvider)),
+          BlocProvider<ChangelogCubit>.value(
+            value: ref.watch(changelogCubitProvider),
+          ),
+          BlocProvider<CurrentVersionCubit>.value(
+            value: ref.watch(currentVersionCubitProvider),
+          ),
         ],
         child: AppWrapper(
           currentTheme: themeMode,

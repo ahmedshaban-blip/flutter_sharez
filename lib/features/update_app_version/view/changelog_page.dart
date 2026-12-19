@@ -1,10 +1,11 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sharez/bootstrap.dart';
 import 'package:flutter_sharez/data/model/update_model.dart';
-import 'package:flutter_sharez/features/update_app_version/controller/get_changelog_pod.dart';
+import 'package:flutter_sharez/features/update_app_version/controller/changelog_cubit.dart';
 import 'package:flutter_sharez/shared/riverpod_ext/asynvalue_easy_when.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -33,7 +34,8 @@ class _ChangelogPageState extends State<ChangelogPage> {
     return Dialog(
       child: Consumer(
         builder: (context, ref, child) {
-          final changelogs = ref.watch(getChangeLogPod);
+          context.read<ChangelogCubit>().ensureLoaded();
+          final changelogs = context.watch<ChangelogCubit>().state;
           return changelogs.easyWhen(
             data: (data) => Padding(
               padding: const EdgeInsets.all(12.0),
@@ -117,7 +119,7 @@ class _ChangelogPageState extends State<ChangelogPage> {
               ),
             ),
             onRetry: () {
-              ref.invalidate(getChangeLogPod);
+              context.read<ChangelogCubit>().load();
             },
           );
         },

@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/fake_update_source.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:desktop_drop/desktop_drop.dart';
 import 'package:mocktail/mocktail.dart';
@@ -8,7 +10,7 @@ import 'package:flutter_sharez/core/router/router.gr.dart';
 import 'package:flutter_sharez/core/router/router_pod.dart';
 import 'package:flutter_sharez/translation_pod.dart';
 import 'package:flutter_sharez/i18n/strings.g.dart';
-import 'package:flutter_sharez/features/update_app_version/controller/check_update_available.dart';
+import 'package:flutter_sharez/features/update_app_version/controller/update_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_sharez/data/model/receiver_model.dart';
 import 'package:flutter_sharez/data/model/server_info.dart';
@@ -63,11 +65,18 @@ void main() {
           overrides: [
              autorouterProvider.overrideWithValue(router),
              translationsPod.overrideWith((ref) => t),
-             checkUpdateAvailablePod.overrideWithValue(const AsyncData(null)),
              appStorageProvider.overrideWithValue(MockAppStorage()),
           ],
-          child: BlocProvider<SendCubit>.value(
-            value: StoppedSendCubit(),
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider<SendCubit>.value(value: StoppedSendCubit()),
+              BlocProvider<UpdateCubit>.value(
+                value: UpdateCubit(
+                  FakeUpdateSource(),
+                  autoCheck: false,
+                ),
+              ),
+            ],
             child: ShadApp.router(
             routerConfig: router.config(),
             builder: (context, child) => ResponsiveBreakpoints.builder(

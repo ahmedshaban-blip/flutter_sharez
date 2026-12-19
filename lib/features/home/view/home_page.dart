@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sharez/core/router/router.gr.dart';
 import 'package:flutter_sharez/core/router/router_pod.dart';
-import 'package:flutter_sharez/features/update_app_version/controller/check_update_available.dart';
+import 'package:flutter_sharez/features/update_app_version/controller/update_cubit_pod.dart';
 import 'package:flutter_sharez/translation_pod.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:responsive_framework/responsive_framework.dart';
@@ -68,12 +68,13 @@ class _HomeContentState extends ConsumerState<_HomeContent> {
     });
 
     ref.listen(
-      checkUpdateAvailablePod,
+      updateStreamProvider,
       (previous, next) {
-        if (next is AsyncData && next.value != null) {
+        final available = next.value?.value;
+        if (available != null) {
           ref
               .read(autorouterProvider)
-              .navigate(ChangelogRoute(updateModel: next.value!));
+              .navigate(ChangelogRoute(updateModel: available));
         }
       },
     );

@@ -12,10 +12,14 @@ import 'package:flutter_sharez/features/send/controller/receiver_discovery_cubit
 import 'package:flutter_sharez/features/send/controller/send_cubit.dart';
 import 'package:flutter_sharez/features/send/controller/send_gateway.dart';
 import 'package:flutter_sharez/features/send/controller/transfer_log_cubit.dart';
+import 'package:flutter_sharez/features/settings/controller/current_version_cubit.dart';
 import 'package:flutter_sharez/features/settings/controller/settings_cubit.dart';
+import 'package:flutter_sharez/features/update_app_version/controller/changelog_cubit.dart';
+import 'package:flutter_sharez/features/update_app_version/controller/update_cubit.dart';
 import 'package:flutter_sharez/i18n/strings.g.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'fake_update_source.dart';
 import 'memory_storage.dart';
 
 extension PumpApp on WidgetTester {
@@ -47,6 +51,15 @@ extension PumpApp on WidgetTester {
               confirm: (_) async => false,
               autoStart: false,
             ),
+          ),
+          BlocProvider<UpdateCubit>(
+            create: (_) => UpdateCubit(FakeUpdateSource(), autoCheck: false),
+          ),
+          BlocProvider<ChangelogCubit>(
+            create: (_) => ChangelogCubit(FakeUpdateSource()),
+          ),
+          BlocProvider<CurrentVersionCubit>(
+            create: (_) => CurrentVersionCubit(FakeUpdateSource()),
           ),
         ],
         child: TranslationProvider(
