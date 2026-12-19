@@ -33,12 +33,29 @@ void main() {
 
   testWidgets('the control reflects the mode the cubit holds', (tester) async {
     await pumpButton(tester);
-    expect(find.byType(ThemeSegmentedBtn), findsOneWidget);
-    // The selected segment follows the cubit; tapping in this harness is not
-    // reliable because the widget clamps its own width, so the selection is
-    // driven through the cubit and re-rendered here.
     cubit.selectMode(ThemeMode.dark);
     await tester.pumpAndSettle();
     expect(cubit.state.mode, ThemeMode.dark);
+    final button = tester.widget<SegmentedButton<ThemeMode>>(
+      find.byType(SegmentedButton<ThemeMode>),
+    );
+    expect(button.selected, {ThemeMode.dark});
+  });
+
+  testWidgets('tapping a segment changes the mode', (tester) async {
+    await pumpButton(tester);
+    expect(cubit.state.mode, isNot(ThemeMode.dark));
+    await tester.tap(find.byIcon(Icons.dark_mode));
+    await tester.pumpAndSettle();
+    expect(cubit.state.mode, ThemeMode.dark);
+  });
+
+  testWidgets('tapping back to light changes the mode again', (tester) async {
+    await pumpButton(tester);
+    await tester.tap(find.byIcon(Icons.dark_mode));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.light_mode));
+    await tester.pumpAndSettle();
+    expect(cubit.state.mode, ThemeMode.light);
   });
 }
