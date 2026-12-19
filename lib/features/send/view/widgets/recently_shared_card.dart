@@ -1,8 +1,9 @@
 import 'package:file_sizes/file_sizes.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sharez/core/theme/quvlox_palette.dart';
-import 'package:flutter_sharez/features/send/controller/shared_history_pod.dart';
+import 'package:flutter_sharez/features/send/controller/shared_history_cubit.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// The last files this device served, newest first.
@@ -11,7 +12,7 @@ class RecentlySharedCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final history = ref.watch(sharedHistoryPod);
+    final history = context.watch<SharedHistoryCubit>().state;
     final palette = QuvloxPalette.of(context);
     final theme = ShadTheme.of(context);
 

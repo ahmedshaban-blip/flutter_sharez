@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sharez/core/local_storage/app_storage.dart';
 
-import 'package:flutter_sharez/shared/pods/locale_pod.dart';
+import 'package:flutter_sharez/shared/pods/locale_cubit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:flutter_sharez/core/local_storage/app_storage_pod.dart';
@@ -62,7 +62,7 @@ void main() {
       );
       expect(find.byType(AppLocalePopUp), findsOneWidget);
       expectLater(
-        container.read(localePod),
+        LocaleCubit(appStorage).state,
         AppLocaleUtils.supportedLocales.first,
       );
       await tester.runAsync(() async {

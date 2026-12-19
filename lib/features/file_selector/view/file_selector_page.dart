@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:file_sizes/file_sizes.dart';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/services.dart';
@@ -8,7 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sharez/core/router/router.gr.dart';
 import 'package:flutter_sharez/features/file_selector/controller/selected_files_cubit.dart';
 import 'package:flutter_sharez/features/file_selector/view/file_list_view.dart';
-import 'package:flutter_sharez/features/send/controller/shared_history_pod.dart';
+import 'package:flutter_sharez/features/send/controller/shared_history_cubit.dart';
 
 import 'package:flutter_sharez/shared/helper/global_helper.dart';
 import 'package:flutter_sharez/translation_pod.dart';
@@ -73,7 +74,7 @@ class _FileSelectorState extends ConsumerState<FileSelectorPage>
         builder: (context, ref, child) {
           final t = ref.watch(translationsPod);
           final files = context.watch<SelectedFilesCubit>().state;
-          final recentFiles = ref.watch(sharedHistoryPod);
+          final recentFiles = context.watch<SharedHistoryCubit>().state;
 
           if (files.isNotEmpty) {
             return FileListView(files: files);
@@ -139,7 +140,7 @@ class _FileSelectorState extends ConsumerState<FileSelectorPage>
                 ShadButton.ghost(
                   size: ShadButtonSize.sm,
                   onPressed: () =>
-                      ref.read(sharedHistoryPod.notifier).clearHistory(),
+                      context.read<SharedHistoryCubit>().clearHistory(),
                   child: const Text("Clear"),
                 ),
               ],
@@ -157,7 +158,7 @@ class _FileSelectorState extends ConsumerState<FileSelectorPage>
                 final item = recentFiles[index];
                 return GestureDetector(
                   onTap: () =>
-                      ref.read(sharedHistoryPod.notifier).reshare(item),
+                      context.read<SelectedFilesCubit>().addFile(PlatformFile(path: item.path, name: item.name, size: item.size)),
                   child: ShadCard(
                     padding: const EdgeInsets.all(12),
                     width: 200,

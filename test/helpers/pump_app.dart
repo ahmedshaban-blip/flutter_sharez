@@ -11,6 +11,7 @@ import 'package:flutter_sharez/data/model/server_info.dart';
 import 'package:flutter_sharez/features/send/controller/receiver_discovery_cubit.dart';
 import 'package:flutter_sharez/features/send/controller/send_cubit.dart';
 import 'package:flutter_sharez/features/send/controller/send_gateway.dart';
+import 'package:flutter_sharez/features/send/controller/shared_history_cubit.dart';
 import 'package:flutter_sharez/features/send/controller/transfer_log_cubit.dart';
 import 'package:flutter_sharez/features/settings/controller/current_version_cubit.dart';
 import 'package:flutter_sharez/features/settings/controller/settings_cubit.dart';
@@ -54,6 +55,9 @@ extension PumpApp on WidgetTester {
           ),
           BlocProvider<UpdateCubit>(
             create: (_) => UpdateCubit(FakeUpdateSource(), autoCheck: false),
+          ),
+          BlocProvider<SharedHistoryCubit>(
+            create: (_) => SharedHistoryCubit(storage),
           ),
           BlocProvider<ChangelogCubit>(
             create: (_) => ChangelogCubit(FakeUpdateSource()),

@@ -8,7 +8,7 @@ import 'package:flutter_sharez/data/service/sender/sender_service_pod.dart';
 import 'package:flutter_sharez/features/file_selector/controller/selected_files_cubit_pod.dart';
 import 'package:flutter_sharez/features/send/controller/send_cubit.dart';
 import 'package:flutter_sharez/features/send/controller/send_gateway.dart';
-import 'package:flutter_sharez/features/send/controller/shared_history_pod.dart';
+import 'package:flutter_sharez/features/send/controller/shared_history_cubit_pod.dart';
 import 'package:flutter_sharez/features/send/controller/transfer_log_cubit_pod.dart';
 import 'package:flutter_sharez/shared/api_client/dio/dio_client_provider.dart';
 import 'package:flutter_sharez/shared/helper/network_helper.dart';
@@ -47,7 +47,7 @@ class _RiverpodSendGateway implements SendGateway {
   @override
   void onStarted() {
     _ref
-        .read(sharedHistoryPod.notifier)
+        .read(sharedHistoryCubitProvider)
         .addSharedFiles(_ref.read(paltformFilesPod));
     _ref.read(transferLogCubitProvider).start(DateTime.now());
   }
