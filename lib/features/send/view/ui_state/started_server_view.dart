@@ -19,7 +19,7 @@ import 'package:flutter_sharez/features/send/view/widgets/shortcuts_hint_card.da
 import 'package:flutter_sharez/features/send/view/widgets/transfer_log_card.dart';
 import 'package:flutter_sharez/features/send/view/widgets/send_actions.dart';
 import 'package:flutter_sharez/features/send/view/widgets/share_on_web.dart';
-import 'package:flutter_sharez/features/send/controller/send_notifier_pod.dart';
+import 'package:flutter_sharez/features/send/controller/send_cubit.dart';
 import 'package:flutter_sharez/features/send/controller/receiver_discovery_cubit.dart';
 import 'package:flutter_sharez/shared/helper/global_helper.dart';
 import 'package:flutter_sharez/shared/riverpod_ext/asynvalue_easy_when.dart';
@@ -345,9 +345,7 @@ class _StartedServerViewState extends ConsumerState<StartedServerView>
                               size: ShadButtonSize.sm,
                               child: const Text("Push"),
                               onPressed: () {
-                                ref
-                                    .read(sendStateNotifierPod.notifier)
-                                    .pushTo(receiver);
+                                context.read<SendCubit>().pushTo(receiver);
                               },
                             ),
                           ],

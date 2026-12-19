@@ -6,7 +6,11 @@ import 'package:flutter_sharez/data/model/sender_model.dart';
 import 'package:flutter_sharez/features/downloads/controller/download_history_cubit.dart';
 import 'package:flutter_sharez/features/file_selector/controller/selected_files_cubit.dart';
 import 'package:flutter_sharez/features/receive/controller/receive_servers_cubit.dart';
+import 'package:flutter_sharez/data/model/receiver_model.dart';
+import 'package:flutter_sharez/data/model/server_info.dart';
 import 'package:flutter_sharez/features/send/controller/receiver_discovery_cubit.dart';
+import 'package:flutter_sharez/features/send/controller/send_cubit.dart';
+import 'package:flutter_sharez/features/send/controller/send_gateway.dart';
 import 'package:flutter_sharez/features/send/controller/transfer_log_cubit.dart';
 import 'package:flutter_sharez/features/settings/controller/settings_cubit.dart';
 import 'package:flutter_sharez/i18n/strings.g.dart';
@@ -37,6 +41,13 @@ extension PumpApp on WidgetTester {
               scan: () => const Stream<List<SenderModel>>.empty(),
             ),
           ),
+          BlocProvider<SendCubit>(
+            create: (_) => SendCubit(
+              _NoopSendGateway(),
+              confirm: (_) async => false,
+              autoStart: false,
+            ),
+          ),
         ],
         child: TranslationProvider(
           child: MaterialApp(
@@ -49,4 +60,22 @@ extension PumpApp on WidgetTester {
       ),
     );
   }
+}
+
+/// A send gateway that never touches the network, for screens pumped in tests.
+class _NoopSendGateway implements SendGateway {
+  @override
+  Future<ServerInfo> start({
+    required Future<bool> Function(ReceiverModel receiver) confirm,
+  }) async =>
+      throw const SendStartException('no server in a test');
+
+  @override
+  Future<void> stop() async {}
+
+  @override
+  void onStarted() {}
+
+  @override
+  Future<void> push(ReceiverModel receiver, ServerInfo info) async {}
 }

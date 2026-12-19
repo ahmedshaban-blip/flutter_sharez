@@ -17,7 +17,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_sharez/features/settings/controller/settings_cubit.dart';
 import 'package:flutter_sharez/shared/widget/quvlox_mark.dart';
 
-import 'package:flutter_sharez/features/send/controller/send_notifier_pod.dart';
+import 'package:flutter_sharez/features/send/controller/send_cubit.dart';
 
 @RoutePage(
   deferredLoading: true,
@@ -54,7 +54,7 @@ class _HomeContentState extends ConsumerState<_HomeContent> {
   @override
   Widget build(BuildContext context) {
     final t = ref.watch(translationsPod);
-    ref.watch(sendStateNotifierPod);
+    context.watch<SendCubit>();
 
     // Auto-start logic
     ref.listen(selectedFilesStreamProvider, (previous, next) {

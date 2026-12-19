@@ -1,7 +1,8 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_sharez/features/send/controller/send_notifier_pod.dart';
+import 'package:flutter_sharez/features/send/controller/send_cubit.dart';
 import 'package:flutter_sharez/features/send/state/send_state.dart';
 import 'package:flutter_sharez/features/send/view/ui_state/started_server_view.dart';
 import 'package:flutter_sharez/features/send/view/ui_state/starting_server_view.dart';
@@ -26,7 +27,7 @@ class _SendStatePageState extends ConsumerState<SendStatePage> {
   @override
   Widget build(BuildContext context) {
     final t = ref.watch(translationsPod);
-    final sendStateAsync = ref.watch(sendStateNotifierPod);
+    final sendStateAsync = context.watch<SendCubit>().state;
     return sendStateAsync.easyWhen(
       data: (sendstate) {
         return switch (sendstate) {
@@ -68,9 +69,7 @@ class _SendStatePageState extends ConsumerState<SendStatePage> {
                         child: ShadButton(
                           size: ShadButtonSize.lg,
                           onPressed: () {
-                            ref
-                                .read(sendStateNotifierPod.notifier)
-                                .startServer();
+                            context.read<SendCubit>().startServer();
                           },
                           child: const Row(
                             mainAxisAlignment: MainAxisAlignment.center,

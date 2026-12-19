@@ -1,7 +1,8 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_sharez/features/send/controller/send_notifier_pod.dart';
+import 'package:flutter_sharez/features/send/controller/send_cubit.dart';
 
 import 'package:flutter_sharez/shared/helper/global_helper.dart';
 import 'package:flutter_sharez/translation_pod.dart';
@@ -31,7 +32,7 @@ class _StopServerActionDialogState
           padding: const EdgeInsets.all(4.0),
           child: ElevatedButton(
             onPressed: () async {
-              await ref.read(sendStateNotifierPod.notifier).stopServer();
+              await context.read<SendCubit>().stopServer();
               if (context.mounted) {
                 Navigator.of(context).pop();
               }

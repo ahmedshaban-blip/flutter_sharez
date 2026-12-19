@@ -15,6 +15,8 @@ import 'package:flutter_sharez/features/downloads/controller/download_history_cu
 import 'package:flutter_sharez/features/file_selector/controller/selected_files_cubit.dart';
 import 'package:flutter_sharez/features/file_selector/controller/selected_files_cubit_pod.dart';
 import 'package:flutter_sharez/features/receive/controller/receive_servers_cubit.dart';
+import 'package:flutter_sharez/features/send/controller/send_cubit.dart';
+import 'package:flutter_sharez/features/send/controller/send_cubit_pod.dart';
 import 'package:flutter_sharez/features/receive/controller/receive_servers_cubit_pod.dart';
 import 'package:flutter_sharez/features/send/controller/receiver_discovery_cubit.dart';
 import 'package:flutter_sharez/features/send/controller/receiver_discovery_cubit_pod.dart';
@@ -139,6 +141,7 @@ class _AppState extends ConsumerState<App> with GlobalHelper {
           BlocProvider<ReceiveServersCubit>.value(
             value: ref.watch(receiveServersCubitProvider),
           ),
+          BlocProvider<SendCubit>.value(value: ref.watch(sendCubitProvider)),
         ],
         child: AppWrapper(
           currentTheme: themeMode,
