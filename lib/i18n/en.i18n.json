@@ -73,5 +73,6 @@
   "stopSharing": "Stop Sharing",
   "stopSharingTitle": "Are you sure to stop sharing?",
   "switchTheme": "Switch Theme",
-  "wifiWarning": "Please make sure you have connected to same wifi."
+  "wifiWarning": "Please make sure you have connected to same wifi.",
+  "locale_ar": "العربية"
 }

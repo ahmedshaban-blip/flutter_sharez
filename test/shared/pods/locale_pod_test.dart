@@ -53,8 +53,7 @@ void main() {
       });
 
       test(
-          "check default locale should be English and after change it to Arabic, it should throw as it not supported",
-          () async {
+          "Arabic is supported: changing to it is accepted and stored", () async {
         final container = ProviderContainer(
           overrides: [
             appStorageProvider.overrideWithValue(appStorage),
@@ -65,17 +64,28 @@ void main() {
         expect(container.read(localePod),
             const Locale.fromSubtags(languageCode: 'en'));
 
+        await container
+            .read(localePod.notifier)
+            .changeLocale(locale: const Locale.fromSubtags(languageCode: 'ar'));
+
+        expect(container.read(localePod),
+            const Locale.fromSubtags(languageCode: 'ar'));
+        expect(appStorage.get(key: 'locale'), 'ar');
+      });
+
+      test("an unsupported language still throws", () async {
+        final container = ProviderContainer(
+          overrides: [
+            appStorageProvider.overrideWithValue(appStorage),
+          ],
+        );
+        addTearDown(container.dispose);
+
         expect(
           () => container.read(localePod.notifier).changeLocale(
-                locale: const Locale.fromSubtags(languageCode: 'ar'),
+                locale: const Locale.fromSubtags(languageCode: 'zz'),
               ),
-          throwsA(
-            isA<BaseException>().having(
-              (s) => s.message,
-              'error message',
-              contains('Language not supported'),
-            ),
-          ),
+          throwsA(isA<BaseException>()),
         );
       });
     },

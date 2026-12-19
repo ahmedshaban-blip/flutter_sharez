@@ -1,0 +1,190 @@
+///
+/// Generated file. Do not edit.
+///
+// coverage:ignore-file
+// ignore_for_file: type=lint, unused_import
+// dart format off
+
+import 'package:flutter/widgets.dart';
+import 'package:intl/intl.dart';
+import 'package:slang/generated.dart';
+import 'strings.g.dart';
+
+// Path: <root>
+class TranslationsAr with BaseTranslations<AppLocale, Translations> implements Translations {
+	/// You can call this constructor and build your own translation instance of this locale.
+	/// Constructing via the enum [AppLocale.build] is preferred.
+	TranslationsAr({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
+		: assert(overrides == null, 'Set "translation_overrides: true" in order to enable this feature.'),
+		  $meta = meta ?? TranslationMetadata(
+		    locale: AppLocale.ar,
+		    overrides: overrides ?? {},
+		    cardinalResolver: cardinalResolver,
+		    ordinalResolver: ordinalResolver,
+		  ) {
+		$meta.setFlatMapFunction(_flatMapFunction);
+	}
+
+	/// Metadata for the translations of <ar>.
+	@override final TranslationMetadata<AppLocale, Translations> $meta;
+
+	/// Access flat map
+	@override dynamic operator[](String key) => $meta.getTranslation(key);
+
+	late final TranslationsAr _root = this; // ignore: unused_field
+
+	@override 
+	TranslationsAr $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsAr(meta: meta ?? this.$meta);
+
+	// Translations
+	@override String get locale_en => 'English';
+	@override String get locale_es => 'Español';
+	@override String get locale_or => 'Odia';
+	@override String get locale_ar => 'العربية';
+	@override String foundDevices({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'مفيش أجهزة',
+		one: 'لقيت جهاز واحد',
+		many: 'لقيت ${n} أجهزة',
+		other: 'لقيت ${n} جهاز',
+	);
+	@override String receiveShareFiles({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'مش بيشارك أي ملف',
+		one: 'بيشارك ملف واحد',
+		many: 'بيشارك ${n} ملفات',
+		other: 'بيشارك ${n} ملف',
+	);
+	@override String shareFiles({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'مش بتشارك أي ملف',
+		one: 'بتشارك ملف واحد',
+		many: 'بتشارك ${n} ملفات',
+		other: 'بتشارك ${n} ملف',
+	);
+	@override String get actionDownloads => 'التنزيلات';
+	@override String get actionSettings => 'إعدادات التطبيق';
+	@override String get addFiles => 'إضافة ملفات';
+	@override String get addMoreFiles => 'إضافة ملفات أكتر';
+	@override String get addressCopiedMsg => 'العنوان اتنسخ';
+	@override String get appTitle => 'Quvlox Share';
+	@override String get cancel => 'إلغاء';
+	@override String get changeLanguage => 'تغيير اللغة';
+	@override String get connect => 'اتصال';
+	@override String get copyAddressTooltip => 'انسخ العنوان';
+	@override String get copyIpMessage => 'الـ IP اتنسخ';
+	@override String get copyIpTooltip => 'انسخ الـ IP';
+	@override String get counterAppBarTitle => 'العداد';
+	@override String get developedBy => 'اتعمل بواسطة Shreeman Arjun';
+	@override String get dialogActionNo => 'لا';
+	@override String get dialogActionYes => 'أيوه';
+	@override String get downloads => 'التنزيلات';
+	@override String get enterIp => 'اكتب الـ IP';
+	@override String get enterPort => 'اكتب المنفذ';
+	@override String get ipLablel => 'IP';
+	@override String get manuallyAdd => 'إضافة يدوي';
+	@override String get noDevicesinNetwork => 'مفيش أجهزة على الشبكة';
+	@override String get noFileSelected => 'مفيش ملفات مختارة';
+	@override String get noFilesSelectedYet => 'لسه مفيش ملفات مختارة';
+	@override String get ok => 'تمام';
+	@override String get osCopyMessage => 'اسم النظام اتنسخ';
+	@override String get osLable => 'النظام';
+	@override String get osTooltip => 'انسخ اسم النظام';
+	@override String get osVersionLabel => 'إصدار النظام';
+	@override String get osVersionMsg => 'إصدار النظام اتنسخ';
+	@override String get osVersiontooltip => 'انسخ إصدار النظام';
+	@override String get portLabel => 'المنفذ';
+	@override String get portMessage => 'المنفذ اتنسخ';
+	@override String get portTolltip => 'انسخ المنفذ';
+	@override String get qrScan => 'مسح QR';
+	@override String get qrscannotSupported => 'مسح الـ QR مش مدعوم على الكمبيوتر. اتصل يدويًا.';
+	@override String get receiveLbl => 'استقبال';
+	@override String get report => 'إبلاغ';
+	@override String get reportABug => 'بلّغ عن مشكلة';
+	@override String get reportDescription => 'لو لقيت مشكلة أو عندك اقتراح، اكتبه في issues على جيتهاب.';
+	@override String get rescan => 'إعادة البحث';
+	@override String get scanningNetwork => 'بندوّر على كل الأجهزة على شبكتك';
+	@override String get sendLbl => 'مشاركة';
+	@override String get sendStateServerStopped => 'السيرفر متوقف';
+	@override String get settingUpServer => 'بنجهّز السيرفر لمشاركة ملفاتك';
+	@override String get settingsPage => 'الإعدادات';
+	@override String get shareInfoMessage => 'تقدر توصل للسيرفر من البيانات دي';
+	@override String get shareOnWeb => 'شارك على الويب';
+	@override String get shareWebMsg => 'افتح اللينك ده في المتصفح عشان توصل لكل الملفات اللي شاركتها';
+	@override String get showFiles => 'اعرض الملفات';
+	@override String get stopSharing => 'إيقاف المشاركة';
+	@override String get stopSharingTitle => 'متأكد إنك عايز توقف المشاركة؟';
+	@override String get switchTheme => 'غيّر الثيم';
+	@override String get wifiWarning => 'اتأكد إنك متصل بنفس شبكة الواي فاي.';
+}
+
+/// The flat map containing all translations for locale <ar>.
+/// Only for edge cases! For simple maps, use the map function of this library.
+///
+/// The Dart AOT compiler has issues with very large switch statements,
+/// so the map is split into smaller functions (512 entries each).
+extension on TranslationsAr {
+	dynamic _flatMapFunction(String path) {
+		return switch (path) {
+			'locale_en' => 'English',
+			'locale_es' => 'Español',
+			'locale_or' => 'Odia',
+			'locale_ar' => 'العربية',
+			'foundDevices' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'مفيش أجهزة', one: 'لقيت جهاز واحد', many: 'لقيت ${n} أجهزة', other: 'لقيت ${n} جهاز', ), 
+			'receiveShareFiles' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'مش بيشارك أي ملف', one: 'بيشارك ملف واحد', many: 'بيشارك ${n} ملفات', other: 'بيشارك ${n} ملف', ), 
+			'shareFiles' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'مش بتشارك أي ملف', one: 'بتشارك ملف واحد', many: 'بتشارك ${n} ملفات', other: 'بتشارك ${n} ملف', ), 
+			'actionDownloads' => 'التنزيلات',
+			'actionSettings' => 'إعدادات التطبيق',
+			'addFiles' => 'إضافة ملفات',
+			'addMoreFiles' => 'إضافة ملفات أكتر',
+			'addressCopiedMsg' => 'العنوان اتنسخ',
+			'appTitle' => 'Quvlox Share',
+			'cancel' => 'إلغاء',
+			'changeLanguage' => 'تغيير اللغة',
+			'connect' => 'اتصال',
+			'copyAddressTooltip' => 'انسخ العنوان',
+			'copyIpMessage' => 'الـ IP اتنسخ',
+			'copyIpTooltip' => 'انسخ الـ IP',
+			'counterAppBarTitle' => 'العداد',
+			'developedBy' => 'اتعمل بواسطة Shreeman Arjun',
+			'dialogActionNo' => 'لا',
+			'dialogActionYes' => 'أيوه',
+			'downloads' => 'التنزيلات',
+			'enterIp' => 'اكتب الـ IP',
+			'enterPort' => 'اكتب المنفذ',
+			'ipLablel' => 'IP',
+			'manuallyAdd' => 'إضافة يدوي',
+			'noDevicesinNetwork' => 'مفيش أجهزة على الشبكة',
+			'noFileSelected' => 'مفيش ملفات مختارة',
+			'noFilesSelectedYet' => 'لسه مفيش ملفات مختارة',
+			'ok' => 'تمام',
+			'osCopyMessage' => 'اسم النظام اتنسخ',
+			'osLable' => 'النظام',
+			'osTooltip' => 'انسخ اسم النظام',
+			'osVersionLabel' => 'إصدار النظام',
+			'osVersionMsg' => 'إصدار النظام اتنسخ',
+			'osVersiontooltip' => 'انسخ إصدار النظام',
+			'portLabel' => 'المنفذ',
+			'portMessage' => 'المنفذ اتنسخ',
+			'portTolltip' => 'انسخ المنفذ',
+			'qrScan' => 'مسح QR',
+			'qrscannotSupported' => 'مسح الـ QR مش مدعوم على الكمبيوتر. اتصل يدويًا.',
+			'receiveLbl' => 'استقبال',
+			'report' => 'إبلاغ',
+			'reportABug' => 'بلّغ عن مشكلة',
+			'reportDescription' => 'لو لقيت مشكلة أو عندك اقتراح، اكتبه في issues على جيتهاب.',
+			'rescan' => 'إعادة البحث',
+			'scanningNetwork' => 'بندوّر على كل الأجهزة على شبكتك',
+			'sendLbl' => 'مشاركة',
+			'sendStateServerStopped' => 'السيرفر متوقف',
+			'settingUpServer' => 'بنجهّز السيرفر لمشاركة ملفاتك',
+			'settingsPage' => 'الإعدادات',
+			'shareInfoMessage' => 'تقدر توصل للسيرفر من البيانات دي',
+			'shareOnWeb' => 'شارك على الويب',
+			'shareWebMsg' => 'افتح اللينك ده في المتصفح عشان توصل لكل الملفات اللي شاركتها',
+			'showFiles' => 'اعرض الملفات',
+			'stopSharing' => 'إيقاف المشاركة',
+			'stopSharingTitle' => 'متأكد إنك عايز توقف المشاركة؟',
+			'switchTheme' => 'غيّر الثيم',
+			'wifiWarning' => 'اتأكد إنك متصل بنفس شبكة الواي فاي.',
+			_ => null,
+		};
+	}
+}

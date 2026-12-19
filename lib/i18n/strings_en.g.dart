@@ -9,254 +9,235 @@ part of 'strings.g.dart';
 
 // Path: <root>
 typedef TranslationsEn = Translations; // ignore: unused_element
-
 class Translations with BaseTranslations<AppLocale, Translations> {
-  /// Returns the current translations of the given [context].
-  ///
-  /// Usage:
-  /// final t = Translations.of(context);
-  static Translations of(BuildContext context) =>
-      InheritedLocaleData.of<AppLocale, Translations>(context).translations;
-
-  /// You can call this constructor and build your own translation instance of this locale.
-  /// Constructing via the enum [AppLocale.build] is preferred.
-  Translations(
-      {Map<String, Node>? overrides,
-      PluralResolver? cardinalResolver,
-      PluralResolver? ordinalResolver,
-      TranslationMetadata<AppLocale, Translations>? meta})
-      : assert(overrides == null,
-            'Set "translation_overrides: true" in order to enable this feature.'),
-        $meta = meta ??
-            TranslationMetadata(
-              locale: AppLocale.en,
-              overrides: overrides ?? {},
-              cardinalResolver: cardinalResolver,
-              ordinalResolver: ordinalResolver,
-            ) {
-    $meta.setFlatMapFunction(_flatMapFunction);
-  }
-
-  /// Metadata for the translations of <en>.
-  @override
-  final TranslationMetadata<AppLocale, Translations> $meta;
-
-  /// Access flat map
-  dynamic operator [](String key) => $meta.getTranslation(key);
-
-  late final Translations _root = this; // ignore: unused_field
-
-  Translations $copyWith(
-          {TranslationMetadata<AppLocale, Translations>? meta}) =>
-      Translations(meta: meta ?? this.$meta);
-
-  // Translations
-
-  /// en: 'English'
-  String get locale_en => 'English';
-
-  /// en: 'Español'
-  String get locale_es => 'Español';
-
-  /// en: 'Odia'
-  String get locale_or => 'Odia';
-
-  /// en: '(zero) {No devices found} (one) {Found $n device} (many) {Found $n devices} (other) {Found $n devices}'
-  String foundDevices({required num n}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-        n,
-        zero: 'No devices found',
-        one: 'Found ${n} device',
-        many: 'Found ${n} devices',
-        other: 'Found ${n} devices',
-      );
-
-  /// en: '(zero) {Currently sharing no file} (one) {Currently sharing $n file} (many) {Currently sharing $n files} (other) {Currently sharing $n files}'
-  String receiveShareFiles({required num n}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-        n,
-        zero: 'Currently sharing no file',
-        one: 'Currently sharing ${n} file',
-        many: 'Currently sharing ${n} files',
-        other: 'Currently sharing ${n} files',
-      );
-
-  /// en: '(zero) {You are currently sharing no file} (one) {You are currently sharing $n file} (many) {You are currently sharing $n files} (other) {You are currently sharing $n files}'
-  String shareFiles({required num n}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-        n,
-        zero: 'You are currently sharing no file',
-        one: 'You are currently sharing ${n} file',
-        many: 'You are currently sharing ${n} files',
-        other: 'You are currently sharing ${n} files',
-      );
+	/// Returns the current translations of the given [context].
+	///
+	/// Usage:
+	/// final t = Translations.of(context);
+	static Translations of(BuildContext context) => InheritedLocaleData.of<AppLocale, Translations>(context).translations;
+
+	/// You can call this constructor and build your own translation instance of this locale.
+	/// Constructing via the enum [AppLocale.build] is preferred.
+	Translations({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
+		: assert(overrides == null, 'Set "translation_overrides: true" in order to enable this feature.'),
+		  $meta = meta ?? TranslationMetadata(
+		    locale: AppLocale.en,
+		    overrides: overrides ?? {},
+		    cardinalResolver: cardinalResolver,
+		    ordinalResolver: ordinalResolver,
+		  ) {
+		$meta.setFlatMapFunction(_flatMapFunction);
+	}
 
-  /// en: 'Downloads'
-  String get actionDownloads => 'Downloads';
+	/// Metadata for the translations of <en>.
+	@override final TranslationMetadata<AppLocale, Translations> $meta;
 
-  /// en: 'App Settings'
-  String get actionSettings => 'App Settings';
+	/// Access flat map
+	dynamic operator[](String key) => $meta.getTranslation(key);
 
-  /// en: 'Add files'
-  String get addFiles => 'Add files';
+	late final Translations _root = this; // ignore: unused_field
 
-  /// en: 'Add more files'
-  String get addMoreFiles => 'Add more files';
+	Translations $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => Translations(meta: meta ?? this.$meta);
 
-  /// en: 'Address Copied to Clipboard'
-  String get addressCopiedMsg => 'Address Copied to Clipboard';
+	// Translations
 
-  /// en: 'Flutter Sharez'
-  String get appTitle => 'Quvlox Share';
+	/// en: 'English'
+	String get locale_en => 'English';
 
-  /// en: 'Cancel'
-  String get cancel => 'Cancel';
+	/// en: 'Español'
+	String get locale_es => 'Español';
 
-  /// en: 'Change Language'
-  String get changeLanguage => 'Change Language';
+	/// en: 'Odia'
+	String get locale_or => 'Odia';
 
-  /// en: 'Connect'
-  String get connect => 'Connect';
+	/// en: '(zero) {No devices found} (one) {Found $n device} (many) {Found $n devices} (other) {Found $n devices}'
+	String foundDevices({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		zero: 'No devices found',
+		one: 'Found ${n} device',
+		many: 'Found ${n} devices',
+		other: 'Found ${n} devices',
+	);
 
-  /// en: 'Copy Address'
-  String get copyAddressTooltip => 'Copy Address';
+	/// en: '(zero) {Currently sharing no file} (one) {Currently sharing $n file} (many) {Currently sharing $n files} (other) {Currently sharing $n files}'
+	String receiveShareFiles({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		zero: 'Currently sharing no file',
+		one: 'Currently sharing ${n} file',
+		many: 'Currently sharing ${n} files',
+		other: 'Currently sharing ${n} files',
+	);
 
-  /// en: 'IP Copied to Clipboard'
-  String get copyIpMessage => 'IP Copied to Clipboard';
+	/// en: '(zero) {You are currently sharing no file} (one) {You are currently sharing $n file} (many) {You are currently sharing $n files} (other) {You are currently sharing $n files}'
+	String shareFiles({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		zero: 'You are currently sharing no file',
+		one: 'You are currently sharing ${n} file',
+		many: 'You are currently sharing ${n} files',
+		other: 'You are currently sharing ${n} files',
+	);
 
-  /// en: 'Copy IP'
-  String get copyIpTooltip => 'Copy IP';
+	/// en: 'Downloads'
+	String get actionDownloads => 'Downloads';
 
-  /// en: 'Counter'
-  String get counterAppBarTitle => 'Counter';
+	/// en: 'App Settings'
+	String get actionSettings => 'App Settings';
 
-  /// en: 'Developed By Shreeman Arjun Made with 💙 Riverpod '
-  String get developedBy =>
-      'Developed By Shreeman Arjun \nMade with 💙 Riverpod ';
+	/// en: 'Add files'
+	String get addFiles => 'Add files';
 
-  /// en: 'No'
-  String get dialogActionNo => 'No';
+	/// en: 'Add more files'
+	String get addMoreFiles => 'Add more files';
 
-  /// en: 'Yes'
-  String get dialogActionYes => 'Yes';
+	/// en: 'Address Copied to Clipboard'
+	String get addressCopiedMsg => 'Address Copied to Clipboard';
 
-  /// en: 'Downloads'
-  String get downloads => 'Downloads';
+	/// en: 'Quvlox Share'
+	String get appTitle => 'Quvlox Share';
 
-  /// en: 'Enter IP'
-  String get enterIp => 'Enter IP';
+	/// en: 'Cancel'
+	String get cancel => 'Cancel';
 
-  /// en: 'Enter Port'
-  String get enterPort => 'Enter Port';
+	/// en: 'Change Language'
+	String get changeLanguage => 'Change Language';
 
-  /// en: 'IP'
-  String get ipLablel => 'IP';
+	/// en: 'Connect'
+	String get connect => 'Connect';
 
-  /// en: 'Manually Add'
-  String get manuallyAdd => 'Manually Add';
+	/// en: 'Copy Address'
+	String get copyAddressTooltip => 'Copy Address';
 
-  /// en: 'No devices in the network!'
-  String get noDevicesinNetwork => 'No devices in the network!';
+	/// en: 'IP Copied to Clipboard'
+	String get copyIpMessage => 'IP Copied to Clipboard';
 
-  /// en: 'No files selected'
-  String get noFileSelected => 'No files selected';
+	/// en: 'Copy IP'
+	String get copyIpTooltip => 'Copy IP';
 
-  /// en: 'No files selected yet'
-  String get noFilesSelectedYet => 'No files selected yet';
+	/// en: 'Counter'
+	String get counterAppBarTitle => 'Counter';
 
-  /// en: 'OK'
-  String get ok => 'OK';
+	/// en: 'Developed By Shreeman Arjun Made with 💙 Riverpod '
+	String get developedBy => 'Developed By Shreeman Arjun \nMade with 💙 Riverpod ';
 
-  /// en: 'OS name Copied to Clipboard'
-  String get osCopyMessage => 'OS name Copied to Clipboard';
+	/// en: 'No'
+	String get dialogActionNo => 'No';
 
-  /// en: 'OS Name'
-  String get osLable => 'OS Name';
+	/// en: 'Yes'
+	String get dialogActionYes => 'Yes';
 
-  /// en: 'Copy OS Name'
-  String get osTooltip => 'Copy OS Name';
+	/// en: 'Downloads'
+	String get downloads => 'Downloads';
 
-  /// en: 'OS Version'
-  String get osVersionLabel => 'OS Version';
+	/// en: 'Enter IP'
+	String get enterIp => 'Enter IP';
 
-  /// en: 'OS version Copied to Clipboard'
-  String get osVersionMsg => 'OS version Copied to Clipboard';
+	/// en: 'Enter Port'
+	String get enterPort => 'Enter Port';
 
-  /// en: 'Copy OS Version'
-  String get osVersiontooltip => 'Copy OS Version';
+	/// en: 'IP'
+	String get ipLablel => 'IP';
 
-  /// en: 'Port'
-  String get portLabel => 'Port';
+	/// en: 'Manually Add'
+	String get manuallyAdd => 'Manually Add';
 
-  /// en: 'Port Copied to Clipboard'
-  String get portMessage => 'Port Copied to Clipboard';
+	/// en: 'No devices in the network!'
+	String get noDevicesinNetwork => 'No devices in the network!';
 
-  /// en: 'Copy Port'
-  String get portTolltip => 'Copy Port';
+	/// en: 'No files selected'
+	String get noFileSelected => 'No files selected';
 
-  /// en: 'QR Scan'
-  String get qrScan => 'QR Scan';
+	/// en: 'No files selected yet'
+	String get noFilesSelectedYet => 'No files selected yet';
 
-  /// en: 'QR Scanner not supported in desktop.Please connect manually.'
-  String get qrscannotSupported =>
-      'QR Scanner not supported in desktop.Please connect manually.';
+	/// en: 'OK'
+	String get ok => 'OK';
 
-  /// en: 'Receive'
-  String get receiveLbl => 'Receive';
+	/// en: 'OS name Copied to Clipboard'
+	String get osCopyMessage => 'OS name Copied to Clipboard';
 
-  /// en: 'Report'
-  String get report => 'Report';
+	/// en: 'OS Name'
+	String get osLable => 'OS Name';
 
-  /// en: 'Report a Bug'
-  String get reportABug => 'Report a Bug';
+	/// en: 'Copy OS Name'
+	String get osTooltip => 'Copy OS Name';
 
-  /// en: 'If you find bugs/issues or suggestions, please file a report to github issues.'
-  String get reportDescription =>
-      'If you find bugs/issues or suggestions, please file a report to github issues.';
+	/// en: 'OS Version'
+	String get osVersionLabel => 'OS Version';
 
-  /// en: 'Rescan'
-  String get rescan => 'Rescan';
+	/// en: 'OS version Copied to Clipboard'
+	String get osVersionMsg => 'OS version Copied to Clipboard';
 
-  /// en: 'Scanning all device in your network'
-  String get scanningNetwork => 'Scanning all device in your network';
+	/// en: 'Copy OS Version'
+	String get osVersiontooltip => 'Copy OS Version';
 
-  /// en: 'Send'
-  String get sendLbl => 'Send';
+	/// en: 'Port'
+	String get portLabel => 'Port';
 
-  /// en: 'Server stopped'
-  String get sendStateServerStopped => 'Server stopped';
+	/// en: 'Port Copied to Clipboard'
+	String get portMessage => 'Port Copied to Clipboard';
 
-  /// en: 'Setting up server to share your files'
-  String get settingUpServer => 'Setting up server to share your files';
+	/// en: 'Copy Port'
+	String get portTolltip => 'Copy Port';
 
-  /// en: 'Settings'
-  String get settingsPage => 'Settings';
+	/// en: 'QR Scan'
+	String get qrScan => 'QR Scan';
 
-  /// en: 'You can access the server by following infomation '
-  String get shareInfoMessage =>
-      'You can access the server by following infomation ';
+	/// en: 'QR Scanner not supported in desktop.Please connect manually.'
+	String get qrscannotSupported => 'QR Scanner not supported in desktop.Please connect manually.';
 
-  /// en: 'Share on Web'
-  String get shareOnWeb => 'Share on Web';
+	/// en: 'Receive'
+	String get receiveLbl => 'Receive';
 
-  /// en: 'Please visit the below link in a browser to acess all you shared files'
-  String get shareWebMsg =>
-      'Please visit the below link in a browser to acess all you shared files';
+	/// en: 'Report'
+	String get report => 'Report';
 
-  /// en: 'Show files'
-  String get showFiles => 'Show files';
+	/// en: 'Report a Bug'
+	String get reportABug => 'Report a Bug';
 
-  /// en: 'Stop Sharing'
-  String get stopSharing => 'Stop Sharing';
+	/// en: 'If you find bugs/issues or suggestions, please file a report to github issues.'
+	String get reportDescription => 'If you find bugs/issues or suggestions, please file a report to github issues.';
 
-  /// en: 'Are you sure to stop sharing?'
-  String get stopSharingTitle => 'Are you sure to stop sharing?';
+	/// en: 'Rescan'
+	String get rescan => 'Rescan';
 
-  /// en: 'Switch Theme'
-  String get switchTheme => 'Switch Theme';
+	/// en: 'Scanning all device in your network'
+	String get scanningNetwork => 'Scanning all device in your network';
 
-  /// en: 'Please make sure you have connected to same wifi.'
-  String get wifiWarning => 'Please make sure you have connected to same wifi.';
+	/// en: 'Send'
+	String get sendLbl => 'Send';
+
+	/// en: 'Server stopped'
+	String get sendStateServerStopped => 'Server stopped';
+
+	/// en: 'Setting up server to share your files'
+	String get settingUpServer => 'Setting up server to share your files';
+
+	/// en: 'Settings'
+	String get settingsPage => 'Settings';
+
+	/// en: 'You can access the server by following infomation '
+	String get shareInfoMessage => 'You can access the server by following infomation ';
+
+	/// en: 'Share on Web'
+	String get shareOnWeb => 'Share on Web';
+
+	/// en: 'Please visit the below link in a browser to acess all you shared files'
+	String get shareWebMsg => 'Please visit the below link in a browser to acess all you shared files';
+
+	/// en: 'Show files'
+	String get showFiles => 'Show files';
+
+	/// en: 'Stop Sharing'
+	String get stopSharing => 'Stop Sharing';
+
+	/// en: 'Are you sure to stop sharing?'
+	String get stopSharingTitle => 'Are you sure to stop sharing?';
+
+	/// en: 'Switch Theme'
+	String get switchTheme => 'Switch Theme';
+
+	/// en: 'Please make sure you have connected to same wifi.'
+	String get wifiWarning => 'Please make sure you have connected to same wifi.';
+
+	/// en: 'العربية'
+	String get locale_ar => 'العربية';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -265,94 +246,70 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 /// The Dart AOT compiler has issues with very large switch statements,
 /// so the map is split into smaller functions (512 entries each).
 extension on Translations {
-  dynamic _flatMapFunction(String path) {
-    return switch (path) {
-      'locale_en' => 'English',
-      'locale_es' => 'Español',
-      'locale_or' => 'Odia',
-      'foundDevices' => ({required num n}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-            n,
-            zero: 'No devices found',
-            one: 'Found ${n} device',
-            many: 'Found ${n} devices',
-            other: 'Found ${n} devices',
-          ),
-      'receiveShareFiles' => ({required num n}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-            n,
-            zero: 'Currently sharing no file',
-            one: 'Currently sharing ${n} file',
-            many: 'Currently sharing ${n} files',
-            other: 'Currently sharing ${n} files',
-          ),
-      'shareFiles' => ({required num n}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-            n,
-            zero: 'You are currently sharing no file',
-            one: 'You are currently sharing ${n} file',
-            many: 'You are currently sharing ${n} files',
-            other: 'You are currently sharing ${n} files',
-          ),
-      'actionDownloads' => 'Downloads',
-      'actionSettings' => 'App Settings',
-      'addFiles' => 'Add files',
-      'addMoreFiles' => 'Add more files',
-      'addressCopiedMsg' => 'Address Copied to Clipboard',
-      'appTitle' => 'Flutter Sharez',
-      'cancel' => 'Cancel',
-      'changeLanguage' => 'Change Language',
-      'connect' => 'Connect',
-      'copyAddressTooltip' => 'Copy Address',
-      'copyIpMessage' => 'IP Copied to Clipboard',
-      'copyIpTooltip' => 'Copy IP',
-      'counterAppBarTitle' => 'Counter',
-      'developedBy' => 'Developed By Shreeman Arjun \nMade with 💙 Riverpod ',
-      'dialogActionNo' => 'No',
-      'dialogActionYes' => 'Yes',
-      'downloads' => 'Downloads',
-      'enterIp' => 'Enter IP',
-      'enterPort' => 'Enter Port',
-      'ipLablel' => 'IP',
-      'manuallyAdd' => 'Manually Add',
-      'noDevicesinNetwork' => 'No devices in the network!',
-      'noFileSelected' => 'No files selected',
-      'noFilesSelectedYet' => 'No files selected yet',
-      'ok' => 'OK',
-      'osCopyMessage' => 'OS name Copied to Clipboard',
-      'osLable' => 'OS Name',
-      'osTooltip' => 'Copy OS Name',
-      'osVersionLabel' => 'OS Version',
-      'osVersionMsg' => 'OS version Copied to Clipboard',
-      'osVersiontooltip' => 'Copy OS Version',
-      'portLabel' => 'Port',
-      'portMessage' => 'Port Copied to Clipboard',
-      'portTolltip' => 'Copy Port',
-      'qrScan' => 'QR Scan',
-      'qrscannotSupported' =>
-        'QR Scanner not supported in desktop.Please connect manually.',
-      'receiveLbl' => 'Receive',
-      'report' => 'Report',
-      'reportABug' => 'Report a Bug',
-      'reportDescription' =>
-        'If you find bugs/issues or suggestions, please file a report to github issues.',
-      'rescan' => 'Rescan',
-      'scanningNetwork' => 'Scanning all device in your network',
-      'sendLbl' => 'Send',
-      'sendStateServerStopped' => 'Server stopped',
-      'settingUpServer' => 'Setting up server to share your files',
-      'settingsPage' => 'Settings',
-      'shareInfoMessage' =>
-        'You can access the server by following infomation ',
-      'shareOnWeb' => 'Share on Web',
-      'shareWebMsg' =>
-        'Please visit the below link in a browser to acess all you shared files',
-      'showFiles' => 'Show files',
-      'stopSharing' => 'Stop Sharing',
-      'stopSharingTitle' => 'Are you sure to stop sharing?',
-      'switchTheme' => 'Switch Theme',
-      'wifiWarning' => 'Please make sure you have connected to same wifi.',
-      _ => null,
-    };
-  }
+	dynamic _flatMapFunction(String path) {
+		return switch (path) {
+			'locale_en' => 'English',
+			'locale_es' => 'Español',
+			'locale_or' => 'Odia',
+			'foundDevices' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, zero: 'No devices found', one: 'Found ${n} device', many: 'Found ${n} devices', other: 'Found ${n} devices', ), 
+			'receiveShareFiles' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, zero: 'Currently sharing no file', one: 'Currently sharing ${n} file', many: 'Currently sharing ${n} files', other: 'Currently sharing ${n} files', ), 
+			'shareFiles' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, zero: 'You are currently sharing no file', one: 'You are currently sharing ${n} file', many: 'You are currently sharing ${n} files', other: 'You are currently sharing ${n} files', ), 
+			'actionDownloads' => 'Downloads',
+			'actionSettings' => 'App Settings',
+			'addFiles' => 'Add files',
+			'addMoreFiles' => 'Add more files',
+			'addressCopiedMsg' => 'Address Copied to Clipboard',
+			'appTitle' => 'Quvlox Share',
+			'cancel' => 'Cancel',
+			'changeLanguage' => 'Change Language',
+			'connect' => 'Connect',
+			'copyAddressTooltip' => 'Copy Address',
+			'copyIpMessage' => 'IP Copied to Clipboard',
+			'copyIpTooltip' => 'Copy IP',
+			'counterAppBarTitle' => 'Counter',
+			'developedBy' => 'Developed By Shreeman Arjun \nMade with 💙 Riverpod ',
+			'dialogActionNo' => 'No',
+			'dialogActionYes' => 'Yes',
+			'downloads' => 'Downloads',
+			'enterIp' => 'Enter IP',
+			'enterPort' => 'Enter Port',
+			'ipLablel' => 'IP',
+			'manuallyAdd' => 'Manually Add',
+			'noDevicesinNetwork' => 'No devices in the network!',
+			'noFileSelected' => 'No files selected',
+			'noFilesSelectedYet' => 'No files selected yet',
+			'ok' => 'OK',
+			'osCopyMessage' => 'OS name Copied to Clipboard',
+			'osLable' => 'OS Name',
+			'osTooltip' => 'Copy OS Name',
+			'osVersionLabel' => 'OS Version',
+			'osVersionMsg' => 'OS version Copied to Clipboard',
+			'osVersiontooltip' => 'Copy OS Version',
+			'portLabel' => 'Port',
+			'portMessage' => 'Port Copied to Clipboard',
+			'portTolltip' => 'Copy Port',
+			'qrScan' => 'QR Scan',
+			'qrscannotSupported' => 'QR Scanner not supported in desktop.Please connect manually.',
+			'receiveLbl' => 'Receive',
+			'report' => 'Report',
+			'reportABug' => 'Report a Bug',
+			'reportDescription' => 'If you find bugs/issues or suggestions, please file a report to github issues.',
+			'rescan' => 'Rescan',
+			'scanningNetwork' => 'Scanning all device in your network',
+			'sendLbl' => 'Send',
+			'sendStateServerStopped' => 'Server stopped',
+			'settingUpServer' => 'Setting up server to share your files',
+			'settingsPage' => 'Settings',
+			'shareInfoMessage' => 'You can access the server by following infomation ',
+			'shareOnWeb' => 'Share on Web',
+			'shareWebMsg' => 'Please visit the below link in a browser to acess all you shared files',
+			'showFiles' => 'Show files',
+			'stopSharing' => 'Stop Sharing',
+			'stopSharingTitle' => 'Are you sure to stop sharing?',
+			'switchTheme' => 'Switch Theme',
+			'wifiWarning' => 'Please make sure you have connected to same wifi.',
+			'locale_ar' => 'العربية',
+			_ => null,
+		};
+	}
 }

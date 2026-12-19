@@ -37,6 +37,7 @@ class AppLocalePopUp extends ConsumerWidget {
             AppLocale.en => await AppLocale.en.build(),
             AppLocale.es => await AppLocale.es.build(),
             AppLocale.or => await AppLocale.or.build(),
+            AppLocale.ar => await AppLocale.ar.build(),
           };
           ref.read(translationsPod.notifier).update(
                 (state) => update,
