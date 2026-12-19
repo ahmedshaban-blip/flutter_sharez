@@ -20,7 +20,7 @@ import 'package:flutter_sharez/features/send/view/widgets/transfer_log_card.dart
 import 'package:flutter_sharez/features/send/view/widgets/send_actions.dart';
 import 'package:flutter_sharez/features/send/view/widgets/share_on_web.dart';
 import 'package:flutter_sharez/features/send/controller/send_notifier_pod.dart';
-import 'package:flutter_sharez/features/send/controller/receiver_discovery_pod.dart';
+import 'package:flutter_sharez/features/send/controller/receiver_discovery_cubit.dart';
 import 'package:flutter_sharez/shared/helper/global_helper.dart';
 import 'package:flutter_sharez/shared/riverpod_ext/asynvalue_easy_when.dart';
 import 'package:flutter_sharez/shared/widget/os_logo.dart';
@@ -299,7 +299,8 @@ class _StartedServerViewState extends ConsumerState<StartedServerView>
   Widget _buildNearbyReceivers(ShadThemeData theme) {
     return Consumer(
       builder: (context, ref, child) {
-        final receiversAsync = ref.watch(receiverDiscoveryProvider);
+        context.read<ReceiverDiscoveryCubit>().ensureStarted();
+        final receiversAsync = context.watch<ReceiverDiscoveryCubit>().state;
 
         return receiversAsync.easyWhen(
           data: (receivers) {
@@ -383,9 +384,7 @@ class _StartedServerViewState extends ConsumerState<StartedServerView>
                       size: ShadButtonSize.sm,
                       child: const Text("Restart Discovery"),
                       onPressed: () {
-                        ref
-                            .read(receiverDiscoveryProvider.notifier)
-                            .restart();
+                        context.read<ReceiverDiscoveryCubit>().restart();
                       },
                     ),
                   ],
