@@ -5,11 +5,12 @@ import 'package:flutter_sharez/core/router/router.gr.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_sharez/features/receive/controller/receive_servers_cubit.dart';
 import 'package:flutter_sharez/features/receive/view/widget/connect_btn.dart';
+import 'package:flutter_sharez/features/receive/view/widgets/no_devices_state.dart';
+import 'package:flutter_sharez/features/receive/view/widgets/scanning_state.dart';
 import 'package:flutter_sharez/shared/riverpod_ext/asynvalue_easy_when.dart';
 import 'package:flutter_sharez/shared/widget/os_logo.dart';
 import 'package:flutter_sharez/translation_pod.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
-import 'package:lottie/lottie.dart';
 
 @RoutePage(
   deferredLoading: true,
@@ -33,12 +34,12 @@ class ReceiveStatePage extends ConsumerWidget {
           return okserversAsync.easyWhen(
             data: (sendermodels) {
               if (sendermodels.isEmpty) {
-                return _buildEmptyState(context, ref, t);
+                return const NoDevicesState();
               } else {
                 return _buildDeviceList(context, ref, sendermodels, t);
               }
             },
-            loadingWidget: () => _buildLoadingState(context, t),
+            loadingWidget: () => const ScanningState(),
             skipLoadingOnRefresh: false,
             skipLoadingOnReload: false,
           );
@@ -83,104 +84,6 @@ class ReceiveStatePage extends ConsumerWidget {
             ],
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _buildEmptyState(BuildContext context, WidgetRef ref, dynamic t) {
-    final theme = ShadTheme.of(context);
-    return Center(
-      child: ListView(
-        shrinkWrap: true,
-        padding: const EdgeInsets.symmetric(horizontal: 24),
-        children: [
-          Lottie.asset(
-            'assets/anim/scanning.json',
-            height: 200,
-            reverse: true,
-          ),
-          const SizedBox(height: 24),
-          Text(
-            t.noDevicesinNetwork,
-            style: theme.textTheme.h3.copyWith(fontWeight: FontWeight.w600),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 8),
-          Text(
-            "Ensure sender is on the same Wi-Fi network.",
-            style: theme.textTheme.muted,
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 32),
-          Center(
-            child: ShadButton(
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(LucideIcons.refreshCw, size: 16),
-                  const SizedBox(width: 8),
-                  Text(t.rescan),
-                ],
-              ),
-              onPressed: () {
-                context.read<ReceiveServersCubit>().rescan();
-              },
-            ),
-          ),
-          const SizedBox(height: 24),
-          ShadCard(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              children: [
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(LucideIcons.wifi,
-                        size: 16, color: theme.colorScheme.primary),
-                    const SizedBox(width: 8),
-                    const Text(
-                      "No common Wi-Fi?",
-                      style: TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  "Ask the sender to start a Hotspot and scan their QR code to join and share at maximum speed.",
-                  style: theme.textTheme.muted,
-                  textAlign: TextAlign.center,
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildLoadingState(BuildContext context, dynamic t) {
-    final theme = ShadTheme.of(context);
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Lottie.asset(
-            'assets/anim/scanning.json',
-            height: 200,
-          ),
-          const SizedBox(height: 24),
-          Text(
-            t.scanningNetwork,
-            style: theme.textTheme.large.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            "Looking for nearby devices...",
-            style: theme.textTheme.muted,
-          ),
-        ],
       ),
     );
   }
