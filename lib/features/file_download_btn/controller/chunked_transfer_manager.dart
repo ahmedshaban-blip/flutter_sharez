@@ -167,11 +167,22 @@ class ChunkedTransferManager {
     for (var token in _cancelTokens) {
       token.cancel();
     }
-    // Clean up temp files
+    unawaited(_removeParts());
+  }
+
+  /// Removes the partial files once the cancelled streams have closed their
+  /// sinks. Windows refuses to delete a file that is still open, so this waits
+  /// and retries instead of failing the cancel.
+  Future<void> _removeParts() async {
     for (int i = 0; i < parallelChunks; i++) {
       final file = File('$savePath.part$i');
-      if (file.existsSync()) {
-        file.deleteSync();
+      for (int attempt = 0; attempt < 10; attempt++) {
+        try {
+          if (file.existsSync()) file.deleteSync();
+          break;
+        } on FileSystemException {
+          await Future<void>.delayed(const Duration(milliseconds: 50));
+        }
       }
     }
   }
