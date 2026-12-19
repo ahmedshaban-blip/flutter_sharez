@@ -48,4 +48,4 @@ app.*.map.json
 .gemini/
 
 # GitHub App credentials
-gha-creds-*.json
+gha-creds-*.jsondist/

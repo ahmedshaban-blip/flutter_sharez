@@ -1,0 +1,70 @@
+name: Windows release
+
+# Builds the Windows app on a real Windows machine and uploads two things:
+#   quvlox-share-windows-installer  the setup.exe you double-click to install
+#   quvlox-share-windows-x64        the bare runnable folder, for a portable copy
+on:
+  push:
+    branches: [main, 'instinct/**']
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Install Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          # The committed pubspec.lock needs at least 3.38.4 and does not
+          # resolve on 3.50, so the build pins the version the app is built
+          # with locally.
+          flutter-version: 3.44.9
+          cache: true
+
+      - name: Enable Windows desktop
+        run: flutter config --enable-windows-desktop
+
+      - name: Fetch packages
+        run: flutter pub get
+
+      - name: Analyse
+        run: flutter analyze
+
+      # Gating on purpose: a green job that ignores a red test is worse than a
+      # red job.
+      - name: Test
+        run: flutter test
+
+      - name: Build the release
+        run: flutter build windows --release
+
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: Read the version from pubspec
+        id: version
+        shell: bash
+        run: |
+          v=$(sed -n 's/^version: *\([^+]*\).*/\1/p' pubspec.yaml)
+          echo "value=$v" >> "$GITHUB_OUTPUT"
+
+      - name: Build the installer
+        run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DAppVersion=${{ steps.version.outputs.value }} windows\installer\quvlox_share.iss'
+
+      - name: Upload the installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: quvlox-share-windows-installer
+          path: dist/*.exe
+          if-no-files-found: error
+
+      - name: Upload the runnable folder
+        uses: actions/upload-artifact@v4
+        with:
+          name: quvlox-share-windows-x64
+          path: build/windows/x64/runner/Release/
+          if-no-files-found: error
