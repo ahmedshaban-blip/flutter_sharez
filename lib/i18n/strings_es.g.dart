@@ -113,6 +113,25 @@ class TranslationsEs with BaseTranslations<AppLocale, Translations> implements T
 	@override String get switchTheme => 'Cambiar tema';
 	@override String get wifiWarning => 'Asegúrese de haber conectado al mismo wifi.';
 	@override String get locale_ar => 'العربية';
+	@override String get deviceIdentity => 'Identidad del dispositivo';
+	@override String get deviceNameLabel => 'Nombre del dispositivo';
+	@override String get deviceNameHint => 'Define el identificador de tu dispositivo';
+	@override String get serverBehavior => 'Comportamiento del servidor';
+	@override String get autoStartServer => 'Iniciar el servidor automáticamente';
+	@override String get autoStartServerHint => 'El servidor arranca en cuanto eliges archivos';
+	@override String get storageSection => 'Almacenamiento';
+	@override String get downloadLocation => 'Ubicación de descargas';
+	@override String get systemDefault => 'Predeterminado del sistema';
+	@override String get appearanceSection => 'Apariencia';
+	@override String get themeMode => 'Modo del tema';
+	@override String get themeAccent => 'Color del tema';
+	@override String get changeColor => 'Cambiar color';
+	@override String get preferences => 'Preferencias';
+	@override String get editDeviceName => 'Editar el nombre del dispositivo';
+	@override String get editDeviceNameHint => 'Este nombre lo ven los demás dispositivos de tu red.';
+	@override String get save => 'Guardar';
+	@override String get pickCustomColor => 'Elige un color propio';
+	@override String get pickCustomColorHint => 'Elige un color para generar tu tema.';
 }
 
 /// The flat map containing all translations for locale <es>.
@@ -184,6 +203,25 @@ extension on TranslationsEs {
 			'switchTheme' => 'Cambiar tema',
 			'wifiWarning' => 'Asegúrese de haber conectado al mismo wifi.',
 			'locale_ar' => 'العربية',
+			'deviceIdentity' => 'Identidad del dispositivo',
+			'deviceNameLabel' => 'Nombre del dispositivo',
+			'deviceNameHint' => 'Define el identificador de tu dispositivo',
+			'serverBehavior' => 'Comportamiento del servidor',
+			'autoStartServer' => 'Iniciar el servidor automáticamente',
+			'autoStartServerHint' => 'El servidor arranca en cuanto eliges archivos',
+			'storageSection' => 'Almacenamiento',
+			'downloadLocation' => 'Ubicación de descargas',
+			'systemDefault' => 'Predeterminado del sistema',
+			'appearanceSection' => 'Apariencia',
+			'themeMode' => 'Modo del tema',
+			'themeAccent' => 'Color del tema',
+			'changeColor' => 'Cambiar color',
+			'preferences' => 'Preferencias',
+			'editDeviceName' => 'Editar el nombre del dispositivo',
+			'editDeviceNameHint' => 'Este nombre lo ven los demás dispositivos de tu red.',
+			'save' => 'Guardar',
+			'pickCustomColor' => 'Elige un color propio',
+			'pickCustomColorHint' => 'Elige un color para generar tu tema.',
 			_ => null,
 		};
 	}

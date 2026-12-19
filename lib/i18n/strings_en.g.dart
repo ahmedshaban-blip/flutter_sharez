@@ -238,6 +238,63 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'العربية'
 	String get locale_ar => 'العربية';
+
+	/// en: 'Device Identity'
+	String get deviceIdentity => 'Device Identity';
+
+	/// en: 'Device Name'
+	String get deviceNameLabel => 'Device Name';
+
+	/// en: 'Set your device identifier'
+	String get deviceNameHint => 'Set your device identifier';
+
+	/// en: 'Server Behavior'
+	String get serverBehavior => 'Server Behavior';
+
+	/// en: 'Auto-Start Server'
+	String get autoStartServer => 'Auto-Start Server';
+
+	/// en: 'Start the server as soon as files are selected'
+	String get autoStartServerHint => 'Start the server as soon as files are selected';
+
+	/// en: 'Storage'
+	String get storageSection => 'Storage';
+
+	/// en: 'Download Location'
+	String get downloadLocation => 'Download Location';
+
+	/// en: 'System Default'
+	String get systemDefault => 'System Default';
+
+	/// en: 'Appearance'
+	String get appearanceSection => 'Appearance';
+
+	/// en: 'Theme Mode'
+	String get themeMode => 'Theme Mode';
+
+	/// en: 'Theme Accent'
+	String get themeAccent => 'Theme Accent';
+
+	/// en: 'Change Color'
+	String get changeColor => 'Change Color';
+
+	/// en: 'Preferences'
+	String get preferences => 'Preferences';
+
+	/// en: 'Edit Device Name'
+	String get editDeviceName => 'Edit Device Name';
+
+	/// en: 'This name is visible to the other devices on your network.'
+	String get editDeviceNameHint => 'This name is visible to the other devices on your network.';
+
+	/// en: 'Save'
+	String get save => 'Save';
+
+	/// en: 'Pick a Custom Color'
+	String get pickCustomColor => 'Pick a Custom Color';
+
+	/// en: 'Select a color to generate your unique theme.'
+	String get pickCustomColorHint => 'Select a color to generate your unique theme.';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -309,6 +366,25 @@ extension on Translations {
 			'switchTheme' => 'Switch Theme',
 			'wifiWarning' => 'Please make sure you have connected to same wifi.',
 			'locale_ar' => 'العربية',
+			'deviceIdentity' => 'Device Identity',
+			'deviceNameLabel' => 'Device Name',
+			'deviceNameHint' => 'Set your device identifier',
+			'serverBehavior' => 'Server Behavior',
+			'autoStartServer' => 'Auto-Start Server',
+			'autoStartServerHint' => 'Start the server as soon as files are selected',
+			'storageSection' => 'Storage',
+			'downloadLocation' => 'Download Location',
+			'systemDefault' => 'System Default',
+			'appearanceSection' => 'Appearance',
+			'themeMode' => 'Theme Mode',
+			'themeAccent' => 'Theme Accent',
+			'changeColor' => 'Change Color',
+			'preferences' => 'Preferences',
+			'editDeviceName' => 'Edit Device Name',
+			'editDeviceNameHint' => 'This name is visible to the other devices on your network.',
+			'save' => 'Save',
+			'pickCustomColor' => 'Pick a Custom Color',
+			'pickCustomColorHint' => 'Select a color to generate your unique theme.',
 			_ => null,
 		};
 	}

@@ -113,6 +113,25 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 	@override String get stopSharingTitle => 'متأكد إنك عايز توقف المشاركة؟';
 	@override String get switchTheme => 'غيّر الثيم';
 	@override String get wifiWarning => 'اتأكد إنك متصل بنفس شبكة الواي فاي.';
+	@override String get deviceIdentity => 'هوية الجهاز';
+	@override String get deviceNameLabel => 'اسم الجهاز';
+	@override String get deviceNameHint => 'حدّد اسم جهازك على الشبكة';
+	@override String get serverBehavior => 'سلوك السيرفر';
+	@override String get autoStartServer => 'تشغيل السيرفر تلقائيًا';
+	@override String get autoStartServerHint => 'السيرفر يبدأ أول ما تختار الملفات';
+	@override String get storageSection => 'التخزين';
+	@override String get downloadLocation => 'مكان التنزيل';
+	@override String get systemDefault => 'الافتراضي من النظام';
+	@override String get appearanceSection => 'المظهر';
+	@override String get themeMode => 'وضع المظهر';
+	@override String get themeAccent => 'لون الواجهة';
+	@override String get changeColor => 'غيّر اللون';
+	@override String get preferences => 'التفضيلات';
+	@override String get editDeviceName => 'تعديل اسم الجهاز';
+	@override String get editDeviceNameHint => 'الاسم ده بيظهر للأجهزة التانية على شبكتك.';
+	@override String get save => 'حفظ';
+	@override String get pickCustomColor => 'اختار لون';
+	@override String get pickCustomColorHint => 'اختار لون وهنعملك ثيم خاص بيه.';
 }
 
 /// The flat map containing all translations for locale <ar>.
@@ -184,6 +203,25 @@ extension on TranslationsAr {
 			'stopSharingTitle' => 'متأكد إنك عايز توقف المشاركة؟',
 			'switchTheme' => 'غيّر الثيم',
 			'wifiWarning' => 'اتأكد إنك متصل بنفس شبكة الواي فاي.',
+			'deviceIdentity' => 'هوية الجهاز',
+			'deviceNameLabel' => 'اسم الجهاز',
+			'deviceNameHint' => 'حدّد اسم جهازك على الشبكة',
+			'serverBehavior' => 'سلوك السيرفر',
+			'autoStartServer' => 'تشغيل السيرفر تلقائيًا',
+			'autoStartServerHint' => 'السيرفر يبدأ أول ما تختار الملفات',
+			'storageSection' => 'التخزين',
+			'downloadLocation' => 'مكان التنزيل',
+			'systemDefault' => 'الافتراضي من النظام',
+			'appearanceSection' => 'المظهر',
+			'themeMode' => 'وضع المظهر',
+			'themeAccent' => 'لون الواجهة',
+			'changeColor' => 'غيّر اللون',
+			'preferences' => 'التفضيلات',
+			'editDeviceName' => 'تعديل اسم الجهاز',
+			'editDeviceNameHint' => 'الاسم ده بيظهر للأجهزة التانية على شبكتك.',
+			'save' => 'حفظ',
+			'pickCustomColor' => 'اختار لون',
+			'pickCustomColorHint' => 'اختار لون وهنعملك ثيم خاص بيه.',
 			_ => null,
 		};
 	}

@@ -113,6 +113,25 @@ class TranslationsOr with BaseTranslations<AppLocale, Translations> implements T
 	@override String get switchTheme => 'ଥିମ୍ ପରିବର୍ତ୍ତନ କରନ୍ତୁ ';
 	@override String get wifiWarning => 'ଦୟାକରି ନିଶ୍ଚିତ କରନ୍ତୁ ଯେ ଆପଣ ସମାନ ୱାଇଫାଇ ସହିତ ସଂଯୁକ୍ତ ଅଛନ୍ତି |';
 	@override String get locale_ar => 'العربية';
+	@override String get deviceIdentity => 'Device Identity';
+	@override String get deviceNameLabel => 'Device Name';
+	@override String get deviceNameHint => 'Set your device identifier';
+	@override String get serverBehavior => 'Server Behavior';
+	@override String get autoStartServer => 'Auto-Start Server';
+	@override String get autoStartServerHint => 'Start the server as soon as files are selected';
+	@override String get storageSection => 'Storage';
+	@override String get downloadLocation => 'Download Location';
+	@override String get systemDefault => 'System Default';
+	@override String get appearanceSection => 'Appearance';
+	@override String get themeMode => 'Theme Mode';
+	@override String get themeAccent => 'Theme Accent';
+	@override String get changeColor => 'Change Color';
+	@override String get preferences => 'Preferences';
+	@override String get editDeviceName => 'Edit Device Name';
+	@override String get editDeviceNameHint => 'This name is visible to the other devices on your network.';
+	@override String get save => 'Save';
+	@override String get pickCustomColor => 'Pick a Custom Color';
+	@override String get pickCustomColorHint => 'Select a color to generate your unique theme.';
 }
 
 /// The flat map containing all translations for locale <or>.
@@ -184,6 +203,25 @@ extension on TranslationsOr {
 			'switchTheme' => 'ଥିମ୍ ପରିବର୍ତ୍ତନ କରନ୍ତୁ ',
 			'wifiWarning' => 'ଦୟାକରି ନିଶ୍ଚିତ କରନ୍ତୁ ଯେ ଆପଣ ସମାନ ୱାଇଫାଇ ସହିତ ସଂଯୁକ୍ତ ଅଛନ୍ତି |',
 			'locale_ar' => 'العربية',
+			'deviceIdentity' => 'Device Identity',
+			'deviceNameLabel' => 'Device Name',
+			'deviceNameHint' => 'Set your device identifier',
+			'serverBehavior' => 'Server Behavior',
+			'autoStartServer' => 'Auto-Start Server',
+			'autoStartServerHint' => 'Start the server as soon as files are selected',
+			'storageSection' => 'Storage',
+			'downloadLocation' => 'Download Location',
+			'systemDefault' => 'System Default',
+			'appearanceSection' => 'Appearance',
+			'themeMode' => 'Theme Mode',
+			'themeAccent' => 'Theme Accent',
+			'changeColor' => 'Change Color',
+			'preferences' => 'Preferences',
+			'editDeviceName' => 'Edit Device Name',
+			'editDeviceNameHint' => 'This name is visible to the other devices on your network.',
+			'save' => 'Save',
+			'pickCustomColor' => 'Pick a Custom Color',
+			'pickCustomColorHint' => 'Select a color to generate your unique theme.',
 			_ => null,
 		};
 	}

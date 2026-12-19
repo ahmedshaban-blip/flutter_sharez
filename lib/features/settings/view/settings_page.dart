@@ -35,7 +35,7 @@ class SettingsPage extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
         children: [
-          _buildSectionHeader(context, "Device Identity"),
+          _buildSectionHeader(context, t.deviceIdentity),
           const SizedBox(height: 12),
           ShadCard(
             padding: EdgeInsets.zero,
@@ -43,8 +43,8 @@ class SettingsPage extends ConsumerWidget {
               children: [
                 ListTile(
                   leading: Icon(LucideIcons.smartphone),
-                  title: const Text("Device Name"),
-                  subtitle: Text(deviceName.isEmpty ? "Set your device identifier" : deviceName),
+                  title: Text(t.deviceNameLabel),
+                  subtitle: Text(deviceName.isEmpty ? t.deviceNameHint : deviceName),
                   trailing: ShadButton.ghost(
                     onPressed: () => _showDeviceNameDialog(context, ref, deviceName),
                     child: Icon(LucideIcons.pencil, size: 16),
@@ -54,7 +54,7 @@ class SettingsPage extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 24),
-          _buildSectionHeader(context, "Server Behavior"),
+          _buildSectionHeader(context, t.serverBehavior),
           const SizedBox(height: 12),
           ShadCard(
             padding: EdgeInsets.zero,
@@ -62,8 +62,8 @@ class SettingsPage extends ConsumerWidget {
               children: [
                 SwitchListTile.adaptive(
                   secondary: Icon(LucideIcons.zap),
-                  title: const Text("Auto-Start Server"),
-                  subtitle: const Text("Start server immediately when files are selected"),
+                  title: Text(t.autoStartServer),
+                  subtitle: Text(t.autoStartServerHint),
                   value: isAutoStart,
                   onChanged: (v) => context.read<SettingsCubit>().setAutoStartServer(v),
                   activeTrackColor: theme.colorScheme.primary,
@@ -72,7 +72,7 @@ class SettingsPage extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 24),
-          _buildSectionHeader(context, "Storage"),
+          _buildSectionHeader(context, t.storageSection),
           const SizedBox(height: 12),
           ShadCard(
             padding: EdgeInsets.zero,
@@ -80,9 +80,9 @@ class SettingsPage extends ConsumerWidget {
               children: [
                 ListTile(
                   leading: const Icon(LucideIcons.folder),
-                  title: const Text("Download Location"),
+                  title: Text(t.downloadLocation),
                   subtitle: Text(
-                    downloadPath ?? "System Default",
+                    downloadPath ?? t.systemDefault,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -101,7 +101,7 @@ class SettingsPage extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 24),
-          _buildSectionHeader(context, "Appearance"),
+          _buildSectionHeader(context, t.appearanceSection),
           const SizedBox(height: 12),
           ShadCard(
             padding: const EdgeInsets.symmetric(vertical: 16),
@@ -109,7 +109,7 @@ class SettingsPage extends ConsumerWidget {
               children: [
                 ListTile(
                   leading: const Icon(LucideIcons.palette),
-                  title: const Text("Theme Mode"),
+                  title: Text(t.themeMode),
                   trailing: const ThemeSegmentedBtn(),
                 ),
                 const Divider(),
@@ -122,13 +122,13 @@ class SettingsPage extends ConsumerWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            "Theme Accent",
+                            t.themeAccent,
                             style: theme.textTheme.small.copyWith(fontWeight: FontWeight.w600),
                           ),
                           if (context.watch<ThemeCubit>().state.accent == AppThemeAccent.custom)
                             ShadButton.ghost(
                               onPressed: () => _showCustomColorPicker(context, ref),
-                              child: Text("Change Color", style: TextStyle(fontSize: 12, color: theme.colorScheme.primary)),
+                              child: Text(t.changeColor, style: TextStyle(fontSize: 12, color: theme.colorScheme.primary)),
                             ),
                         ],
                       ),
@@ -194,7 +194,7 @@ class SettingsPage extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 24),
-          _buildSectionHeader(context, "Preferences"),
+          _buildSectionHeader(context, t.preferences),
           const SizedBox(height: 12),
           ShadCard(
             padding: EdgeInsets.zero,
@@ -228,19 +228,20 @@ class SettingsPage extends ConsumerWidget {
   }
 
   void _showDeviceNameDialog(BuildContext context, WidgetRef ref, String currentName) {
+    final t = ref.read(translationsPod);
     final controller = TextEditingController(text: currentName);
     showShadDialog(
       context: context,
       builder: (context) => ShadDialog(
-        title: const Text('Edit Device Name'),
-        description: const Text("This name will be visible to other devices on the network."),
+        title: Text(t.editDeviceName),
+        description: Text(t.editDeviceNameHint),
         actions: [
           ShadButton.outline(
-            child: const Text('Cancel'),
+            child: Text(t.cancel),
             onPressed: () => Navigator.pop(context),
           ),
           ShadButton(
-            child: const Text('Save'),
+            child: Text(t.save),
             onPressed: () {
               if (controller.text.isNotEmpty) {
                 context.read<SettingsCubit>().setDeviceName(controller.text);
@@ -262,14 +263,15 @@ class SettingsPage extends ConsumerWidget {
   }
 
   void _showCustomColorPicker(BuildContext context, WidgetRef ref) {
+    final t = ref.read(translationsPod);
     showShadDialog(
       context: context,
       builder: (context) => ShadDialog(
-        title: const Text('Pick a Custom Color'),
-        description: const Text("Select a color to generate your unique theme."),
+        title: Text(t.pickCustomColor),
+        description: Text(t.pickCustomColorHint),
         actions: [
           ShadButton.outline(
-            child: const Text('Cancel'),
+            child: Text(t.cancel),
             onPressed: () => Navigator.pop(context),
           ),
         ],
