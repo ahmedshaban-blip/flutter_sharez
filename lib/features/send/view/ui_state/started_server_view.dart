@@ -11,6 +11,7 @@ import 'package:flutter_sharez/data/service/sender/transfer_progress_pod.dart';
 import 'package:flutter_sharez/features/send/view/widgets/files_bottomsheet.dart';
 import 'package:flutter_sharez/features/send/view/widgets/privacy_note_card.dart';
 import 'package:flutter_sharez/features/send/view/widgets/recently_shared_card.dart';
+import 'package:flutter_sharez/features/send/view/widgets/send_hero_card.dart';
 import 'package:flutter_sharez/features/send/view/widgets/server_info_box.dart';
 import 'package:flutter_sharez/features/send/view/widgets/session_summary_card.dart';
 import 'package:flutter_sharez/features/send/view/widgets/shortcuts_hint_card.dart';
@@ -23,7 +24,6 @@ import 'package:flutter_sharez/shared/helper/global_helper.dart';
 import 'package:flutter_sharez/shared/riverpod_ext/asynvalue_easy_when.dart';
 import 'package:flutter_sharez/shared/widget/os_logo.dart';
 import 'package:flutter_sharez/translation_pod.dart';
-import 'package:lottie/lottie.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -133,224 +133,21 @@ class _StartedServerViewState extends ConsumerState<StartedServerView>
   }
 
   Widget _buildHeaderCard(ShadThemeData theme, dynamic t, bool isWide) {
-    return Consumer(builder: (context, ref, child) {
-      final files = ref.watch(selectedFilesPod);
-      final isEmpty = files.isEmpty;
-
-      return ShadCard(
-        padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 24),
-        child: isWide && isEmpty
-            ? Row(
-                children: [
-                  SizedBox(
-                    width: 140,
-                    height: 140,
-                    child: Lottie.asset(
-                      'assets/anim/starting_rocket.json',
-                      repeat: true,
-                    ),
-                  ),
-                  const SizedBox(width: 40),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "Ready to Share!",
-                          style: theme.textTheme.h3.copyWith(
-                            fontWeight: FontWeight.bold,
-                            color: theme.colorScheme.primary,
-                          ),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        Text(
-                          "Your local portal is live as: ${widget.serverInfo.deviceName}",
-                          style: theme.textTheme.muted,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        const SizedBox(height: 16),
-                        Row(
-                          children: [
-                            ShadButton(
-                              onPressed: selectFiles,
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  const Icon(LucideIcons.plus, size: 18),
-                                  const SizedBox(width: 8),
-                                  Text(t.addFiles),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            ShadTooltip(
-                              builder: (context) => const Text("Add Folder"),
-                              child: ShadButton.outline(
-                                onPressed: selectFolder,
-                                child: const Icon(LucideIcons.folderPlus, size: 18),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              )
-            : Column(
-                children: [
-                  if (isEmpty) ...[
-                    SizedBox(
-                      height: 130,
-                      child: Lottie.asset(
-                        'assets/anim/starting_rocket.json',
-                        repeat: true,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    Text(
-                      "Ready to Share!",
-                      style: theme.textTheme.h4.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: theme.colorScheme.primary,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      widget.serverInfo.deviceName,
-                      style: theme.textTheme.large.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 16),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: ShadButton(
-                            onPressed: selectFiles,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                const Icon(LucideIcons.plus, size: 18),
-                                const SizedBox(width: 8),
-                                Text(t.addFiles),
-                              ],
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        ShadTooltip(
-                          builder: (context) => const Text("Add Folder"),
-                          child: ShadButton.outline(
-                            onPressed: selectFolder,
-                            child: const Icon(LucideIcons.folderPlus, size: 18),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ] else ...[
-                    Row(
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(
-                            color:
-                                theme.colorScheme.primary.withValues(alpha: 0.1),
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(
-                            LucideIcons.fileBox,
-                            size: 24,
-                            color: theme.colorScheme.primary,
-                          ),
-                        ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                t.shareFiles(n: files.length),
-                                style: theme.textTheme.h4.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                ),
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                              Text(
-                                widget.serverInfo.deviceName,
-                                style: theme.textTheme.muted,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-                    LayoutBuilder(builder: (context, constraints) {
-                      return Row(
-                        children: [
-                          Flexible(
-                            child: ShadTooltip(
-                              builder: (context) => const Text("Add Files"),
-                              child: ShadButton(
-                                width: double.infinity,
-                                onPressed: selectFiles,
-                                child: const Icon(LucideIcons.plus, size: 18),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Flexible(
-                            child: ShadTooltip(
-                              builder: (context) => const Text("Add Folder"),
-                              child: ShadButton.outline(
-                                width: double.infinity,
-                                onPressed: selectFolder,
-                                child: const Icon(LucideIcons.folderPlus, size: 18),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Flexible(
-                            child: ShadTooltip(
-                              builder: (context) => const Text("Share Clipboard"),
-                              child: ShadButton.outline(
-                                width: double.infinity,
-                                onPressed: addClipboard,
-                                child: const Icon(LucideIcons.clipboardList, size: 18),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Flexible(
-                            flex: 2,
-                            child: ShadButton.outline(
-                              width: double.infinity,
-                              onPressed: () {
-                                showShadSheet(
-                                  context: context,
-                                  side: ShadSheetSide.bottom,
-                                  barrierColor: Colors.black.withValues(alpha: 0.4),
-                                  builder: (context) => const FilesBottomsheetView(),
-                                );
-                              },
-                              child: Text(
-                                t.showFiles,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                          ),
-                        ],
-                      );
-                    }),
-                  ],
-                ],
-              ),
-      );
-    });
+    return SendHeroCard(
+      deviceName: widget.serverInfo.deviceName,
+      isWide: isWide,
+      onAddFiles: selectFiles,
+      onAddFolder: selectFolder,
+      onClipboard: addClipboard,
+      onShowFiles: () {
+        showShadSheet(
+          context: context,
+          side: ShadSheetSide.bottom,
+          barrierColor: Colors.black.withValues(alpha: 0.4),
+          builder: (context) => const FilesBottomsheetView(),
+        );
+      },
+    );
   }
 
   Widget _buildQrCard(ShadThemeData theme, dynamic t) {
