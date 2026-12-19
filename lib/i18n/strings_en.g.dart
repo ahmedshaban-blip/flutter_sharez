@@ -107,7 +107,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get addressCopiedMsg => 'Address Copied to Clipboard';
 
   /// en: 'Flutter Sharez'
-  String get appTitle => 'Flutter Sharez';
+  String get appTitle => 'Quvlox Share';
 
   /// en: 'Cancel'
   String get cancel => 'Cancel';

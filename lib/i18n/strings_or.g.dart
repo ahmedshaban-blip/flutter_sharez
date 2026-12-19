@@ -93,7 +93,7 @@ class TranslationsOr
   @override
   String get addressCopiedMsg => 'କ୍ଲିପବୋର୍ଡରେ ଠିକଣା କପି ହୋଇଛି';
   @override
-  String get appTitle => 'Flutter Sharez';
+  String get appTitle => 'Quvlox Share';
   @override
   String get cancel => 'ବାତିଲ୍ କରନ୍ତୁ';
   @override

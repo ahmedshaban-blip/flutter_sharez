@@ -1,43 +1,38 @@
-import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sharez/core/local_storage/app_storage_pod.dart';
+import 'package:flutter_sharez/core/theme/quvlox_palette.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
+/// The 13 accents, all inside the Quvlox families.
+///
+/// Identifiers are the ones the previous build stored, so an existing choice
+/// still resolves; the labels and colours are the studio ones.
 enum AppThemeAccent {
-  midnight(
-      scheme: FlexScheme.deepBlue, name: "Midnight Blue", color: Colors.indigo),
-  cyberpunk(
-      scheme: FlexScheme.redWine, name: "Cyberpunk Red", color: Colors.red),
-  forest(
-      scheme: FlexScheme.greyLaw, name: "Forest Grey", color: Colors.blueGrey),
-  rose(scheme: FlexScheme.sakura, name: "Rose Garden", color: Colors.pink),
-  ocean(scheme: FlexScheme.blue, name: "Ocean Breeze", color: Colors.blue),
-  gold(scheme: FlexScheme.amber, name: "Amber Gold", color: Colors.amber),
-  purple(
-      scheme: FlexScheme.purpleM3, name: "Gothic Purple", color: Colors.purple),
-  wasabi(scheme: FlexScheme.wasabi, name: "Wasabi Green", color: Colors.green),
-  orange(
-      scheme: FlexScheme.orangeM3, name: "Flame Orange", color: Colors.orange),
-  vesuvius(
-      scheme: FlexScheme.vesuviusBurn,
-      name: "Vesuvius Burn",
-      color: Colors.brown),
-  bluish(
-      scheme: FlexScheme.brandBlue,
-      name: "Brand Blue",
-      color: Color(0xFF3B5998)),
-  mallard(
-      scheme: FlexScheme.mallardGreen,
-      name: "Mallard Green",
-      color: Color(0xFF006400)),
-  custom(scheme: FlexScheme.custom, name: "Custom Color", color: Colors.blue);
+  midnight(QuvloxAccent.midnight),
+  cyberpunk(QuvloxAccent.cyberpunk),
+  forest(QuvloxAccent.forest),
+  rose(QuvloxAccent.rose),
+  ocean(QuvloxAccent.ocean),
+  gold(QuvloxAccent.gold),
+  purple(QuvloxAccent.purple),
+  wasabi(QuvloxAccent.wasabi),
+  orange(QuvloxAccent.orange),
+  vesuvius(QuvloxAccent.vesuvius),
+  bluish(QuvloxAccent.bluish),
+  mallard(QuvloxAccent.mallard),
+  custom(QuvloxAccent.custom);
 
-  final FlexScheme scheme;
-  final String name;
-  final Color color;
-  const AppThemeAccent(
-      {required this.scheme, required this.name, required this.color});
+  const AppThemeAccent(this.accent);
+
+  final QuvloxAccent accent;
+
+  String get name => accent.label;
+
+  /// The stable identifier written to storage; the label is display only.
+  String get id => toString().split('.').last;
+
+  Color get color => accent.color;
 }
 
 class ThemeAccentState {
@@ -50,54 +45,53 @@ class ThemeAccentState {
       (accent == AppThemeAccent.custom ? customColor : accent.color) ??
       accent.color;
 
+  /// A Material scheme built from the Quvlox surfaces with [activeColor] as
+  /// the primary. Every value comes from the palette, never from a tonal
+  /// generator, so a preset cannot drift off the studio colours.
   ColorScheme getScheme(Brightness brightness) {
-    return SeedColorScheme.fromSeeds(
+    final p = brightness == Brightness.dark ? QuvloxPalette.dark : QuvloxPalette.light;
+    final primary = activeColor;
+    final onPrimary = QuvloxPalette.onColour(primary);
+    return ColorScheme(
       brightness: brightness,
-      primaryKey: activeColor,
-      tones: FlexTones.vivid(brightness),
+      primary: primary,
+      onPrimary: onPrimary,
+      primaryContainer: p.mist,
+      onPrimaryContainer: p.ink,
+      secondary: p.petrol,
+      onSecondary: QuvloxPalette.onColour(p.petrol),
+      secondaryContainer: p.mist,
+      onSecondaryContainer: p.ink,
+      tertiary: p.jade,
+      onTertiary: QuvloxPalette.onColour(p.jade),
+      tertiaryContainer: p.mist,
+      onTertiaryContainer: p.ink,
+      error: p.danger,
+      onError: Colors.white,
+      errorContainer: p.mist,
+      onErrorContainer: p.ink,
+      surface: p.card,
+      onSurface: p.ink,
+      surfaceContainerHighest: p.mist,
+      onSurfaceVariant: p.inkMuted,
+      outline: p.hairline,
+      outlineVariant: p.controlBorder,
+      shadow: const Color(0x140F172A),
+      scrim: const Color(0x730F172A),
+      inverseSurface: p.ink,
+      onInverseSurface: p.canvas,
+      inversePrimary: p.jade,
     );
   }
 
+  /// shadcn components keep the neutral slate surfaces; the Quvlox identity
+  /// lives in the Material theme and in [QuvloxPalette].
   ShadThemeData getShadTheme(Brightness brightness) {
-    // We map each accent to a predefined Shadcn scheme that feels similar.
-    // If not matching perfectly, we use Blue or Slate as base.
-    ShadColorScheme colorScheme;
-    if (brightness == Brightness.light) {
-      colorScheme = switch (accent) {
-        AppThemeAccent.midnight => ShadBlueColorScheme.light(),
-        AppThemeAccent.cyberpunk => ShadRedColorScheme.light(),
-        AppThemeAccent.forest => ShadSlateColorScheme.light(),
-        AppThemeAccent.rose => ShadRoseColorScheme.light(),
-        AppThemeAccent.ocean => ShadBlueColorScheme.light(),
-        AppThemeAccent.gold => ShadYellowColorScheme.light(),
-        AppThemeAccent.purple => ShadVioletColorScheme.light(),
-        AppThemeAccent.wasabi => ShadGreenColorScheme.light(),
-        AppThemeAccent.orange => ShadOrangeColorScheme.light(),
-        AppThemeAccent.vesuvius => ShadSlateColorScheme.light(),
-        AppThemeAccent.bluish => ShadBlueColorScheme.light(),
-        AppThemeAccent.mallard => ShadGreenColorScheme.light(),
-        AppThemeAccent.custom => ShadBlueColorScheme.light(),
-      };
-    } else {
-      colorScheme = switch (accent) {
-        AppThemeAccent.midnight => ShadBlueColorScheme.dark(),
-        AppThemeAccent.cyberpunk => ShadRedColorScheme.dark(),
-        AppThemeAccent.forest => ShadSlateColorScheme.dark(),
-        AppThemeAccent.rose => ShadRoseColorScheme.dark(),
-        AppThemeAccent.ocean => ShadBlueColorScheme.dark(),
-        AppThemeAccent.gold => ShadYellowColorScheme.dark(),
-        AppThemeAccent.purple => ShadVioletColorScheme.dark(),
-        AppThemeAccent.wasabi => ShadGreenColorScheme.dark(),
-        AppThemeAccent.orange => ShadOrangeColorScheme.dark(),
-        AppThemeAccent.vesuvius => ShadSlateColorScheme.dark(),
-        AppThemeAccent.bluish => ShadBlueColorScheme.dark(),
-        AppThemeAccent.mallard => ShadGreenColorScheme.dark(),
-        AppThemeAccent.custom => ShadBlueColorScheme.dark(),
-      };
-    }
     return ShadThemeData(
       brightness: brightness,
-      colorScheme: colorScheme,
+      colorScheme: brightness == Brightness.dark
+          ? ShadSlateColorScheme.dark()
+          : ShadSlateColorScheme.light(),
     );
   }
 
@@ -125,7 +119,7 @@ class ThemeAccentNotifier extends Notifier<ThemeAccentState> {
     AppThemeAccent accent = AppThemeAccent.midnight;
     if (saved != null) {
       accent = AppThemeAccent.values.firstWhere(
-        (e) => e.name == saved,
+        (e) => e.id == saved || e.name == saved,
         orElse: () => AppThemeAccent.midnight,
       );
     }
@@ -140,12 +134,12 @@ class ThemeAccentNotifier extends Notifier<ThemeAccentState> {
 
   void updateTheme(AppThemeAccent accent) {
     state = state.copyWith(accent: accent);
-    ref.read(appStorageProvider).put(key: _key, value: accent.name);
+    ref.read(appStorageProvider).put(key: _key, value: accent.id);
   }
 
   void updateCustomColor(Color color) {
     state = state.copyWith(accent: AppThemeAccent.custom, customColor: color);
-    ref.read(appStorageProvider).put(key: _key, value: AppThemeAccent.custom.name);
+    ref.read(appStorageProvider).put(key: _key, value: AppThemeAccent.custom.id);
     ref
         .read(appStorageProvider)
         .put(key: _customColorKey, value: color.toARGB32().toRadixString(16));

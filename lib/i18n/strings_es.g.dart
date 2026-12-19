@@ -93,7 +93,7 @@ class TranslationsEs
   @override
   String get addressCopiedMsg => 'Dirección copiada al portapapeles';
   @override
-  String get appTitle => 'Flutter Sharez';
+  String get appTitle => 'Quvlox Share';
   @override
   String get cancel => 'Cancelar';
   @override

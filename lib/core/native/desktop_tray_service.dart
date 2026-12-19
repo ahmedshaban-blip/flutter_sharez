@@ -49,7 +49,7 @@ class DesktopTrayService with TrayListener, WindowListener {
         MenuItem.separator(),
         MenuItem(
           key: 'exit_app',
-          label: 'Close Sharez',
+          label: 'Close Quvlox Share',
         ),
       ],
     );
