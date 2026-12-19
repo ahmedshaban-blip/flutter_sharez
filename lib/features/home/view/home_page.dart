@@ -11,7 +11,9 @@ import 'package:desktop_drop/desktop_drop.dart';
 import 'package:file_picker/file_picker.dart';
 
 import 'package:flutter_sharez/features/file_selector/controller/selected_files_list_pod.dart';
+import 'package:flutter_sharez/core/theme/quvlox_palette.dart';
 import 'package:flutter_sharez/features/settings/controller/settings_pod.dart';
+import 'package:flutter_sharez/shared/widget/quvlox_mark.dart';
 
 import 'package:flutter_sharez/features/send/controller/send_notifier_pod.dart';
 
@@ -155,11 +157,40 @@ class _HomeContentState extends ConsumerState<_HomeContent> {
         children: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: Text(
-              "Sharez",
-              style: ShadTheme.of(context).textTheme.h3.copyWith(
-                    fontWeight: FontWeight.bold,
+            child: Row(
+              children: [
+                const QuvloxMark(size: 26),
+                const SizedBox(width: 10),
+                Text(
+                  'QUVLOX',
+                  style: TextStyle(
+                    fontFamily: 'SpaceGrotesk',
+                    fontWeight: FontWeight.w600,
+                    fontSize: 12.5,
+                    letterSpacing: 2.4,
+                    color: QuvloxPalette.of(context).ink,
                   ),
+                ),
+                const SizedBox(width: 10),
+                Container(
+                  width: 1,
+                  height: 14,
+                  color: QuvloxPalette.of(context).hairline,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    'Quvlox Share',
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontFamily: 'PlusJakartaSans',
+                      fontWeight: FontWeight.w500,
+                      fontSize: 12.5,
+                      color: QuvloxPalette.of(context).inkMuted,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 48),
@@ -250,29 +281,27 @@ class _SidebarItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = ShadTheme.of(context);
-    final color = isSelected
-        ? theme.colorScheme.primary
-        : theme.colorScheme.mutedForeground;
+    final palette = QuvloxPalette.of(context);
+    final color = isSelected ? palette.petrol : palette.inkMuted;
 
     return Material(
-      color: isSelected
-          ? theme.colorScheme.primary.withValues(alpha: 0.1)
-          : Colors.transparent,
-      borderRadius: BorderRadius.circular(12),
+      color: isSelected ? palette.mist : Colors.transparent,
+      borderRadius: BorderRadius.circular(6),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
-        hoverColor: theme.colorScheme.primary.withValues(alpha: 0.05),
+        borderRadius: BorderRadius.circular(6),
+        hoverColor: palette.mist,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           child: Row(
             children: [
-              Icon(icon, color: color, size: 22),
-              const SizedBox(width: 16),
+              Icon(icon, color: color, size: 18),
+              const SizedBox(width: 10),
               Text(
                 label,
-                style: theme.textTheme.p.copyWith(
+                style: TextStyle(
+                  fontFamily: 'PlusJakartaSans',
+                  fontSize: 13,
                   color: color,
                   fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
                 ),
