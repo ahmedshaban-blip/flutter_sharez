@@ -16,6 +16,9 @@ import 'package:flutter_sharez/core/theme/quvlox_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_sharez/features/settings/controller/settings_cubit.dart';
 import 'package:flutter_sharez/shared/widget/quvlox_mark.dart';
+import 'package:flutter_sharez/features/home/view/widgets/bottom_nav_item.dart';
+import 'package:flutter_sharez/features/home/view/widgets/drag_follower.dart';
+import 'package:flutter_sharez/features/home/view/widgets/sidebar_item.dart';
 
 import 'package:flutter_sharez/features/send/controller/send_cubit.dart';
 
@@ -143,7 +146,7 @@ class _HomeContentState extends ConsumerState<_HomeContent> {
         children: [
           content,
           if (_dragging && _dragPosition != null)
-            _DragFollower(position: _dragPosition!),
+            DragFollower(position: _dragPosition!),
         ],
       ),
     );
@@ -197,21 +200,21 @@ class _HomeContentState extends ConsumerState<_HomeContent> {
             ),
           ),
           const SizedBox(height: 48),
-          _SidebarItem(
+          SidebarItem(
             icon: LucideIcons.arrowUp,
             label: t.sendLbl,
             isSelected: tabsRouter.activeIndex == 0,
             onTap: () => tabsRouter.setActiveIndex(0),
           ),
           const SizedBox(height: 8),
-          _SidebarItem(
+          SidebarItem(
             icon: LucideIcons.arrowDown,
             label: t.receiveLbl,
             isSelected: tabsRouter.activeIndex == 1,
             onTap: () => tabsRouter.setActiveIndex(1),
           ),
           const Spacer(),
-          _SidebarItem(
+          SidebarItem(
             icon: LucideIcons.settings,
             label: t.settingsPage,
             isSelected: false,
@@ -251,195 +254,19 @@ class _HomeContentState extends ConsumerState<_HomeContent> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          _BottomNavItem(
+          BottomNavItem(
             icon: LucideIcons.arrowUp,
             label: t.sendLbl,
             isSelected: tabsRouter.activeIndex == 0,
             onTap: () => tabsRouter.setActiveIndex(0),
           ),
-          _BottomNavItem(
+          BottomNavItem(
             icon: LucideIcons.arrowDown,
             label: t.receiveLbl,
             isSelected: tabsRouter.activeIndex == 1,
             onTap: () => tabsRouter.setActiveIndex(1),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _SidebarItem extends StatelessWidget {
-  const _SidebarItem({
-    required this.icon,
-    required this.label,
-    required this.isSelected,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String label;
-  final bool isSelected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = QuvloxPalette.of(context);
-    final color = isSelected ? palette.petrol : palette.inkMuted;
-
-    return Material(
-      color: isSelected ? palette.mist : Colors.transparent,
-      borderRadius: BorderRadius.circular(6),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(6),
-        hoverColor: palette.mist,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-          child: Row(
-            children: [
-              Icon(icon, color: color, size: 18),
-              const SizedBox(width: 10),
-              Text(
-                label,
-                style: TextStyle(
-                  fontFamily: 'PlusJakartaSans',
-                  fontSize: 13,
-                  color: color,
-                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _BottomNavItem extends StatelessWidget {
-  const _BottomNavItem({
-    required this.icon,
-    required this.label,
-    required this.isSelected,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String label;
-  final bool isSelected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = ShadTheme.of(context);
-    final color = isSelected
-        ? theme.colorScheme.primary
-        : theme.colorScheme.mutedForeground;
-
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 8),
-        decoration: BoxDecoration(
-          color: isSelected
-              ? theme.colorScheme.primary.withValues(alpha: 0.1)
-              : Colors.transparent,
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, color: color, size: 24),
-            const SizedBox(height: 4),
-            Text(
-              label,
-              style: theme.textTheme.small.copyWith(
-                color: color,
-                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-class _DragFollower extends StatelessWidget {
-  final Offset position;
-  const _DragFollower({required this.position});
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = ShadTheme.of(context);
-    return Positioned.fill(
-      child: IgnorePointer(
-        child: Stack(
-          children: [
-            // Background dim
-            AnimatedOpacity(
-              duration: const Duration(milliseconds: 200),
-              opacity: 1.0,
-              child: Container(
-                color: theme.colorScheme.primary.withValues(alpha: 0.05),
-              ),
-            ),
-            // Floating Indicator
-            AnimatedPositioned(
-              duration: const Duration(milliseconds: 50),
-              left: position.dx - 100,
-              top: position.dy - 60,
-              child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-                decoration: BoxDecoration(
-                  color: theme.colorScheme.background,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(
-                    color: theme.colorScheme.primary,
-                    width: 2,
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: theme.colorScheme.primary.withValues(alpha: 0.2),
-                      blurRadius: 15,
-                      spreadRadius: 2,
-                    )
-                  ],
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      LucideIcons.copyPlus,
-                      color: theme.colorScheme.primary,
-                      size: 20,
-                    ),
-                    const SizedBox(width: 12),
-                    Text(
-                      "Drop to Share",
-                      style: theme.textTheme.p.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: theme.colorScheme.primary,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            // Full Screen Border Glow
-            Container(
-              decoration: BoxDecoration(
-                border: Border.all(
-                  color: theme.colorScheme.primary.withValues(alpha: 0.3),
-                  width: 4,
-                ),
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }
