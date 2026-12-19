@@ -7,7 +7,7 @@ import 'package:flutter_sharez/core/router/router_pod.dart';
 import 'package:flutter_sharez/data/model/receiver_model.dart';
 import 'package:flutter_sharez/data/model/sender_model.dart';
 import 'package:flutter_sharez/data/service/sender/sender_service_pod.dart';
-import 'package:flutter_sharez/features/file_selector/controller/selected_files_list_pod.dart';
+import 'package:flutter_sharez/features/file_selector/controller/selected_files_cubit_pod.dart';
 import 'package:flutter_sharez/features/send/controller/shared_history_pod.dart';
 import 'package:flutter_sharez/features/send/state/send_state.dart';
 import 'package:flutter_sharez/shared/api_client/dio/dio_client_provider.dart';
@@ -101,7 +101,7 @@ class SendStateNotifier extends AsyncNotifier<SendState> {
     final senderModel = SenderModel(
       ip: myIp,
       port: sender.serverInfo.port,
-      filesCount: ref.read(selectedFilesPod).length,
+      filesCount: ref.read(selectedFilesCubitProvider).state.length,
       host: sender.serverInfo.host,
       deviceName: sender.serverInfo.deviceName,
       deviceUUID: sender.serverInfo.deviceUUID,

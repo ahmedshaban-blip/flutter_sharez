@@ -3,7 +3,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sharez/core/local_storage/app_storage_pod.dart';
 import 'package:flutter_sharez/data/model/shared_item.dart';
-import 'package:flutter_sharez/features/file_selector/controller/selected_files_list_pod.dart';
+import 'package:flutter_sharez/features/file_selector/controller/selected_files_cubit_pod.dart';
 
 final sharedHistoryPod =
     NotifierProvider<SharedHistoryNotifier, List<SharedItem>>(
@@ -71,7 +71,7 @@ class SharedHistoryNotifier extends Notifier<List<SharedItem>> {
       name: item.name,
       size: item.size,
     )).toList();
-    ref.read(selectedFilesPod.notifier).addFiles(files);
+    ref.read(selectedFilesCubitProvider).addFiles(files);
   }
 
   void reshare(SharedItem item) {
@@ -80,6 +80,6 @@ class SharedHistoryNotifier extends Notifier<List<SharedItem>> {
       name: item.name,
       size: item.size,
     );
-    ref.read(selectedFilesPod.notifier).addFile(platformFile);
+    ref.read(selectedFilesCubitProvider).addFile(platformFile);
   }
 }

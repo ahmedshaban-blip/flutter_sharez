@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_sharez/features/file_selector/controller/selected_files_list_pod.dart';
+import 'package:flutter_sharez/data/service/sender/sender_service_pod.dart';
+import 'package:flutter_sharez/features/file_selector/controller/selected_files_cubit_pod.dart';
 
 class TransferInfo {
   final String fileName;
@@ -42,8 +43,9 @@ final uploadProgressPod =
 class UploadProgressNotifier extends Notifier<Map<String, TransferInfo>> {
   @override
   Map<String, TransferInfo> build() {
-    ref.listen(selectedFilesPod, (previous, next) {
-      final nextNames = next.map((e) => e.file.name).toSet();
+    ref.listen(selectedFilesStreamProvider, (previous, next) {
+      final files = next.value ?? ref.read(selectedFilesCubitProvider).state;
+      final nextNames = files.map((e) => e.file.name).toSet();
       final currentUploads = state.keys.toSet();
 
       final toRemove = currentUploads.difference(nextNames);

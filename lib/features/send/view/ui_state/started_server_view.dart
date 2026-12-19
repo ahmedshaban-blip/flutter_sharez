@@ -1,11 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sharez/core/router/router.gr.dart';
 import 'package:flutter_sharez/core/router/router_pod.dart';
 import 'package:flutter_sharez/data/model/server_info.dart';
-import 'package:flutter_sharez/features/file_selector/controller/selected_files_list_pod.dart';
+import 'package:flutter_sharez/features/file_selector/controller/selected_files_cubit.dart';
 import 'package:file_sizes/file_sizes.dart';
 import 'package:flutter_sharez/data/service/sender/transfer_progress_pod.dart';
 import 'package:flutter_sharez/features/send/view/widgets/files_bottomsheet.dart';
@@ -40,7 +41,7 @@ class _StartedServerViewState extends ConsumerState<StartedServerView>
   final Completer<bool> completerbool = Completer();
 
   Future<void> selectFiles() async {
-    ref.read(selectedFilesPod.notifier).selectFiles(
+    context.read<SelectedFilesCubit>().selectFiles(
       onError: (error) {
         showErrorSnack(
           child: Text(
@@ -53,7 +54,7 @@ class _StartedServerViewState extends ConsumerState<StartedServerView>
   }
 
   Future<void> selectFolder() async {
-    ref.read(selectedFilesPod.notifier).selectFolder(
+    context.read<SelectedFilesCubit>().selectFolder(
       onError: (error) {
         showErrorSnack(
           child: Text(
@@ -66,7 +67,7 @@ class _StartedServerViewState extends ConsumerState<StartedServerView>
   }
 
   Future<void> addClipboard() async {
-    ref.read(selectedFilesPod.notifier).addClipboardContent(
+    context.read<SelectedFilesCubit>().addClipboardContent(
       onError: (error) {
         showErrorSnack(
           child: Text(

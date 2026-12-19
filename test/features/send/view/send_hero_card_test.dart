@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_sharez/features/file_selector/controller/selected_files_cubit.dart';
 import 'package:flutter_sharez/features/send/view/widgets/send_hero_card.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   Widget harness() => ProviderScope(
-        child: MaterialApp(
+        child: BlocProvider<SelectedFilesCubit>(
+          create: (_) => SelectedFilesCubit(),
+          child: MaterialApp(
           home: Scaffold(
             body: Padding(
               padding: const EdgeInsets.all(24),
@@ -19,6 +23,7 @@ void main() {
               ),
             ),
           ),
+        ),
         ),
       );
 

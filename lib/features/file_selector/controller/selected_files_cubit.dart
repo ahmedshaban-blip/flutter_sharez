@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:archive/archive_io.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_sharez/bootstrap.dart';
 import 'package:flutter_sharez/data/model/file_select_model.dart';
 import 'package:path/path.dart' as p;
@@ -10,14 +10,14 @@ import 'package:path_provider/path_provider.dart';
 import 'package:platform_info/platform_info.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-class FilesListNotifier extends Notifier<List<FileSelectModel>> {
-  var _isPickerAlreadyOpened = false;
-  @override
-  List<FileSelectModel> build() {
-    return [];
-  }
+/// The files queued for the next share: picked files, a zipped folder or a
+/// clipboard snippet, with the same de-duplication by path as before.
+class SelectedFilesCubit extends Cubit<List<FileSelectModel>> {
+  SelectedFilesCubit() : super(const []);
 
-  Future<void> selectFiles({
+
+  var _isPickerAlreadyOpened = false;
+    Future<void> selectFiles({
     required void Function(String error) onError,
   }) async {
     if (!_isPickerAlreadyOpened) {
@@ -38,7 +38,7 @@ class FilesListNotifier extends Notifier<List<FileSelectModel>> {
               newFiles.add(FileSelectModel(isSelected: false, file: f));
             }
           }
-          state = [...state, ...newFiles];
+          emit([...state, ...newFiles]);
         }
       } finally {
         _isPickerAlreadyOpened = false;
@@ -109,7 +109,7 @@ class FilesListNotifier extends Notifier<List<FileSelectModel>> {
     if (file.path == null) return;
     final exists = state.any((e) => e.file.path == file.path);
     if (!exists) {
-      state = [...state, FileSelectModel(isSelected: false, file: file)];
+      emit([...state, FileSelectModel(isSelected: false, file: file)]);
     }
   }
 
@@ -121,17 +121,17 @@ class FilesListNotifier extends Notifier<List<FileSelectModel>> {
         newFiles.add(FileSelectModel(isSelected: false, file: f));
       }
     }
-    state = [...state, ...newFiles];
+    emit([...state, ...newFiles]);
   }
 
   void deleteItem(int index) {
     final list = List<FileSelectModel>.from(state);
     list.removeAt(index);
-    state = list;
+    emit(list);
   }
 
   void resetState() {
-    state = [];
+    emit(const []);
   }
 
   Future<bool> checkFilePermission({

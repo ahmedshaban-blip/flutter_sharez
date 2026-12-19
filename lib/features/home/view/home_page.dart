@@ -10,7 +10,8 @@ import 'package:responsive_framework/responsive_framework.dart';
 import 'package:desktop_drop/desktop_drop.dart';
 import 'package:file_picker/file_picker.dart';
 
-import 'package:flutter_sharez/features/file_selector/controller/selected_files_list_pod.dart';
+import 'package:flutter_sharez/data/service/sender/sender_service_pod.dart';
+import 'package:flutter_sharez/features/file_selector/controller/selected_files_cubit_pod.dart';
 import 'package:flutter_sharez/core/theme/quvlox_palette.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_sharez/features/settings/controller/settings_cubit.dart';
@@ -56,9 +57,9 @@ class _HomeContentState extends ConsumerState<_HomeContent> {
     ref.watch(sendStateNotifierPod);
 
     // Auto-start logic
-    ref.listen(selectedFilesPod, (previous, next) {
+    ref.listen(selectedFilesStreamProvider, (previous, next) {
       final isAutoStart = context.read<SettingsCubit>().state.autoStartServer;
-      if (next.isNotEmpty && isAutoStart) {
+      if ((next.value ?? const []).isNotEmpty && isAutoStart) {
         final tabsRouter = AutoTabsRouter.of(context);
         if (tabsRouter.activeIndex != 0) {
           tabsRouter.setActiveIndex(0);
@@ -134,7 +135,7 @@ class _HomeContentState extends ConsumerState<_HomeContent> {
           );
         }
         if (platformFiles.isNotEmpty) {
-          ref.read(selectedFilesPod.notifier).addFiles(platformFiles);
+          ref.read(selectedFilesCubitProvider).addFiles(platformFiles);
         }
       },
       child: Stack(

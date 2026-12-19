@@ -1,8 +1,9 @@
 import 'package:file_sizes/file_sizes.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sharez/core/theme/quvlox_palette.dart';
-import 'package:flutter_sharez/features/file_selector/controller/selected_files_list_pod.dart';
+import 'package:flutter_sharez/features/file_selector/controller/selected_files_cubit.dart';
 
 /// The Quvlox hero on the send screen: the petrol to jade gradient, a mono
 /// kicker, the display line and the actions.
@@ -27,7 +28,7 @@ class SendHeroCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final palette = QuvloxPalette.of(context);
-    final files = ref.watch(selectedFilesPod);
+    final files = context.watch<SelectedFilesCubit>().state;
     final isEmpty = files.isEmpty;
     final totalBytes = files.fold<int>(0, (sum, f) => sum + f.file.size);
 

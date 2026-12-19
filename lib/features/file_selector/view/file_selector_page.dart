@@ -2,10 +2,11 @@ import 'package:auto_route/auto_route.dart';
 import 'package:file_sizes/file_sizes.dart';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sharez/core/router/router.gr.dart';
-import 'package:flutter_sharez/features/file_selector/controller/selected_files_list_pod.dart';
+import 'package:flutter_sharez/features/file_selector/controller/selected_files_cubit.dart';
 import 'package:flutter_sharez/features/file_selector/view/file_list_view.dart';
 import 'package:flutter_sharez/features/send/controller/shared_history_pod.dart';
 
@@ -27,7 +28,7 @@ class FileSelectorPage extends ConsumerStatefulWidget {
 class _FileSelectorState extends ConsumerState<FileSelectorPage>
     with GlobalHelper {
   Future<void> selectFiles() async {
-    ref.read(selectedFilesPod.notifier).selectFiles(
+    context.read<SelectedFilesCubit>().selectFiles(
       onError: (error) {
         HapticFeedback.vibrate();
         showErrorSnack(
@@ -42,7 +43,7 @@ class _FileSelectorState extends ConsumerState<FileSelectorPage>
 
   @override
   Widget build(BuildContext context) {
-    final files = ref.watch(selectedFilesPod);
+    final files = context.watch<SelectedFilesCubit>().state;
     return Scaffold(
       floatingActionButton: files.isNotEmpty
           ? Wrap(
@@ -71,7 +72,7 @@ class _FileSelectorState extends ConsumerState<FileSelectorPage>
       body: Consumer(
         builder: (context, ref, child) {
           final t = ref.watch(translationsPod);
-          final files = ref.watch(selectedFilesPod);
+          final files = context.watch<SelectedFilesCubit>().state;
           final recentFiles = ref.watch(sharedHistoryPod);
 
           if (files.isNotEmpty) {

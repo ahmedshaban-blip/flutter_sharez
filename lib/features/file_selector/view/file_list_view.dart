@@ -1,8 +1,9 @@
 import 'package:file_sizes/file_sizes.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sharez/data/model/file_select_model.dart';
-import 'package:flutter_sharez/features/file_selector/controller/selected_files_list_pod.dart';
+import 'package:flutter_sharez/features/file_selector/controller/selected_files_cubit.dart';
 
 class FileListView extends StatelessWidget {
   final List<FileSelectModel> files;
@@ -40,7 +41,7 @@ class FileListView extends StatelessWidget {
             builder: (context, ref, child) {
               return IconButton(
                   onPressed: () {
-                    ref.read(selectedFilesPod.notifier).deleteItem(index);
+                    context.read<SelectedFilesCubit>().deleteItem(index);
                   },
                   icon: const Icon(
                     Icons.delete,

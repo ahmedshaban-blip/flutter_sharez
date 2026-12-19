@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_sharez/core/theme/theme_cubit.dart';
 import 'package:flutter_sharez/features/downloads/controller/download_history_cubit.dart';
+import 'package:flutter_sharez/features/file_selector/controller/selected_files_cubit.dart';
 import 'package:flutter_sharez/features/send/controller/transfer_log_cubit.dart';
 import 'package:flutter_sharez/features/settings/controller/settings_cubit.dart';
 import 'package:flutter_sharez/i18n/strings.g.dart';
@@ -24,6 +25,7 @@ extension PumpApp on WidgetTester {
             create: (_) => DownloadHistoryCubit(storage),
           ),
           BlocProvider<TransferLogCubit>(create: (_) => TransferLogCubit()),
+          BlocProvider<SelectedFilesCubit>(create: (_) => SelectedFilesCubit()),
         ],
         child: TranslationProvider(
           child: MaterialApp(

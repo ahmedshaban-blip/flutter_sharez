@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_sharez/features/file_selector/controller/selected_files_list_pod.dart';
+import 'package:flutter_sharez/features/file_selector/controller/selected_files_cubit_pod.dart';
 import 'package:receive_sharing_intent/receive_sharing_intent.dart';
 import 'package:flutter_sharez/bootstrap.dart';
 
@@ -48,7 +48,7 @@ class SharingIntentService {
         name: sharedFile.path.split('/').last,
         size: 0, // We could use File(sharedFile.path).lengthSync() but async is safer
       );
-      _ref.read(selectedFilesPod.notifier).addFile(platformFile);
+      _ref.read(selectedFilesCubitProvider).addFile(platformFile);
     }
   }
 

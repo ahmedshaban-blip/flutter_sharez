@@ -1,7 +1,8 @@
 import 'package:file_sizes/file_sizes.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_sharez/features/file_selector/controller/selected_files_list_pod.dart';
+import 'package:flutter_sharez/features/file_selector/controller/selected_files_cubit.dart';
 import 'package:flutter_sharez/shared/widget/file_icon.dart';
 import 'package:flutter_sharez/translation_pod.dart';
 import 'package:open_filex/open_filex.dart';
@@ -27,7 +28,7 @@ class _FilesBottomsheetViewState extends ConsumerState<FilesBottomsheetView> {
 
   @override
   Widget build(BuildContext context) {
-    final selectedfiles = ref.watch(selectedFilesPod);
+    final selectedfiles = context.watch<SelectedFilesCubit>().state;
     final t = ref.watch(translationsPod);
     final theme = ShadTheme.of(context);
 
@@ -81,7 +82,7 @@ class _FilesBottomsheetViewState extends ConsumerState<FilesBottomsheetView> {
                           }
                         },
                         onDelete: () =>
-                            ref.read(selectedFilesPod.notifier).deleteItem(index),
+                            context.read<SelectedFilesCubit>().deleteItem(index),
                       );
                     },
                   ),
