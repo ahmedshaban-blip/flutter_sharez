@@ -2,7 +2,8 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sharez/core/router/router.gr.dart';
-import 'package:flutter_sharez/features/receive/controller/receive_pods.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_sharez/features/receive/controller/receive_servers_cubit.dart';
 import 'package:flutter_sharez/features/receive/view/widget/connect_btn.dart';
 import 'package:flutter_sharez/shared/riverpod_ext/asynvalue_easy_when.dart';
 import 'package:flutter_sharez/shared/widget/os_logo.dart';
@@ -26,7 +27,8 @@ class ReceiveStatePage extends ConsumerWidget {
       body: Consumer(
         builder: (context, ref, child) {
           final t = ref.watch(translationsPod);
-          final okserversAsync = ref.watch(oKServersListProvider);
+          context.read<ReceiveServersCubit>().ensureStarted();
+          final okserversAsync = context.watch<ReceiveServersCubit>().state;
 
           return okserversAsync.easyWhen(
             data: (sendermodels) {
@@ -121,7 +123,7 @@ class ReceiveStatePage extends ConsumerWidget {
                 ],
               ),
               onPressed: () {
-                ref.invalidate(oKServersListProvider);
+                context.read<ReceiveServersCubit>().rescan();
               },
             ),
           ),
@@ -202,7 +204,7 @@ class ReceiveStatePage extends ConsumerWidget {
           Expanded(
             child: RefreshIndicator(
               color: theme.colorScheme.primary,
-              onRefresh: () => ref.refresh(oKServersListProvider.future),
+              onRefresh: () => context.read<ReceiveServersCubit>().rescan(),
               child: ListView.separated(
                 itemCount: sendermodels.length,
                 separatorBuilder: (context, index) =>

@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_sharez/core/theme/theme_cubit.dart';
+import 'package:flutter_sharez/data/model/sender_model.dart';
 import 'package:flutter_sharez/features/downloads/controller/download_history_cubit.dart';
 import 'package:flutter_sharez/features/file_selector/controller/selected_files_cubit.dart';
+import 'package:flutter_sharez/features/receive/controller/receive_servers_cubit.dart';
 import 'package:flutter_sharez/features/send/controller/receiver_discovery_cubit.dart';
 import 'package:flutter_sharez/features/send/controller/transfer_log_cubit.dart';
 import 'package:flutter_sharez/features/settings/controller/settings_cubit.dart';
@@ -29,6 +31,11 @@ extension PumpApp on WidgetTester {
           BlocProvider<SelectedFilesCubit>(create: (_) => SelectedFilesCubit()),
           BlocProvider<ReceiverDiscoveryCubit>(
             create: (_) => ReceiverDiscoveryCubit(storage),
+          ),
+          BlocProvider<ReceiveServersCubit>(
+            create: (_) => ReceiveServersCubit(
+              scan: () => const Stream<List<SenderModel>>.empty(),
+            ),
           ),
         ],
         child: TranslationProvider(
