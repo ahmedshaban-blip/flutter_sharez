@@ -8,7 +8,8 @@ import 'package:shadcn_ui/shadcn_ui.dart' hide AppLocaleUtils;
 import 'package:flutter_sharez/core/router/auto_route_observer.dart';
 import 'package:flutter_sharez/core/router/router_pod.dart';
 import 'package:flutter_sharez/core/theme/app_theme.dart';
-import 'package:flutter_sharez/core/theme/app_theme_pod.dart';
+import 'package:flutter_sharez/core/theme/theme_cubit.dart';
+import 'package:flutter_sharez/core/theme/theme_cubit_pod.dart';
 import 'package:flutter_sharez/features/settings/controller/settings_cubit.dart';
 import 'package:flutter_sharez/features/settings/controller/settings_cubit_pod.dart';
 import 'package:flutter_sharez/i18n/strings.g.dart';
@@ -82,8 +83,9 @@ class _AppState extends ConsumerState<App> with GlobalHelper {
   @override
   Widget build(BuildContext context) {
     final approuter = ref.watch(autorouterProvider);
-    final themeMode = ref.watch(themeModePod);
-    final accent = ref.watch(themeAccentPod);
+    final themeCubit = ref.watch(themeCubitProvider);
+    final themeState = themeCubit.state;
+    final themeMode = themeState.mode;
 
     return ShadApp.router(
       debugShowCheckedModeBanner: false,
@@ -91,11 +93,11 @@ class _AppState extends ConsumerState<App> with GlobalHelper {
       themeMode: themeMode,
       materialThemeBuilder: (context, theme) {
         return theme.brightness == Brightness.light
-            ? Themes.theme(accent.getScheme(Brightness.light))
-            : Themes.darkTheme(accent.getScheme(Brightness.dark));
+            ? Themes.theme(themeState.scheme(Brightness.light))
+            : Themes.darkTheme(themeState.scheme(Brightness.dark));
       },
-      theme: accent.getShadTheme(Brightness.light),
-      darkTheme: accent.getShadTheme(Brightness.dark),
+      theme: themeState.accentState.getShadTheme(Brightness.light),
+      darkTheme: themeState.accentState.getShadTheme(Brightness.dark),
       routerConfig: approuter.config(
         navRestorationScopeId: "app",
         placeholder: (context) => const SizedBox.shrink(),
@@ -106,8 +108,13 @@ class _AppState extends ConsumerState<App> with GlobalHelper {
       locale: ref.watch(translationsPod).$meta.locale.flutterLocale,
       supportedLocales: AppLocaleUtils.supportedLocales,
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      builder: (context, child) => BlocProvider<SettingsCubit>.value(
-        value: ref.watch(settingsCubitProvider),
+      builder: (context, child) => MultiBlocProvider(
+        providers: [
+          BlocProvider<SettingsCubit>.value(
+            value: ref.watch(settingsCubitProvider),
+          ),
+          BlocProvider<ThemeCubit>.value(value: themeCubit),
+        ],
         child: AppWrapper(
           currentTheme: themeMode,
           child: child ?? const SizedBox.shrink(),

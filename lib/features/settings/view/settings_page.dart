@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sharez/core/theme/app_theme_pod.dart';
+import 'package:flutter_sharez/core/theme/theme_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_sharez/features/settings/controller/settings_cubit.dart';
 import 'package:flutter_sharez/features/theme_segmented_btn/view/theme_segmented_btn.dart';
@@ -124,7 +125,7 @@ class SettingsPage extends ConsumerWidget {
                             "Theme Accent",
                             style: theme.textTheme.small.copyWith(fontWeight: FontWeight.w600),
                           ),
-                          if (ref.watch(themeAccentPod).accent == AppThemeAccent.custom)
+                          if (context.watch<ThemeCubit>().state.accent == AppThemeAccent.custom)
                             ShadButton.ghost(
                               onPressed: () => _showCustomColorPicker(context, ref),
                               child: Text("Change Color", style: TextStyle(fontSize: 12, color: theme.colorScheme.primary)),
@@ -140,7 +141,7 @@ class SettingsPage extends ConsumerWidget {
                           separatorBuilder: (context, index) => const SizedBox(width: 12),
                           itemBuilder: (context, index) {
                             final accentPreset = AppThemeAccent.values[index];
-                            final currentThemeState = ref.watch(themeAccentPod);
+                            final currentThemeState = context.watch<ThemeCubit>().state.accentState;
                             final isSelected = currentThemeState.accent == accentPreset;
                             
                             // Use the actual color from the preset or the custom color if selected
@@ -155,7 +156,7 @@ class SettingsPage extends ConsumerWidget {
                                   if (accentPreset == AppThemeAccent.custom) {
                                     _showCustomColorPicker(context, ref);
                                   } else {
-                                    ref.read(themeAccentPod.notifier).updateTheme(accentPreset);
+                                    context.read<ThemeCubit>().selectAccent(accentPreset);
                                   }
                                 },
                                 child: AnimatedContainer(
@@ -283,7 +284,7 @@ class SettingsPage extends ConsumerWidget {
               ...Colors.primaries.map((color) {
                 return GestureDetector(
                   onTap: () {
-                    ref.read(themeAccentPod.notifier).updateCustomColor(color);
+                    context.read<ThemeCubit>().selectCustomColor(color);
                     Navigator.pop(context);
                   },
                   child: Container(

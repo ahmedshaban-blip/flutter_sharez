@@ -1,17 +1,31 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_sharez/core/theme/theme_cubit.dart';
+import 'package:flutter_sharez/features/settings/controller/settings_cubit.dart';
 import 'package:flutter_sharez/i18n/strings.g.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'memory_storage.dart';
 
 extension PumpApp on WidgetTester {
+  /// Pumps [widget] inside the app's translations and both app-wide cubits,
+  /// so a screen that reads settings or the theme works in a test.
   Future<void> pumpApp(Widget widget) {
+    final storage = MemoryStorage();
     return pumpWidget(
-      TranslationProvider(
-        child: MaterialApp(
-          debugShowCheckedModeBanner: false,
-          supportedLocales: AppLocaleUtils.supportedLocales,
-          localizationsDelegates: GlobalMaterialLocalizations.delegates,
-          home: widget,
+      MultiBlocProvider(
+        providers: [
+          BlocProvider<ThemeCubit>(create: (_) => ThemeCubit(storage)),
+          BlocProvider<SettingsCubit>(create: (_) => SettingsCubit(storage)),
+        ],
+        child: TranslationProvider(
+          child: MaterialApp(
+            debugShowCheckedModeBanner: false,
+            supportedLocales: AppLocaleUtils.supportedLocales,
+            localizationsDelegates: GlobalMaterialLocalizations.delegates,
+            home: widget,
+          ),
         ),
       ),
     );

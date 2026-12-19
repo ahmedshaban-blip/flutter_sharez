@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_sharez/core/theme/app_theme_pod.dart';
-import 'package:flutter_sharez/features/theme_segmented_btn/controller/selection_theme_pod.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_sharez/core/theme/theme_cubit.dart';
 
 ///This class provider segmented button which can be used
 ///for getting current theme and switching theme
@@ -30,9 +30,9 @@ class _ThemeSegmentedBtnState extends ConsumerState<ThemeSegmentedBtn> {
           icon: Icon(Icons.brightness_auto),
         ),
       ],
-      selected: ref.watch(themeSelectionPod),
+      selected: {context.watch<ThemeCubit>().state.mode},
       onSelectionChanged: (thememodes) {
-        ref.read(themeModePod.notifier).updateMode(thememodes.first);
+        context.read<ThemeCubit>().selectMode(thememodes.first);
       },
       style: const ButtonStyle(
         maximumSize: WidgetStatePropertyAll(Size.fromWidth(12)),
