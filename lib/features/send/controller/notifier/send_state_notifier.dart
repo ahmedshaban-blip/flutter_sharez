@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_sharez/features/send/controller/transfer_log_pod.dart';
 import 'package:flutter_sharez/core/router/router.gr.dart';
 import 'package:flutter_sharez/core/router/router_pod.dart';
 import 'package:flutter_sharez/data/model/receiver_model.dart';
@@ -73,7 +74,8 @@ class SendStateNotifier extends AsyncNotifier<SendState> {
     result.when((success) {
       final files = ref.read(paltformFilesPod);
       ref.read(sharedHistoryPod.notifier).addSharedFiles(files);
-      mystate = StartedServer(serverInfo: sendService.getServerInfo());
+      ref.read(transferLogPod.notifier).start(DateTime.now());
+    mystate = StartedServer(serverInfo: sendService.getServerInfo());
     }, (error) {
       mystate = ServerError(
         error:

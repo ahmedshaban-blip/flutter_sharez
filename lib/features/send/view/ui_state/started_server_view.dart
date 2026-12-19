@@ -9,7 +9,12 @@ import 'package:flutter_sharez/features/file_selector/controller/selected_files_
 import 'package:file_sizes/file_sizes.dart';
 import 'package:flutter_sharez/data/service/sender/transfer_progress_pod.dart';
 import 'package:flutter_sharez/features/send/view/widgets/files_bottomsheet.dart';
+import 'package:flutter_sharez/features/send/view/widgets/privacy_note_card.dart';
+import 'package:flutter_sharez/features/send/view/widgets/recently_shared_card.dart';
 import 'package:flutter_sharez/features/send/view/widgets/server_info_box.dart';
+import 'package:flutter_sharez/features/send/view/widgets/session_summary_card.dart';
+import 'package:flutter_sharez/features/send/view/widgets/shortcuts_hint_card.dart';
+import 'package:flutter_sharez/features/send/view/widgets/transfer_log_card.dart';
 import 'package:flutter_sharez/features/send/view/widgets/send_actions.dart';
 import 'package:flutter_sharez/features/send/view/widgets/share_on_web.dart';
 import 'package:flutter_sharez/features/send/controller/send_notifier_pod.dart';
@@ -479,6 +484,16 @@ class _StartedServerViewState extends ConsumerState<StartedServerView>
         ServerInfoBox(serverInfo: widget.serverInfo),
         const SizedBox(height: 12),
         SendActions(serverInfo: widget.serverInfo),
+        const SizedBox(height: 12),
+        const SessionSummaryCard(),
+        const SizedBox(height: 12),
+        const TransferLogCard(),
+        const SizedBox(height: 12),
+        const RecentlySharedCard(),
+        const SizedBox(height: 12),
+        const PrivacyNoteCard(),
+        const SizedBox(height: 12),
+        const ShortcutsHintCard(),
       ],
     );
   }
