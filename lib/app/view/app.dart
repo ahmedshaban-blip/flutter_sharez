@@ -1,6 +1,7 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shadcn_ui/shadcn_ui.dart' hide AppLocaleUtils;
@@ -8,6 +9,8 @@ import 'package:flutter_sharez/core/router/auto_route_observer.dart';
 import 'package:flutter_sharez/core/router/router_pod.dart';
 import 'package:flutter_sharez/core/theme/app_theme.dart';
 import 'package:flutter_sharez/core/theme/app_theme_pod.dart';
+import 'package:flutter_sharez/features/settings/controller/settings_cubit.dart';
+import 'package:flutter_sharez/features/settings/controller/settings_cubit_pod.dart';
 import 'package:flutter_sharez/i18n/strings.g.dart';
 
 import 'package:flutter_sharez/app/wrapper/app_wrapper.dart';
@@ -84,7 +87,7 @@ class _AppState extends ConsumerState<App> with GlobalHelper {
 
     return ShadApp.router(
       debugShowCheckedModeBanner: false,
-      title: 'flutter_sharez App',
+      title: 'Quvlox Share',
       themeMode: themeMode,
       materialThemeBuilder: (context, theme) {
         return theme.brightness == Brightness.light
@@ -103,9 +106,12 @@ class _AppState extends ConsumerState<App> with GlobalHelper {
       locale: ref.watch(translationsPod).$meta.locale.flutterLocale,
       supportedLocales: AppLocaleUtils.supportedLocales,
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      builder: (context, child) => AppWrapper(
-        currentTheme: themeMode,
-        child: child ?? const SizedBox.shrink(),
+      builder: (context, child) => BlocProvider<SettingsCubit>.value(
+        value: ref.watch(settingsCubitProvider),
+        child: AppWrapper(
+          currentTheme: themeMode,
+          child: child ?? const SizedBox.shrink(),
+        ),
       ),
     );
   }

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_sharez/features/settings/controller/settings_cubit_pod.dart';
 import 'package:flutter_sharez/bootstrap.dart';
 import 'package:flutter_sharez/data/model/file_paths_model.dart';
 import 'package:flutter_sharez/features/file_download_btn/state/file_download_state.dart';
@@ -10,7 +11,6 @@ import 'package:flutter_sharez/features/file_download_btn/state/file_download_st
 import 'package:flutter_sharez/features/file_download_btn/controller/chunked_transfer_manager.dart';
 import 'package:flutter_sharez/data/model/download_item.dart';
 import 'package:flutter_sharez/features/downloads/controller/download_history_pod.dart';
-import 'package:flutter_sharez/features/settings/controller/settings_pod.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:platform_info/platform_info.dart' as pinfo;
@@ -21,7 +21,7 @@ class FileDownloaderNotifier extends AsyncNotifier<DownloadState> {
   ChunkedTransferManager? _manager;
 
   Future<Directory> defaultDirectory() async {
-    final customPath = ref.read(downloadPathProvider);
+    final customPath = ref.read(settingsCubitProvider).state.downloadPath;
     if (customPath != null) {
       final dir = Directory(customPath);
       if (await dir.exists()) return dir;

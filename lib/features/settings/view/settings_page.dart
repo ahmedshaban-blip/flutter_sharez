@@ -2,7 +2,8 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sharez/core/theme/app_theme_pod.dart';
-import 'package:flutter_sharez/features/settings/controller/settings_pod.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_sharez/features/settings/controller/settings_cubit.dart';
 import 'package:flutter_sharez/features/theme_segmented_btn/view/theme_segmented_btn.dart';
 import 'package:flutter_sharez/shared/widget/app_locale_popup.dart';
 import 'package:flutter_sharez/translation_pod.dart';
@@ -19,9 +20,10 @@ class SettingsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = ref.watch(translationsPod);
     final theme = ShadTheme.of(context);
-    final deviceName = ref.watch(deviceNameProvider);
-    final isAutoStart = ref.watch(autoStartServerProvider);
-    final downloadPath = ref.watch(downloadPathProvider);
+    final settings = context.watch<SettingsCubit>().state;
+    final deviceName = settings.deviceName;
+    final isAutoStart = settings.autoStartServer;
+    final downloadPath = settings.downloadPath;
 
     return Scaffold(
       backgroundColor: theme.colorScheme.background,
@@ -62,7 +64,7 @@ class SettingsPage extends ConsumerWidget {
                   title: const Text("Auto-Start Server"),
                   subtitle: const Text("Start server immediately when files are selected"),
                   value: isAutoStart,
-                  onChanged: (v) => ref.read(autoStartServerProvider.notifier).set(v),
+                  onChanged: (v) => context.read<SettingsCubit>().setAutoStartServer(v),
                   activeTrackColor: theme.colorScheme.primary,
                 ),
               ],
@@ -85,9 +87,10 @@ class SettingsPage extends ConsumerWidget {
                   ),
                   trailing: ShadButton.ghost(
                     onPressed: () async {
+                      final settingsCubit = context.read<SettingsCubit>();
                       final path = await FilePicker.platform.getDirectoryPath();
                       if (path != null) {
-                        ref.read(downloadPathProvider.notifier).set(path);
+                        settingsCubit.setDownloadPath(path);
                       }
                     },
                     child: const Icon(LucideIcons.pencil, size: 16),
@@ -239,7 +242,7 @@ class SettingsPage extends ConsumerWidget {
             child: const Text('Save'),
             onPressed: () {
               if (controller.text.isNotEmpty) {
-                ref.read(deviceNameProvider.notifier).set(controller.text);
+                context.read<SettingsCubit>().setDeviceName(controller.text);
                 Navigator.pop(context);
               }
             },

@@ -12,7 +12,8 @@ import 'package:file_picker/file_picker.dart';
 
 import 'package:flutter_sharez/features/file_selector/controller/selected_files_list_pod.dart';
 import 'package:flutter_sharez/core/theme/quvlox_palette.dart';
-import 'package:flutter_sharez/features/settings/controller/settings_pod.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_sharez/features/settings/controller/settings_cubit.dart';
 import 'package:flutter_sharez/shared/widget/quvlox_mark.dart';
 
 import 'package:flutter_sharez/features/send/controller/send_notifier_pod.dart';
@@ -56,7 +57,7 @@ class _HomeContentState extends ConsumerState<_HomeContent> {
 
     // Auto-start logic
     ref.listen(selectedFilesPod, (previous, next) {
-      final isAutoStart = ref.read(autoStartServerProvider);
+      final isAutoStart = context.read<SettingsCubit>().state.autoStartServer;
       if (next.isNotEmpty && isAutoStart) {
         final tabsRouter = AutoTabsRouter.of(context);
         if (tabsRouter.activeIndex != 0) {
