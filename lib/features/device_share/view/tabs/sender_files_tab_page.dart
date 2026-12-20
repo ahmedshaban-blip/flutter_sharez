@@ -2,14 +2,13 @@ import 'package:auto_route/auto_route.dart';
 import 'package:file_sizes/file_sizes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_sharez/data/model/file_paths_model.dart';
 import 'package:flutter_sharez/data/model/sender_model.dart';
 import 'package:flutter_sharez/features/device_share/controller/files_list_pods.dart';
 import 'package:flutter_sharez/features/file_download_btn/controller/downloads_queue_pod.dart';
-import 'package:flutter_sharez/features/file_download_btn/view/file_download_btn.dart';
 import 'package:flutter_sharez/shared/helper/global_helper.dart';
 import 'package:flutter_sharez/shared/riverpod_ext/asynvalue_easy_when.dart';
-import 'package:flutter_sharez/shared/widget/file_icon.dart';
+import 'package:flutter_sharez/features/device_share/view/widgets/sender_file_grid.dart';
+import 'package:flutter_sharez/features/device_share/view/widgets/sender_file_list.dart';
 import 'package:flutter_sharez/shared/widget/skeleton_file_loader.dart';
 import 'package:flutter_sharez/translation_pod.dart';
 import 'package:responsive_framework/responsive_framework.dart';
@@ -100,8 +99,8 @@ class _SenderFilesTabPageState extends ConsumerState<SenderFilesTabPage>
                   ref.invalidate(senderfileListPod(widget.senderModel));
                 },
                 child: isDesktop
-                    ? _buildGridView(filePathsModel)
-                    : _buildListView(filePathsModel),
+                    ? SenderFileGrid(filePathsModel: filePathsModel)
+                    : SenderFileList(filePathsModel: filePathsModel),
               ),
             )
           ],
@@ -109,106 +108,6 @@ class _SenderFilesTabPageState extends ConsumerState<SenderFilesTabPage>
       },
       onRetry: () {
         ref.invalidate(senderfileListPod(widget.senderModel));
-      },
-    );
-  }
-
-  Widget _buildListView(FilePathsModel filePathsModel) {
-    return ListView.builder(
-      padding: const EdgeInsets.only(bottom: 60, left: 8, right: 8),
-      itemCount: filePathsModel.paths.length,
-      itemBuilder: (context, index) {
-        final filepath = filePathsModel.paths[index];
-        return Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4.0),
-          child: ShadCard(
-            padding: const EdgeInsets.all(12),
-            child: Row(
-              children: [
-                FileIcon(fileName: filepath.file.name),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        filepath.file.name,
-                        style: ShadTheme.of(context).textTheme.p.copyWith(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
-                            ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        FileSize.getSize(filepath.file.size),
-                        style: ShadTheme.of(context)
-                            .textTheme
-                            .muted
-                            .copyWith(fontSize: 12),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 16),
-                FileDownloadBtn(filepath: filepath),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _buildGridView(FilePathsModel filePathsModel) {
-    return GridView.builder(
-      padding: const EdgeInsets.only(bottom: 60, left: 16, right: 16),
-      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-        maxCrossAxisExtent: 300,
-        mainAxisSpacing: 12,
-        crossAxisSpacing: 12,
-        mainAxisExtent: 100,
-      ),
-      itemCount: filePathsModel.paths.length,
-      itemBuilder: (context, index) {
-        final filepath = filePathsModel.paths[index];
-        return ShadCard(
-          padding: const EdgeInsets.all(12),
-          child: Row(
-            children: [
-              FileIcon(fileName: filepath.file.name, size: 20),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      filepath.file.name,
-                      style: ShadTheme.of(context).textTheme.p.copyWith(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                          ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      FileSize.getSize(filepath.file.size),
-                      style: ShadTheme.of(context)
-                          .textTheme
-                          .muted
-                          .copyWith(fontSize: 11),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              FileDownloadBtn(filepath: filepath),
-            ],
-          ),
-        );
       },
     );
   }
