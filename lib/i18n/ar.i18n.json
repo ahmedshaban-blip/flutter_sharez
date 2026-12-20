@@ -124,5 +124,6 @@
   "appSettings": "إعدادات التطبيق",
   "fileSizeLabel": "الحجم: $size",
   "acceptConnection": "اقبل",
-  "rejectConnection": "ارفض"
+  "rejectConnection": "ارفض",
+  "deviceNameCopied": "اسم الجهاز اتنسخ"
 }

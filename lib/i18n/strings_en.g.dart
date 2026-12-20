@@ -388,6 +388,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'Reject'
 	String get rejectConnection => 'Reject';
+
+	/// en: 'Device name copied'
+	String get deviceNameCopied => 'Device name copied';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -509,6 +512,7 @@ extension on Translations {
 			'fileSizeLabel' => ({required Object size}) => 'size: ${size}',
 			'acceptConnection' => 'Accept',
 			'rejectConnection' => 'Reject',
+			'deviceNameCopied' => 'Device name copied',
 			_ => null,
 		};
 	}

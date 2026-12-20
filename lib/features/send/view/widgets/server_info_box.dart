@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sharez/data/model/server_info.dart';
 import 'package:flutter_sharez/shared/helper/global_helper.dart';
+import 'package:flutter_sharez/features/send/view/widgets/server_info_tile.dart';
 import 'package:flutter_sharez/shared/widget/os_logo.dart';
 import 'package:flutter_sharez/translation_pod.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -47,13 +48,12 @@ class _ServerInfoBoxState extends ConsumerState<ServerInfoBox>
       child: Column(
         children: [
           const SizedBox(height: 16),
-          _buildInfoRow(
-            context,
+          ServerInfoTile(
             icon: LucideIcons.smartphone,
-            label: "Device Name",
+            label: t.deviceNameLabel,
             value: widget.serverInfo.deviceName,
             copyText: widget.serverInfo.deviceName,
-            copyMessage: "Device name copied",
+            copyMessage: t.deviceNameCopied,
           ),
           const SizedBox(height: 16),
           const Divider(),
@@ -84,140 +84,35 @@ class _ServerInfoBoxState extends ConsumerState<ServerInfoBox>
 
   List<Widget> _buildResponsiveItems(BuildContext context, dynamic t) {
     return [
-      _buildInfoItem(
-        context,
+      ServerInfoTile(
+        compact: true,
         icon: LucideIcons.link,
         label: t.ipLablel,
         value: widget.serverInfo.ip,
         copyText: widget.serverInfo.ip,
         copyMessage: t.copyIpMessage,
       ),
-      _buildInfoItem(
-        context,
+      ServerInfoTile(
+        compact: true,
         icon: LucideIcons.plug,
         label: t.portLabel,
         value: widget.serverInfo.port.toString(),
         copyText: widget.serverInfo.port.toString(),
         copyMessage: t.portMessage,
       ),
-      _buildInfoItem(
-        context,
+      ServerInfoTile(
+        compact: true,
         icon: LucideIcons.monitor,
         label: t.osLable,
         value: widget.serverInfo.os,
         customIcon: OSLogo(os: widget.serverInfo.os),
       ),
-      _buildInfoItem(
-        context,
+      ServerInfoTile(
+        compact: true,
         icon: LucideIcons.cpu,
-        label: "Version",
+        label: t.osVersionLabel,
         value: widget.serverInfo.version,
       ),
     ];
-  }
-
-  Widget _buildInfoRow(
-    BuildContext context, {
-    required IconData icon,
-    required String label,
-    required String value,
-    String? copyText,
-    String? copyMessage,
-  }) {
-    final theme = ShadTheme.of(context);
-    return Row(
-      children: [
-        Icon(icon, size: 18, color: theme.colorScheme.mutedForeground),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(label, style: theme.textTheme.small),
-              Text(
-                value,
-                style: theme.textTheme.large.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
-                overflow: TextOverflow.ellipsis,
-              ),
-            ],
-          ),
-        ),
-        if (copyText != null)
-          ShadButton.ghost(
-            padding: EdgeInsets.zero,
-            width: 32,
-            height: 32,
-            onPressed: () => copyToClipBoard(
-              text: copyText,
-              message: copyMessage ?? "Copied",
-            ),
-            child: const Icon(LucideIcons.copy, size: 14),
-          ),
-      ],
-    );
-  }
-
-  Widget _buildInfoItem(
-    BuildContext context, {
-    required IconData icon,
-    required String label,
-    required String value,
-    String? copyText,
-    String? copyMessage,
-    Widget? customIcon,
-  }) {
-    final theme = ShadTheme.of(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4.0),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          customIcon ??
-              Icon(icon, size: 16, color: theme.colorScheme.mutedForeground),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  label,
-                  style: theme.textTheme.small,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Flexible(
-                      child: Text(
-                        value,
-                        style: theme.textTheme.p.copyWith(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 12,
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    if (copyText != null) ...[
-                      const SizedBox(width: 4),
-                      GestureDetector(
-                        onTap: () => copyToClipBoard(
-                          text: copyText,
-                          message: copyMessage ?? "Copied",
-                        ),
-                        child: Icon(LucideIcons.copy,
-                            size: 12, color: theme.colorScheme.primary),
-                      ),
-                    ],
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
   }
 }

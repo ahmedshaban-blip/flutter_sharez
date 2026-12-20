@@ -124,5 +124,6 @@
   "appSettings": "App Settings",
   "fileSizeLabel": "size: $size",
   "acceptConnection": "Accept",
-  "rejectConnection": "Reject"
+  "rejectConnection": "Reject",
+  "deviceNameCopied": "Device name copied"
 }

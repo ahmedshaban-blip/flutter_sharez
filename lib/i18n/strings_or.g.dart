@@ -163,6 +163,7 @@ class TranslationsOr with BaseTranslations<AppLocale, Translations> implements T
 	@override String fileSizeLabel({required Object size}) => 'size: ${size}';
 	@override String get acceptConnection => 'Accept';
 	@override String get rejectConnection => 'Reject';
+	@override String get deviceNameCopied => 'Device name copied';
 }
 
 /// The flat map containing all translations for locale <or>.
@@ -284,6 +285,7 @@ extension on TranslationsOr {
 			'fileSizeLabel' => ({required Object size}) => 'size: ${size}',
 			'acceptConnection' => 'Accept',
 			'rejectConnection' => 'Reject',
+			'deviceNameCopied' => 'Device name copied',
 			_ => null,
 		};
 	}
