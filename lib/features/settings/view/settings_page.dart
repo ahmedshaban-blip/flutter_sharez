@@ -1,12 +1,11 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_sharez/core/theme/app_theme_pod.dart';
-import 'package:flutter_sharez/core/theme/theme_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_sharez/features/settings/controller/settings_cubit.dart';
 import 'package:flutter_sharez/features/theme_segmented_btn/view/theme_segmented_btn.dart';
 import 'package:flutter_sharez/shared/widget/app_locale_popup.dart';
+import 'package:flutter_sharez/features/settings/view/widgets/accent_picker.dart';
 import 'package:flutter_sharez/features/settings/view/widgets/settings_dialogs.dart';
 import 'package:flutter_sharez/translation_pod.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -114,83 +113,7 @@ class SettingsPage extends ConsumerWidget {
                   trailing: const ThemeSegmentedBtn(),
                 ),
                 const Divider(),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            t.themeAccent,
-                            style: theme.textTheme.small.copyWith(fontWeight: FontWeight.w600),
-                          ),
-                          if (context.watch<ThemeCubit>().state.accent == AppThemeAccent.custom)
-                            ShadButton.ghost(
-                              onPressed: () => showCustomColorPicker(context, ref),
-                              child: Text(t.changeColor, style: TextStyle(fontSize: 12, color: theme.colorScheme.primary)),
-                            ),
-                        ],
-                      ),
-                      const SizedBox(height: 12),
-                      SizedBox(
-                        height: 54,
-                        child: ListView.separated(
-                          scrollDirection: Axis.horizontal,
-                          itemCount: AppThemeAccent.values.length,
-                          separatorBuilder: (context, index) => const SizedBox(width: 12),
-                          itemBuilder: (context, index) {
-                            final accentPreset = AppThemeAccent.values[index];
-                            final currentThemeState = context.watch<ThemeCubit>().state.accentState;
-                            final isSelected = currentThemeState.accent == accentPreset;
-                            
-                            // Use the actual color from the preset or the custom color if selected
-                            final displayColor = accentPreset == AppThemeAccent.custom 
-                              ? (currentThemeState.customColor ?? accentPreset.color)
-                              : accentPreset.color;
-
-                            return Tooltip(
-                              message: accentPreset.name,
-                              child: GestureDetector(
-                                onTap: () {
-                                  if (accentPreset == AppThemeAccent.custom) {
-                                    showCustomColorPicker(context, ref);
-                                  } else {
-                                    context.read<ThemeCubit>().selectAccent(accentPreset);
-                                  }
-                                },
-                                child: AnimatedContainer(
-                                  duration: const Duration(milliseconds: 250),
-                                  width: 48,
-                                  height: 48,
-                                  decoration: BoxDecoration(
-                                    color: displayColor,
-                                    shape: BoxShape.circle,
-                                    boxShadow: isSelected ? [
-                                      BoxShadow(
-                                        color: displayColor.withValues(alpha: 0.4),
-                                        blurRadius: 8,
-                                        spreadRadius: 2,
-                                      )
-                                    ] : null,
-                                    border: Border.all(
-                                      color: isSelected ? Colors.white : Colors.transparent,
-                                      width: 3,
-                                    ),
-                                  ),
-                                  child: isSelected
-                                      ? const Icon(Icons.check, color: Colors.white, size: 24)
-                                      : (accentPreset == AppThemeAccent.custom ? const Icon(Icons.colorize, color: Colors.white, size: 20) : null),
-                                ),
-                              ),
-                            );
-                          },
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                const AccentPicker(),
               ],
             ),
           ),
