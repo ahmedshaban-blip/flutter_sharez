@@ -179,6 +179,12 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 	@override String get doneAction => 'تمام';
 	@override String filesSelected({required Object n}) => '${n} ملفات مختارة';
 	@override String totalSize({required Object size}) => 'الحجم الكلي: ${size}';
+	@override String get connectionRequest => 'عايز يتوصل معاك';
+	@override String get labelName => 'الاسم';
+	@override String get labelIp => 'الآي بي';
+	@override String get labelPort => 'البورت';
+	@override String get labelOs => 'النظام';
+	@override String get labelVersion => 'الإصدار';
 }
 
 /// The flat map containing all translations for locale <ar>.
@@ -316,6 +322,12 @@ extension on TranslationsAr {
 			'doneAction' => 'تمام',
 			'filesSelected' => ({required Object n}) => '${n} ملفات مختارة',
 			'totalSize' => ({required Object size}) => 'الحجم الكلي: ${size}',
+			'connectionRequest' => 'عايز يتوصل معاك',
+			'labelName' => 'الاسم',
+			'labelIp' => 'الآي بي',
+			'labelPort' => 'البورت',
+			'labelOs' => 'النظام',
+			'labelVersion' => 'الإصدار',
 			_ => null,
 		};
 	}

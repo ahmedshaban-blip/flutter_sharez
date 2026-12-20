@@ -140,5 +140,11 @@
   "tabMyFiles": "ملفاتي",
   "doneAction": "تمام",
   "filesSelected": "$n ملفات مختارة",
-  "totalSize": "الحجم الكلي: $size"
+  "totalSize": "الحجم الكلي: $size",
+  "connectionRequest": "عايز يتوصل معاك",
+  "labelName": "الاسم",
+  "labelIp": "الآي بي",
+  "labelPort": "البورت",
+  "labelOs": "النظام",
+  "labelVersion": "الإصدار"
 }

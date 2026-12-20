@@ -179,6 +179,12 @@ class TranslationsEs with BaseTranslations<AppLocale, Translations> implements T
 	@override String get doneAction => 'Listo';
 	@override String filesSelected({required Object n}) => '${n} archivos seleccionados';
 	@override String totalSize({required Object size}) => 'Tamaño total: ${size}';
+	@override String get connectionRequest => 'quiere conectarse contigo';
+	@override String get labelName => 'Nombre';
+	@override String get labelIp => 'IP';
+	@override String get labelPort => 'Puerto';
+	@override String get labelOs => 'Sistema';
+	@override String get labelVersion => 'Versión';
 }
 
 /// The flat map containing all translations for locale <es>.
@@ -316,6 +322,12 @@ extension on TranslationsEs {
 			'doneAction' => 'Listo',
 			'filesSelected' => ({required Object n}) => '${n} archivos seleccionados',
 			'totalSize' => ({required Object size}) => 'Tamaño total: ${size}',
+			'connectionRequest' => 'quiere conectarse contigo',
+			'labelName' => 'Nombre',
+			'labelIp' => 'IP',
+			'labelPort' => 'Puerto',
+			'labelOs' => 'Sistema',
+			'labelVersion' => 'Versión',
 			_ => null,
 		};
 	}

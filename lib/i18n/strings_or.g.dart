@@ -179,6 +179,12 @@ class TranslationsOr with BaseTranslations<AppLocale, Translations> implements T
 	@override String get doneAction => 'Done';
 	@override String filesSelected({required Object n}) => '${n} Files Selected';
 	@override String totalSize({required Object size}) => 'Total Size: ${size}';
+	@override String get connectionRequest => 'wants to connect with you';
+	@override String get labelName => 'Name';
+	@override String get labelIp => 'IP';
+	@override String get labelPort => 'Port';
+	@override String get labelOs => 'OS';
+	@override String get labelVersion => 'Version';
 }
 
 /// The flat map containing all translations for locale <or>.
@@ -316,6 +322,12 @@ extension on TranslationsOr {
 			'doneAction' => 'Done',
 			'filesSelected' => ({required Object n}) => '${n} Files Selected',
 			'totalSize' => ({required Object size}) => 'Total Size: ${size}',
+			'connectionRequest' => 'wants to connect with you',
+			'labelName' => 'Name',
+			'labelIp' => 'IP',
+			'labelPort' => 'Port',
+			'labelOs' => 'OS',
+			'labelVersion' => 'Version',
 			_ => null,
 		};
 	}

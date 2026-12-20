@@ -436,6 +436,24 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'Total Size: $size'
 	String totalSize({required Object size}) => 'Total Size: ${size}';
+
+	/// en: 'wants to connect with you'
+	String get connectionRequest => 'wants to connect with you';
+
+	/// en: 'Name'
+	String get labelName => 'Name';
+
+	/// en: 'IP'
+	String get labelIp => 'IP';
+
+	/// en: 'Port'
+	String get labelPort => 'Port';
+
+	/// en: 'OS'
+	String get labelOs => 'OS';
+
+	/// en: 'Version'
+	String get labelVersion => 'Version';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -573,6 +591,12 @@ extension on Translations {
 			'doneAction' => 'Done',
 			'filesSelected' => ({required Object n}) => '${n} Files Selected',
 			'totalSize' => ({required Object size}) => 'Total Size: ${size}',
+			'connectionRequest' => 'wants to connect with you',
+			'labelName' => 'Name',
+			'labelIp' => 'IP',
+			'labelPort' => 'Port',
+			'labelOs' => 'OS',
+			'labelVersion' => 'Version',
 			_ => null,
 		};
 	}

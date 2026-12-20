@@ -140,5 +140,11 @@
   "tabMyFiles": "My Files",
   "doneAction": "Done",
   "filesSelected": "$n Files Selected",
-  "totalSize": "Total Size: $size"
+  "totalSize": "Total Size: $size",
+  "connectionRequest": "wants to connect with you",
+  "labelName": "Name",
+  "labelIp": "IP",
+  "labelPort": "Port",
+  "labelOs": "OS",
+  "labelVersion": "Version"
 }
