@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_sharez/shared/widget/try_again_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// This one is extension `when` extension on AsyncValue
@@ -92,19 +93,9 @@ class DefaultErrorWidget extends StatelessWidget {
                   includedefaultDioErrorMessage: includedefaultDioErrorMessage,
                 ),
                 if (onRetry != null)
-                  Flexible(
-                    child: ElevatedButton(
-                      onPressed: onRetry,
-                      child: const Text('Try again '),
-                    ),
-                  )
+                  Flexible(child: TryAgainButton(onRetry: onRetry!))
                 else
-                  const Flexible(
-                    child: Padding(
-                      padding: EdgeInsets.all(8.0),
-                      child: Text('Try Again later.'),
-                    ),
-                  ),
+                  const Flexible(child: TryAgainLaterText()),
               ],
             )
           : Column(
@@ -138,19 +129,9 @@ class DefaultErrorWidget extends StatelessWidget {
                   includedefaultDioErrorMessage: includedefaultDioErrorMessage,
                 ),
                 if (onRetry != null)
-                  Flexible(
-                    child: ElevatedButton(
-                      onPressed: onRetry,
-                      child: const Text('Try again '),
-                    ),
-                  )
+                  Flexible(child: TryAgainButton(onRetry: onRetry!))
                 else
-                  const Flexible(
-                    child: Padding(
-                      padding: EdgeInsets.all(8.0),
-                      child: Text('Try Again later.'),
-                    ),
-                  ),
+                  const Flexible(child: TryAgainLaterText()),
               ],
             ),
     );

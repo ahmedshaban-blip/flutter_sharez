@@ -164,6 +164,9 @@ class TranslationsOr with BaseTranslations<AppLocale, Translations> implements T
 	@override String get acceptConnection => 'Accept';
 	@override String get rejectConnection => 'Reject';
 	@override String get deviceNameCopied => 'Device name copied';
+	@override String get tryAgain => 'Try again';
+	@override String get tryAgainLater => 'Try again later.';
+	@override String get confirmAction => 'Confirm';
 }
 
 /// The flat map containing all translations for locale <or>.
@@ -286,6 +289,9 @@ extension on TranslationsOr {
 			'acceptConnection' => 'Accept',
 			'rejectConnection' => 'Reject',
 			'deviceNameCopied' => 'Device name copied',
+			'tryAgain' => 'Try again',
+			'tryAgainLater' => 'Try again later.',
+			'confirmAction' => 'Confirm',
 			_ => null,
 		};
 	}

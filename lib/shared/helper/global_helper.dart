@@ -4,6 +4,8 @@ import 'dart:async';
 import 'package:flash/flash.dart';
 import 'package:flash/flash_helper.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_sharez/translation_pod.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_sharez/bootstrap.dart';
 
@@ -135,14 +137,14 @@ mixin GlobalHelper<T extends StatefulWidget> on State<T> {
               [
                 TextButton(
                   onPressed: controller.dismiss,
-                  child: const Text('Cancel'),
+                  child: Text(_t(context).cancel),
                 ),
                 TextButton(
                   onPressed: () {
                     onConfirm();
                     controller.dismiss();
                   },
-                  child: const Text('Confirm'),
+                  child: Text(_t(context).confirmAction),
                 )
               ],
         ),
@@ -304,3 +306,8 @@ mixin GlobalHelper<T extends StatefulWidget> on State<T> {
     super.dispose();
   }
 }
+
+/// The translations for a helper that has a context but no ref.
+// ignore: avoid_dynamic_calls
+dynamic _t(BuildContext context) =>
+    ProviderScope.containerOf(context, listen: false).read(translationsPod);

@@ -391,6 +391,15 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'Device name copied'
 	String get deviceNameCopied => 'Device name copied';
+
+	/// en: 'Try again'
+	String get tryAgain => 'Try again';
+
+	/// en: 'Try again later.'
+	String get tryAgainLater => 'Try again later.';
+
+	/// en: 'Confirm'
+	String get confirmAction => 'Confirm';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -513,6 +522,9 @@ extension on Translations {
 			'acceptConnection' => 'Accept',
 			'rejectConnection' => 'Reject',
 			'deviceNameCopied' => 'Device name copied',
+			'tryAgain' => 'Try again',
+			'tryAgainLater' => 'Try again later.',
+			'confirmAction' => 'Confirm',
 			_ => null,
 		};
 	}

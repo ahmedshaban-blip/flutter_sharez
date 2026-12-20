@@ -131,7 +131,7 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(find.byType(Row), findsOneWidget);
-        expect(find.text('Try Again later.'), findsOneWidget);
+        expect(find.text('Try again later.'), findsOneWidget);
       },
     );
     testWidgets(
@@ -159,7 +159,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byType(Row), findsOneWidget);
         expect(
-            find.widgetWithText(ElevatedButton, 'Try again '), findsOneWidget);
+            find.widgetWithText(ElevatedButton, 'Try again'), findsOneWidget);
       },
     );
     testWidgets(
@@ -186,7 +186,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byType(Column), findsOneWidget);
         expect(
-            find.widgetWithText(ElevatedButton, 'Try again '), findsOneWidget);
+            find.widgetWithText(ElevatedButton, 'Try again'), findsOneWidget);
       },
     );
     testWidgets(

@@ -164,6 +164,9 @@ class TranslationsEs with BaseTranslations<AppLocale, Translations> implements T
 	@override String get acceptConnection => 'Aceptar';
 	@override String get rejectConnection => 'Rechazar';
 	@override String get deviceNameCopied => 'Nombre del dispositivo copiado';
+	@override String get tryAgain => 'Reintentar';
+	@override String get tryAgainLater => 'Vuelve a intentarlo más tarde.';
+	@override String get confirmAction => 'Confirmar';
 }
 
 /// The flat map containing all translations for locale <es>.
@@ -286,6 +289,9 @@ extension on TranslationsEs {
 			'acceptConnection' => 'Aceptar',
 			'rejectConnection' => 'Rechazar',
 			'deviceNameCopied' => 'Nombre del dispositivo copiado',
+			'tryAgain' => 'Reintentar',
+			'tryAgainLater' => 'Vuelve a intentarlo más tarde.',
+			'confirmAction' => 'Confirmar',
 			_ => null,
 		};
 	}

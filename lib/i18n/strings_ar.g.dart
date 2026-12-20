@@ -164,6 +164,9 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 	@override String get acceptConnection => 'اقبل';
 	@override String get rejectConnection => 'ارفض';
 	@override String get deviceNameCopied => 'اسم الجهاز اتنسخ';
+	@override String get tryAgain => 'حاول تاني';
+	@override String get tryAgainLater => 'حاول تاني بعد شوية.';
+	@override String get confirmAction => 'تأكيد';
 }
 
 /// The flat map containing all translations for locale <ar>.
@@ -286,6 +289,9 @@ extension on TranslationsAr {
 			'acceptConnection' => 'اقبل',
 			'rejectConnection' => 'ارفض',
 			'deviceNameCopied' => 'اسم الجهاز اتنسخ',
+			'tryAgain' => 'حاول تاني',
+			'tryAgainLater' => 'حاول تاني بعد شوية.',
+			'confirmAction' => 'تأكيد',
 			_ => null,
 		};
 	}

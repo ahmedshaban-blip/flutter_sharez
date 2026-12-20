@@ -125,5 +125,8 @@
   "fileSizeLabel": "tamaño: $size",
   "acceptConnection": "Aceptar",
   "rejectConnection": "Rechazar",
-  "deviceNameCopied": "Nombre del dispositivo copiado"
+  "deviceNameCopied": "Nombre del dispositivo copiado",
+  "tryAgain": "Reintentar",
+  "tryAgainLater": "Vuelve a intentarlo más tarde.",
+  "confirmAction": "Confirmar"
 }
