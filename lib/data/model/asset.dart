@@ -1,8 +1,6 @@
 // ignore_for_file: non_constant_identifier_names
-import 'dart:convert';
 
 import 'package:flutter_sharez/data/model/uploader.dart';
-import 'package:flutter_sharez/data/model/uploader_json.dart';
 
 
 class Asset {
@@ -34,78 +32,6 @@ class Asset {
     required this.updated_at,
     required this.browser_download_url,
   });
-
-  Asset copyWith({
-    String? url,
-    int? id,
-    String? node_id,
-    String? name,
-    String? label,
-    Uploader? uploader,
-    String? content_type,
-    String? state,
-    int? size,
-    int? download_count,
-    String? created_at,
-    String? updated_at,
-    String? browser_download_url,
-  }) {
-    return Asset(
-      url: url ?? this.url,
-      id: id ?? this.id,
-      node_id: node_id ?? this.node_id,
-      name: name ?? this.name,
-      label: label ?? this.label,
-      uploader: uploader ?? this.uploader,
-      content_type: content_type ?? this.content_type,
-      state: state ?? this.state,
-      size: size ?? this.size,
-      download_count: download_count ?? this.download_count,
-      created_at: created_at ?? this.created_at,
-      updated_at: updated_at ?? this.updated_at,
-      browser_download_url: browser_download_url ?? this.browser_download_url,
-    );
-  }
-
-  Map<String, dynamic> toMap() {
-    return {
-      'url': url,
-      'id': id,
-      'node_id': node_id,
-      'name': name,
-      'label': label,
-      'uploader': uploader.toMap(),
-      'content_type': content_type,
-      'state': state,
-      'size': size,
-      'download_count': download_count,
-      'created_at': created_at,
-      'updated_at': updated_at,
-      'browser_download_url': browser_download_url,
-    };
-  }
-
-  factory Asset.fromMap(Map<String, dynamic> map) {
-    return Asset(
-      url: map['url'] ?? '',
-      id: map['id']?.toInt() ?? 0,
-      node_id: map['node_id'] ?? '',
-      name: map['name'] ?? '',
-      label: map['label'] ?? '',
-      uploader: uploaderFromMap(map['uploader']),
-      content_type: map['content_type'] ?? '',
-      state: map['state'] ?? '',
-      size: map['size']?.toInt() ?? 0,
-      download_count: map['download_count']?.toInt() ?? 0,
-      created_at: map['created_at'] ?? '',
-      updated_at: map['updated_at'] ?? '',
-      browser_download_url: map['browser_download_url'] ?? '',
-    );
-  }
-
-  String toJson() => json.encode(toMap());
-
-  factory Asset.fromJson(String source) => Asset.fromMap(json.decode(source));
 
   @override
   String toString() {

@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_sharez/data/model/asset.dart';
+import 'package:flutter_sharez/data/model/asset_json.dart';
 import 'package:flutter_sharez/data/model/author_json.dart';
 import 'package:flutter_sharez/data/model/update_model.dart';
 
@@ -51,7 +52,7 @@ extension UpdateModelJson on UpdateModel {
       created_at: map['created_at'] ?? '',
       published_at: map['published_at'] ?? '',
       assets: List<Asset>.from(
-          map['assets']?.map((x) => Asset.fromMap(x)) ?? const []),
+          map['assets']?.map((x) => assetFromMap(x)) ?? const []),
       tarball_url: map['tarball_url'] ?? '',
       zipball_url: map['zipball_url'] ?? '',
       body: map['body'] ?? '',
