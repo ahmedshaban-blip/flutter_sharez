@@ -2,9 +2,8 @@ import 'package:flutter/material.dart';
 
 /// The Quvlox Studio palette, light and dark.
 ///
-/// Straight from the studio system sheet as it ships in the Quvlox web
-/// surfaces (tokens.css) and in the Notes and Todo apps: porcelain canvas,
-/// tinted cards on a hairline, one petrol to jade hero, one coral key.
+/// Straight from the studio system sheet: porcelain canvas, tinted cards on a
+/// hairline, one petrol to jade hero, one coral key.
 ///
 /// Rules that come with it: surfaces are a 1px hairline, never a shadow;
 /// coral is the single primary action on a screen; jade means live; numbers

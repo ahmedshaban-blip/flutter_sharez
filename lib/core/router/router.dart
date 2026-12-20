@@ -2,7 +2,21 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sharez/core/router/router.gr.dart';
 
-/// This class used for defined routes and paths na dother properties
+/// Every dialog route opens the same way: a [DialogRoute] over the page it
+/// was asked for.
+Route<T> _dialogRoute<T>(
+  BuildContext context,
+  Widget child,
+  AutoRoutePage<T> page,
+) =>
+    DialogRoute<T>(
+      context: context,
+      settings: page,
+      builder: (_) => child,
+    );
+
+/// The app's routes: the shell with send and receive, the downloads and
+/// settings pages, and the dialogs that open over them.
 @AutoRouterConfig()
 class AppRouter extends RootStackRouter {
   @override
@@ -76,80 +90,32 @@ class AppRouter extends RootStackRouter {
     CustomRoute(
       page: ConfirmConnectionDialogRoute.page,
       path: '/confirmation',
-      customRouteBuilder:
-          <T>(BuildContext context, Widget child, AutoRoutePage<T> page) {
-        return DialogRoute(
-          context: context,
-          // this is important
-          settings: page,
-          builder: (_) => child,
-        );
-      },
+      customRouteBuilder: _dialogRoute,
     ),
     CustomRoute(
       page: QrScanRoute.page,
       path: '/qrScanner',
-      customRouteBuilder:
-          <T>(BuildContext context, Widget child, AutoRoutePage<T> page) {
-        return DialogRoute(
-          context: context,
-          // this is important
-          settings: page,
-          builder: (_) => child,
-        );
-      },
+      customRouteBuilder: _dialogRoute,
     ),
     CustomRoute(
       page: ManualConnectRoute.page,
       path: '/manualConnect',
-      customRouteBuilder:
-          <T>(BuildContext context, Widget child, AutoRoutePage<T> page) {
-        return DialogRoute(
-          context: context,
-          // this is important
-          settings: page,
-          builder: (_) => child,
-        );
-      },
+      customRouteBuilder: _dialogRoute,
     ),
     CustomRoute(
       page: HelpDialogRoute.page,
       path: '/helpDialog',
-      customRouteBuilder:
-          <T>(BuildContext context, Widget child, AutoRoutePage<T> page) {
-        return DialogRoute(
-          context: context,
-          // this is important
-          settings: page,
-          builder: (_) => child,
-        );
-      },
+      customRouteBuilder: _dialogRoute,
     ),
     CustomRoute(
       page: ChangelogRoute.page,
       path: '/changeLog',
-      customRouteBuilder:
-          <T>(BuildContext context, Widget child, AutoRoutePage<T> page) {
-        return DialogRoute(
-          context: context,
-          // this is important
-          settings: page,
-          builder: (_) => child,
-        );
-      },
+      customRouteBuilder: _dialogRoute,
     ),
     CustomRoute(
       page: StopServerActionDialogRoute.page,
       path: '/stopServerActionDialog',
-      customRouteBuilder:
-          <T>(BuildContext context, Widget child, AutoRoutePage<T> page) {
-        return DialogRoute(
-          context: context,
-          // this is important
-          settings: page,
-          builder: (_) => child,
-        );
-      },
+      customRouteBuilder: _dialogRoute,
     ),
   ];
 }
