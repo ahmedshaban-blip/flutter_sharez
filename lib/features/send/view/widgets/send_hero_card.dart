@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sharez/core/theme/quvlox_palette.dart';
 import 'package:flutter_sharez/features/file_selector/controller/selected_files_cubit.dart';
+import 'package:flutter_sharez/features/send/view/widgets/hero_ghost_button.dart';
 
 /// The Quvlox hero on the send screen: the petrol to jade gradient, a mono
 /// kicker, the display line and the actions.
@@ -111,18 +112,18 @@ class SendHeroCard extends ConsumerWidget {
                   foregroundColor: QuvloxPalette.onColour(palette.coral),
                 ),
               ),
-              _HeroGhostButton(
+              HeroGhostButton(
                 label: 'Add folder',
                 icon: Icons.create_new_folder_outlined,
                 onPressed: onAddFolder,
               ),
-              _HeroGhostButton(
+              HeroGhostButton(
                 label: 'Clipboard',
                 icon: Icons.content_paste,
                 onPressed: onClipboard,
               ),
               if (!isEmpty)
-                _HeroGhostButton(
+                HeroGhostButton(
                   label: 'Show files',
                   icon: Icons.list_alt,
                   onPressed: onShowFiles,
@@ -130,38 +131,6 @@ class SendHeroCard extends ConsumerWidget {
             ],
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _HeroGhostButton extends StatelessWidget {
-  const _HeroGhostButton({
-    required this.label,
-    required this.icon,
-    required this.onPressed,
-  });
-
-  final String label;
-  final IconData icon;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = QuvloxPalette.of(context);
-    return OutlinedButton.icon(
-      onPressed: onPressed,
-      icon: Icon(icon, size: 16),
-      label: Text(label),
-      style: OutlinedButton.styleFrom(
-        foregroundColor: palette.onHero,
-        side: BorderSide(color: palette.onHero.withValues(alpha: 0.32)),
-        backgroundColor: palette.onHero.withValues(alpha: 0.12),
-        textStyle: const TextStyle(
-          fontFamily: 'PlusJakartaSans',
-          fontSize: 13,
-          fontWeight: FontWeight.w600,
-        ),
       ),
     );
   }
