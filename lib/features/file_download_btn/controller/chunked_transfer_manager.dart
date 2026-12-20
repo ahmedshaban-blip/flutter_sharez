@@ -1,8 +1,9 @@
 import 'dart:async';
-import 'dart:io';
 
-import 'package:flutter_sharez/features/file_download_btn/controller/chunk_stitcher.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter_sharez/features/file_download_btn/controller/chunk_downloader.dart';
+import 'package:flutter_sharez/features/file_download_btn/controller/chunk_part_files.dart';
+import 'package:flutter_sharez/features/file_download_btn/controller/chunk_stitcher.dart';
 
 class ChunkedTransferManager {
   final String url;
@@ -76,62 +77,26 @@ class ChunkedTransferManager {
     int endByte,
     Function(double progress, double speed, int remainTimeSec) onProgress,
     Function(String error) onError,
-  ) async {
-    final String partPath = '$savePath.part$chunkIndex';
-    final File partFile = File(partPath);
-    final dio = Dio();
-
-    int received = 0;
-    if (await partFile.exists()) {
-      received = await partFile.length();
-      _chunkProgress[chunkIndex] = received;
-      _downloadedBytes += received;
-    }
-
-    if (received >= (endByte - startByte + 1)) {
-      return; // Already finished this chunk
-    }
-
-    final int currentStartByte = startByte + received;
-
-    try {
-      final response = await dio.get<ResponseBody>(
-        url,
-        options: Options(
-          responseType: ResponseType.stream,
-          headers: {HttpHeaders.rangeHeader: 'bytes=$currentStartByte-$endByte'},
-        ),
+  ) =>
+      downloadChunk(
+        chunkIndex: chunkIndex,
+        url: url,
+        savePath: savePath,
+        startByte: startByte,
+        endByte: endByte,
         cancelToken: _cancelTokens[chunkIndex],
+        isStopped: () => _isCancelled || _isPaused,
+        onAlreadyOnDisk: (index, received) {
+          _chunkProgress[index] = received;
+          _downloadedBytes += received;
+        },
+        onReceived: (index, bytes) {
+          _chunkProgress[index] = (_chunkProgress[index] ?? 0) + bytes;
+          _downloadedBytes += bytes;
+        },
+        onError: onError,
+        onProgress: () => _reportProgress(onProgress),
       );
-
-      final stream = response.data!.stream;
-      final sink = partFile.openWrite(mode: FileMode.append);
-
-      try {
-        await for (final chunk in stream) {
-          if (_isCancelled || _isPaused) {
-            await sink.close();
-            return;
-          }
-
-          sink.add(chunk);
-          received += chunk.length;
-          _chunkProgress[chunkIndex] = received;
-          _downloadedBytes += chunk.length;
-
-          _reportProgress(onProgress);
-        }
-        await sink.close();
-      } catch (e) {
-        await sink.close();
-        rethrow;
-      }
-    } catch (e) {
-      if (e is DioException && e.type == DioExceptionType.cancel) return;
-      onError("Chunk $chunkIndex error: $e");
-      rethrow;
-    }
-  }
 
   void _reportProgress(
       Function(double progress, double speed, int remainTimeSec) onProgress) {
@@ -166,24 +131,7 @@ class ChunkedTransferManager {
     for (var token in _cancelTokens) {
       token.cancel();
     }
-    unawaited(_removeParts());
-  }
-
-  /// Removes the partial files once the cancelled streams have closed their
-  /// sinks. Windows refuses to delete a file that is still open, so this waits
-  /// and retries instead of failing the cancel.
-  Future<void> _removeParts() async {
-    for (int i = 0; i < parallelChunks; i++) {
-      final file = File('$savePath.part$i');
-      for (int attempt = 0; attempt < 10; attempt++) {
-        try {
-          if (file.existsSync()) file.deleteSync();
-          break;
-        } on FileSystemException {
-          await Future<void>.delayed(const Duration(milliseconds: 50));
-        }
-      }
-    }
+    unawaited(removePartFiles(savePath, parallelChunks));
   }
 
   Future<({bool success, String? hash})> _stitchAndVerifyAsynchronously() {
