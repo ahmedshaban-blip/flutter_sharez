@@ -167,6 +167,18 @@ class TranslationsEs with BaseTranslations<AppLocale, Translations> implements T
 	@override String get tryAgain => 'Reintentar';
 	@override String get tryAgainLater => 'Vuelve a intentarlo más tarde.';
 	@override String get confirmAction => 'Confirmar';
+	@override String get addFolder => 'Añadir carpeta';
+	@override String get clipboard => 'Portapapeles';
+	@override String get readyKicker => 'LISTO · SOLO RED LOCAL';
+	@override String get serverManagement => 'Gestión del servidor';
+	@override String get confirmReceiver => 'Confirmar receptor';
+	@override String get confirmSender => 'Confirmar emisor';
+	@override String get tabInfo => 'Info';
+	@override String get tabRemoteFiles => 'Archivos remotos';
+	@override String get tabMyFiles => 'Mis archivos';
+	@override String get doneAction => 'Listo';
+	@override String filesSelected({required Object n}) => '${n} archivos seleccionados';
+	@override String totalSize({required Object size}) => 'Tamaño total: ${size}';
 }
 
 /// The flat map containing all translations for locale <es>.
@@ -292,6 +304,18 @@ extension on TranslationsEs {
 			'tryAgain' => 'Reintentar',
 			'tryAgainLater' => 'Vuelve a intentarlo más tarde.',
 			'confirmAction' => 'Confirmar',
+			'addFolder' => 'Añadir carpeta',
+			'clipboard' => 'Portapapeles',
+			'readyKicker' => 'LISTO · SOLO RED LOCAL',
+			'serverManagement' => 'Gestión del servidor',
+			'confirmReceiver' => 'Confirmar receptor',
+			'confirmSender' => 'Confirmar emisor',
+			'tabInfo' => 'Info',
+			'tabRemoteFiles' => 'Archivos remotos',
+			'tabMyFiles' => 'Mis archivos',
+			'doneAction' => 'Listo',
+			'filesSelected' => ({required Object n}) => '${n} archivos seleccionados',
+			'totalSize' => ({required Object size}) => 'Tamaño total: ${size}',
 			_ => null,
 		};
 	}

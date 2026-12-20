@@ -128,5 +128,17 @@
   "deviceNameCopied": "Nombre del dispositivo copiado",
   "tryAgain": "Reintentar",
   "tryAgainLater": "Vuelve a intentarlo más tarde.",
-  "confirmAction": "Confirmar"
+  "confirmAction": "Confirmar",
+  "addFolder": "Añadir carpeta",
+  "clipboard": "Portapapeles",
+  "readyKicker": "LISTO · SOLO RED LOCAL",
+  "serverManagement": "Gestión del servidor",
+  "confirmReceiver": "Confirmar receptor",
+  "confirmSender": "Confirmar emisor",
+  "tabInfo": "Info",
+  "tabRemoteFiles": "Archivos remotos",
+  "tabMyFiles": "Mis archivos",
+  "doneAction": "Listo",
+  "filesSelected": "$n archivos seleccionados",
+  "totalSize": "Tamaño total: $size"
 }

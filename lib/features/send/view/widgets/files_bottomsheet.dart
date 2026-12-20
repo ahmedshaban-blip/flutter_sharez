@@ -43,14 +43,14 @@ class _FilesBottomsheetViewState extends ConsumerState<FilesBottomsheetView> {
         constraints: BoxConstraints(
             maxWidth: MediaQuery.sizeOf(context).width,
             maxHeight: MediaQuery.sizeOf(context).height * 0.8),
-        title: Text("${selectedfiles.length} Files Selected"),
-        description: Text("Total Size: ${FileSize.getSize(totalSize)}"),
+        title: Text(t.filesSelected(n: selectedfiles.length)),
+        description: Text(t.totalSize(size: FileSize.getSize(totalSize))),
         actionsAxis: Axis.vertical,
         actions: [
           ShadButton(
             width: double.infinity,
             onPressed: () => Navigator.pop(context),
-            child: const Text("Done"),
+            child: Text(t.doneAction),
           ),
         ],
         child: Container(

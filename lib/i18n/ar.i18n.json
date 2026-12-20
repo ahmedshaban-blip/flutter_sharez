@@ -128,5 +128,17 @@
   "deviceNameCopied": "اسم الجهاز اتنسخ",
   "tryAgain": "حاول تاني",
   "tryAgainLater": "حاول تاني بعد شوية.",
-  "confirmAction": "تأكيد"
+  "confirmAction": "تأكيد",
+  "addFolder": "إضافة مجلد",
+  "clipboard": "الكليبورد",
+  "readyKicker": "جاهز · الشبكة المحلية بس",
+  "serverManagement": "إدارة السيرفر",
+  "confirmReceiver": "تأكيد المستقبِل",
+  "confirmSender": "تأكيد المُرسِل",
+  "tabInfo": "البيانات",
+  "tabRemoteFiles": "ملفات الطرف التاني",
+  "tabMyFiles": "ملفاتي",
+  "doneAction": "تمام",
+  "filesSelected": "$n ملفات مختارة",
+  "totalSize": "الحجم الكلي: $size"
 }

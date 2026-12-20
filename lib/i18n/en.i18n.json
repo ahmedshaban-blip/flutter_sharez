@@ -128,5 +128,17 @@
   "deviceNameCopied": "Device name copied",
   "tryAgain": "Try again",
   "tryAgainLater": "Try again later.",
-  "confirmAction": "Confirm"
+  "confirmAction": "Confirm",
+  "addFolder": "Add folder",
+  "clipboard": "Clipboard",
+  "readyKicker": "READY · LOCAL NETWORK ONLY",
+  "serverManagement": "Server Management",
+  "confirmReceiver": "Confirm Receiver",
+  "confirmSender": "Confirm Sender",
+  "tabInfo": "Info",
+  "tabRemoteFiles": "Remote Files",
+  "tabMyFiles": "My Files",
+  "doneAction": "Done",
+  "filesSelected": "$n Files Selected",
+  "totalSize": "Total Size: $size"
 }

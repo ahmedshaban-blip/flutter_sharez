@@ -32,7 +32,7 @@ class _SendActionsState extends ConsumerState<SendActions> with GlobalHelper {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            "Server Management",
+            t.serverManagement,
             style: theme.textTheme.small.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 12),

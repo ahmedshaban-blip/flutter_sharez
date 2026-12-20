@@ -1,5 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_sharez/translation_pod.dart';
 import 'package:flutter_sharez/core/router/router.gr.dart';
 
 import 'package:flutter_sharez/data/model/sender_model.dart';
@@ -8,24 +10,25 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 @RoutePage(
   deferredLoading: true,
 )
-class DeviceSharePage extends StatelessWidget {
+class DeviceSharePage extends ConsumerWidget {
   final SenderModel senderModel;
   const DeviceSharePage({super.key, required this.senderModel});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return DeviceShareView(
       senderModel: senderModel,
     );
   }
 }
 
-class DeviceShareView extends StatelessWidget {
+class DeviceShareView extends ConsumerWidget {
   final SenderModel senderModel;
   const DeviceShareView({super.key, required this.senderModel});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = ref.watch(translationsPod);
     return AutoTabsRouter.tabBar(
       routes: [
         DeviceInfoTabRoute(senderModel: senderModel),
@@ -48,19 +51,13 @@ class DeviceShareView extends StatelessWidget {
               indicatorColor: theme.colorScheme.primary,
               labelColor: theme.colorScheme.primary,
               unselectedLabelColor: theme.colorScheme.mutedForeground,
-              tabs: const [
+              tabs: [
+                Tab(text: t.tabInfo, icon: const Icon(LucideIcons.info)),
                 Tab(
-                  text: 'Info',
-                  icon: Icon(LucideIcons.info),
+                  text: t.tabRemoteFiles,
+                  icon: const Icon(LucideIcons.download),
                 ),
-                Tab(
-                  text: 'Remote Files',
-                  icon: Icon(LucideIcons.download),
-                ),
-                Tab(
-                  text: 'My Files',
-                  icon: Icon(LucideIcons.upload),
-                ),
+                Tab(text: t.tabMyFiles, icon: const Icon(LucideIcons.upload)),
               ],
             ),
           ),

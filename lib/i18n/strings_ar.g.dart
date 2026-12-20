@@ -167,6 +167,18 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 	@override String get tryAgain => 'حاول تاني';
 	@override String get tryAgainLater => 'حاول تاني بعد شوية.';
 	@override String get confirmAction => 'تأكيد';
+	@override String get addFolder => 'إضافة مجلد';
+	@override String get clipboard => 'الكليبورد';
+	@override String get readyKicker => 'جاهز · الشبكة المحلية بس';
+	@override String get serverManagement => 'إدارة السيرفر';
+	@override String get confirmReceiver => 'تأكيد المستقبِل';
+	@override String get confirmSender => 'تأكيد المُرسِل';
+	@override String get tabInfo => 'البيانات';
+	@override String get tabRemoteFiles => 'ملفات الطرف التاني';
+	@override String get tabMyFiles => 'ملفاتي';
+	@override String get doneAction => 'تمام';
+	@override String filesSelected({required Object n}) => '${n} ملفات مختارة';
+	@override String totalSize({required Object size}) => 'الحجم الكلي: ${size}';
 }
 
 /// The flat map containing all translations for locale <ar>.
@@ -292,6 +304,18 @@ extension on TranslationsAr {
 			'tryAgain' => 'حاول تاني',
 			'tryAgainLater' => 'حاول تاني بعد شوية.',
 			'confirmAction' => 'تأكيد',
+			'addFolder' => 'إضافة مجلد',
+			'clipboard' => 'الكليبورد',
+			'readyKicker' => 'جاهز · الشبكة المحلية بس',
+			'serverManagement' => 'إدارة السيرفر',
+			'confirmReceiver' => 'تأكيد المستقبِل',
+			'confirmSender' => 'تأكيد المُرسِل',
+			'tabInfo' => 'البيانات',
+			'tabRemoteFiles' => 'ملفات الطرف التاني',
+			'tabMyFiles' => 'ملفاتي',
+			'doneAction' => 'تمام',
+			'filesSelected' => ({required Object n}) => '${n} ملفات مختارة',
+			'totalSize' => ({required Object size}) => 'الحجم الكلي: ${size}',
 			_ => null,
 		};
 	}

@@ -167,6 +167,18 @@ class TranslationsOr with BaseTranslations<AppLocale, Translations> implements T
 	@override String get tryAgain => 'Try again';
 	@override String get tryAgainLater => 'Try again later.';
 	@override String get confirmAction => 'Confirm';
+	@override String get addFolder => 'Add folder';
+	@override String get clipboard => 'Clipboard';
+	@override String get readyKicker => 'READY · LOCAL NETWORK ONLY';
+	@override String get serverManagement => 'Server Management';
+	@override String get confirmReceiver => 'Confirm Receiver';
+	@override String get confirmSender => 'Confirm Sender';
+	@override String get tabInfo => 'Info';
+	@override String get tabRemoteFiles => 'Remote Files';
+	@override String get tabMyFiles => 'My Files';
+	@override String get doneAction => 'Done';
+	@override String filesSelected({required Object n}) => '${n} Files Selected';
+	@override String totalSize({required Object size}) => 'Total Size: ${size}';
 }
 
 /// The flat map containing all translations for locale <or>.
@@ -292,6 +304,18 @@ extension on TranslationsOr {
 			'tryAgain' => 'Try again',
 			'tryAgainLater' => 'Try again later.',
 			'confirmAction' => 'Confirm',
+			'addFolder' => 'Add folder',
+			'clipboard' => 'Clipboard',
+			'readyKicker' => 'READY · LOCAL NETWORK ONLY',
+			'serverManagement' => 'Server Management',
+			'confirmReceiver' => 'Confirm Receiver',
+			'confirmSender' => 'Confirm Sender',
+			'tabInfo' => 'Info',
+			'tabRemoteFiles' => 'Remote Files',
+			'tabMyFiles' => 'My Files',
+			'doneAction' => 'Done',
+			'filesSelected' => ({required Object n}) => '${n} Files Selected',
+			'totalSize' => ({required Object size}) => 'Total Size: ${size}',
 			_ => null,
 		};
 	}

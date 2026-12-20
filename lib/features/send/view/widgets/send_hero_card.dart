@@ -2,6 +2,7 @@ import 'package:file_sizes/file_sizes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_sharez/translation_pod.dart';
 import 'package:flutter_sharez/core/theme/quvlox_palette.dart';
 import 'package:flutter_sharez/features/file_selector/controller/selected_files_cubit.dart';
 import 'package:flutter_sharez/features/send/view/widgets/hero_ghost_button.dart';
@@ -28,13 +29,14 @@ class SendHeroCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final t = ref.watch(translationsPod);
     final palette = QuvloxPalette.of(context);
     final files = context.watch<SelectedFilesCubit>().state;
     final isEmpty = files.isEmpty;
     final totalBytes = files.fold<int>(0, (sum, f) => sum + f.file.size);
 
     final kicker = isEmpty
-        ? 'READY · LOCAL NETWORK ONLY'
+        ? t.readyKicker
         : 'PORTAL LIVE · ${files.length} FILES · ${FileSize.getSize(totalBytes)}';
     final headline = isEmpty ? 'Your laptop is the server.' : 'Sharing ${files.length} files.';
     final body = isEmpty
@@ -106,25 +108,25 @@ class SendHeroCard extends ConsumerWidget {
               FilledButton.icon(
                 onPressed: onAddFiles,
                 icon: const Icon(Icons.add, size: 18),
-                label: Text(isEmpty ? 'Add files' : 'Add more'),
+                label: Text(isEmpty ? t.addFiles : t.addMoreFiles),
                 style: FilledButton.styleFrom(
                   backgroundColor: palette.coral,
                   foregroundColor: QuvloxPalette.onColour(palette.coral),
                 ),
               ),
               HeroGhostButton(
-                label: 'Add folder',
+                label: t.addFolder,
                 icon: Icons.create_new_folder_outlined,
                 onPressed: onAddFolder,
               ),
               HeroGhostButton(
-                label: 'Clipboard',
+                label: t.clipboard,
                 icon: Icons.content_paste,
                 onPressed: onClipboard,
               ),
               if (!isEmpty)
                 HeroGhostButton(
-                  label: 'Show files',
+                  label: t.showFiles,
                   icon: Icons.list_alt,
                   onPressed: onShowFiles,
                 ),

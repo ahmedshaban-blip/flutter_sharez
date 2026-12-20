@@ -23,13 +23,13 @@ class ConfirmConnectionDialogPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = ref.watch(translationsPod);
-    final label = isConfirmingReceiver ? "Receiver" : "Sender";
+    final label = isConfirmingReceiver ? t.confirmReceiver : t.confirmSender;
     return Padding(
         padding: const EdgeInsets.all(40.0),
         child: AlertDialog(
           title: Center(
             child: Text(
-              'Confirm $label',
+              label,
               style: const TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 20,

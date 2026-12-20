@@ -400,6 +400,42 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'Confirm'
 	String get confirmAction => 'Confirm';
+
+	/// en: 'Add folder'
+	String get addFolder => 'Add folder';
+
+	/// en: 'Clipboard'
+	String get clipboard => 'Clipboard';
+
+	/// en: 'READY · LOCAL NETWORK ONLY'
+	String get readyKicker => 'READY · LOCAL NETWORK ONLY';
+
+	/// en: 'Server Management'
+	String get serverManagement => 'Server Management';
+
+	/// en: 'Confirm Receiver'
+	String get confirmReceiver => 'Confirm Receiver';
+
+	/// en: 'Confirm Sender'
+	String get confirmSender => 'Confirm Sender';
+
+	/// en: 'Info'
+	String get tabInfo => 'Info';
+
+	/// en: 'Remote Files'
+	String get tabRemoteFiles => 'Remote Files';
+
+	/// en: 'My Files'
+	String get tabMyFiles => 'My Files';
+
+	/// en: 'Done'
+	String get doneAction => 'Done';
+
+	/// en: '$n Files Selected'
+	String filesSelected({required Object n}) => '${n} Files Selected';
+
+	/// en: 'Total Size: $size'
+	String totalSize({required Object size}) => 'Total Size: ${size}';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -525,6 +561,18 @@ extension on Translations {
 			'tryAgain' => 'Try again',
 			'tryAgainLater' => 'Try again later.',
 			'confirmAction' => 'Confirm',
+			'addFolder' => 'Add folder',
+			'clipboard' => 'Clipboard',
+			'readyKicker' => 'READY · LOCAL NETWORK ONLY',
+			'serverManagement' => 'Server Management',
+			'confirmReceiver' => 'Confirm Receiver',
+			'confirmSender' => 'Confirm Sender',
+			'tabInfo' => 'Info',
+			'tabRemoteFiles' => 'Remote Files',
+			'tabMyFiles' => 'My Files',
+			'doneAction' => 'Done',
+			'filesSelected' => ({required Object n}) => '${n} Files Selected',
+			'totalSize' => ({required Object size}) => 'Total Size: ${size}',
 			_ => null,
 		};
 	}
