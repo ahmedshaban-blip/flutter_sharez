@@ -71,12 +71,12 @@ class _SendStatePageState extends ConsumerState<SendStatePage> {
                           onPressed: () {
                             context.read<SendCubit>().startServer();
                           },
-                          child: const Row(
+                          child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(LucideIcons.play, size: 20),
-                              SizedBox(width: 12),
-                              Text("Start Server",
+                              const Icon(LucideIcons.play, size: 20),
+                              const SizedBox(width: 12),
+                              Text(t.startServer,
                                   style: TextStyle(fontSize: 16)),
                             ],
                           ),

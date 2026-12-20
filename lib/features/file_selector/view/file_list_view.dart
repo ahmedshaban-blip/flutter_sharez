@@ -36,7 +36,7 @@ class FileListView extends StatelessWidget {
             ),
           ),
           title: Text(file.file.name),
-          subtitle: Text("size: ${FileSize.getSize(file.file.size)}"),
+          subtitle: Text(FileSize.getSize(file.file.size)),
           trailing: Consumer(
             builder: (context, ref, child) {
               return IconButton(

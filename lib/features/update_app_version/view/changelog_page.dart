@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_sharez/translation_pod.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -84,13 +85,13 @@ class _ChangelogPageState extends State<ChangelogPage> {
                               downloadApp(
                                   widget.updateModel!.html_url.toString());
                             },
-                            child: const Text("Download"),
+                            child: Text(ref.read(translationsPod).downloadAction),
                           ),
                           FilledButton(
                             onPressed: () {
                               Navigator.pop(context);
                             },
-                            child: const Text("Cancel"),
+                            child: Text(ref.read(translationsPod).cancel),
                           ),
                         ],
                       ),
@@ -100,7 +101,7 @@ class _ChangelogPageState extends State<ChangelogPage> {
                       onPressed: () {
                         Navigator.pop(context);
                       },
-                      child: const Text("Cancel"),
+                      child: Text(ref.read(translationsPod).cancel),
                     ),
                   const Text(
                     "Changelogs",

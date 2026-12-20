@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_sharez/translation_pod.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sharez/features/splash/controller/initializer_notifier.dart';
 import 'package:lottie/lottie.dart';
@@ -126,7 +127,7 @@ class _SplashViewState extends ConsumerState<SplashView> {
                 if (state.status == InitializationStatus.failure)
                   TextButton(
                     onPressed: () => ref.read(initializerPod.notifier).start(),
-                    child: const Text("RETRY"),
+                    child: Text(ref.watch(translationsPod).retry),
                   ),
               ],
             ),

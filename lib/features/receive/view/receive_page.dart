@@ -1,5 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_sharez/translation_pod.dart';
 import 'package:flutter_sharez/core/router/router.gr.dart';
 import 'package:flutter_sharez/shared/widget/custom_app_bar.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -7,17 +9,18 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 @RoutePage(
   deferredLoading: true,
 )
-class ReceivePage extends StatelessWidget {
+class ReceivePage extends ConsumerWidget {
   const ReceivePage({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = ref.watch(translationsPod);
     return Scaffold(
       backgroundColor: ShadTheme.of(context).colorScheme.background,
       appBar: CustomAppBar(
         appActions: [
           ShadTooltip(
-            builder: (context) => const Text('Downloads'),
+            builder: (context) => Text(t.downloads),
             child: ShadButton.ghost(
               child: const Icon(LucideIcons.download),
               onPressed: () {
@@ -26,7 +29,7 @@ class ReceivePage extends StatelessWidget {
             ),
           ),
           ShadTooltip(
-            builder: (context) => const Text('App Settings'),
+            builder: (context) => Text(t.appSettings),
             child: ShadButton.ghost(
               child: const Icon(LucideIcons.settings),
               onPressed: () {
