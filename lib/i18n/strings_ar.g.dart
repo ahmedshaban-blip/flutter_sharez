@@ -185,6 +185,8 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 	@override String get labelPort => 'البورت';
 	@override String get labelOs => 'النظام';
 	@override String get labelVersion => 'الإصدار';
+	@override String get scanCodeSaved => 'تم حفظ الكود!';
+	@override String get scanAlignHint => 'حط الـ QR جوه الإطار';
 }
 
 /// The flat map containing all translations for locale <ar>.
@@ -328,6 +330,8 @@ extension on TranslationsAr {
 			'labelPort' => 'البورت',
 			'labelOs' => 'النظام',
 			'labelVersion' => 'الإصدار',
+			'scanCodeSaved' => 'تم حفظ الكود!',
+			'scanAlignHint' => 'حط الـ QR جوه الإطار',
 			_ => null,
 		};
 	}

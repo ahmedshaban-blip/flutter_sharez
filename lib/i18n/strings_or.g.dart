@@ -185,6 +185,8 @@ class TranslationsOr with BaseTranslations<AppLocale, Translations> implements T
 	@override String get labelPort => 'Port';
 	@override String get labelOs => 'OS';
 	@override String get labelVersion => 'Version';
+	@override String get scanCodeSaved => 'Code Saved!';
+	@override String get scanAlignHint => 'Align QR within frame';
 }
 
 /// The flat map containing all translations for locale <or>.
@@ -328,6 +330,8 @@ extension on TranslationsOr {
 			'labelPort' => 'Port',
 			'labelOs' => 'OS',
 			'labelVersion' => 'Version',
+			'scanCodeSaved' => 'Code Saved!',
+			'scanAlignHint' => 'Align QR within frame',
 			_ => null,
 		};
 	}

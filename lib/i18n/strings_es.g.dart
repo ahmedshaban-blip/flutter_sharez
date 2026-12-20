@@ -185,6 +185,8 @@ class TranslationsEs with BaseTranslations<AppLocale, Translations> implements T
 	@override String get labelPort => 'Puerto';
 	@override String get labelOs => 'Sistema';
 	@override String get labelVersion => 'Versión';
+	@override String get scanCodeSaved => '¡Código guardado!';
+	@override String get scanAlignHint => 'Alinea el QR dentro del marco';
 }
 
 /// The flat map containing all translations for locale <es>.
@@ -328,6 +330,8 @@ extension on TranslationsEs {
 			'labelPort' => 'Puerto',
 			'labelOs' => 'Sistema',
 			'labelVersion' => 'Versión',
+			'scanCodeSaved' => '¡Código guardado!',
+			'scanAlignHint' => 'Alinea el QR dentro del marco',
 			_ => null,
 		};
 	}

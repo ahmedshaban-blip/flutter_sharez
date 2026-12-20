@@ -454,6 +454,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'Version'
 	String get labelVersion => 'Version';
+
+	/// en: 'Code Saved!'
+	String get scanCodeSaved => 'Code Saved!';
+
+	/// en: 'Align QR within frame'
+	String get scanAlignHint => 'Align QR within frame';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -597,6 +603,8 @@ extension on Translations {
 			'labelPort' => 'Port',
 			'labelOs' => 'OS',
 			'labelVersion' => 'Version',
+			'scanCodeSaved' => 'Code Saved!',
+			'scanAlignHint' => 'Align QR within frame',
 			_ => null,
 		};
 	}

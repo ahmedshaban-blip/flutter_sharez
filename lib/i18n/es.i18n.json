@@ -146,5 +146,7 @@
   "labelIp": "IP",
   "labelPort": "Puerto",
   "labelOs": "Sistema",
-  "labelVersion": "Versión"
+  "labelVersion": "Versión",
+  "scanCodeSaved": "¡Código guardado!",
+  "scanAlignHint": "Alinea el QR dentro del marco"
 }

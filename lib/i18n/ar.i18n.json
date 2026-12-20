@@ -146,5 +146,7 @@
   "labelIp": "الآي بي",
   "labelPort": "البورت",
   "labelOs": "النظام",
-  "labelVersion": "الإصدار"
+  "labelVersion": "الإصدار",
+  "scanCodeSaved": "تم حفظ الكود!",
+  "scanAlignHint": "حط الـ QR جوه الإطار"
 }
