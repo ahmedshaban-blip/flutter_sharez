@@ -1,48 +1,32 @@
-import 'dart:io';
-import 'package:archive/archive_io.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_sharez/bootstrap.dart';
 import 'package:flutter_sharez/data/model/file_select_model.dart';
-import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
-import 'package:platform_info/platform_info.dart';
-import 'package:permission_handler/permission_handler.dart';
+import 'package:flutter_sharez/features/file_selector/controller/file_source_actions.dart';
 
 /// The files queued for the next share: picked files, a zipped folder or a
 /// clipboard snippet, with the same de-duplication by path as before.
 class SelectedFilesCubit extends Cubit<List<FileSelectModel>> {
   SelectedFilesCubit() : super(const []);
 
-
   var _isPickerAlreadyOpened = false;
-    Future<void> selectFiles({
+
+  Future<void> selectFiles({
     required void Function(String error) onError,
   }) async {
-    if (!_isPickerAlreadyOpened) {
-      try {
-        _isPickerAlreadyOpened = true;
-        FilePickerResult? result = await FilePicker.platform.pickFiles(
-          allowMultiple: true,
-          withReadStream: false,
-          withData: false,
-          lockParentWindow: true,
-        );
-        if (result != null) {
-          final existingPaths = state.map((m) => m.file.path).toSet();
-          final List<FileSelectModel> newFiles = [];
-
-          for (final f in result.files) {
-            if (f.path != null && !existingPaths.contains(f.path)) {
-              newFiles.add(FileSelectModel(isSelected: false, file: f));
-            }
-          }
-          emit([...state, ...newFiles]);
-        }
-      } finally {
-        _isPickerAlreadyOpened = false;
+    if (_isPickerAlreadyOpened) return;
+    try {
+      _isPickerAlreadyOpened = true;
+      FilePickerResult? result = await FilePicker.platform.pickFiles(
+        allowMultiple: true,
+        withReadStream: false,
+        withData: false,
+        lockParentWindow: true,
+      );
+      if (result != null) {
+        addFiles(result.files);
       }
+    } finally {
+      _isPickerAlreadyOpened = false;
     }
   }
 
@@ -54,24 +38,7 @@ class SelectedFilesCubit extends Cubit<List<FileSelectModel>> {
         lockParentWindow: true,
       );
       if (selectedDirectory != null) {
-        final dir = Directory(selectedDirectory);
-        final folderName = p.basename(selectedDirectory);
-        final tempDir = await getTemporaryDirectory();
-        final zipPath = p.join(tempDir.path, "$folderName.zip");
-
-        final encoder = ZipFileEncoder();
-        encoder.create(zipPath);
-        await encoder.addDirectory(dir);
-        encoder.close();
-
-        final file = File(zipPath);
-        final size = await file.length();
-        final platformFile = PlatformFile(
-          path: zipPath,
-          name: "$folderName.zip",
-          size: size,
-        );
-        addFile(platformFile);
+        addFile(await zipFolder(selectedDirectory));
       }
     } catch (e) {
       onError(e.toString());
@@ -82,24 +49,12 @@ class SelectedFilesCubit extends Cubit<List<FileSelectModel>> {
     required void Function(String error) onError,
   }) async {
     try {
-      final ClipboardData? data = await Clipboard.getData(Clipboard.kTextPlain);
-      if (data?.text != null) {
-        final content = data!.text!;
-        final tempDir = await getTemporaryDirectory();
-        final timestamp = DateTime.now().millisecondsSinceEpoch;
-        final filePath = p.join(tempDir.path, "clipboard_$timestamp.txt");
-        final file = File(filePath);
-        await file.writeAsString(content);
-
-        final platformFile = PlatformFile(
-          path: filePath,
-          name: "clipboard_$timestamp.txt",
-          size: await file.length(),
-        );
-        addFile(platformFile);
-      } else {
+      final platformFile = await clipboardTextFile();
+      if (platformFile == null) {
         onError("Clipboard is empty or doesn't contain text");
+        return;
       }
+      addFile(platformFile);
     } catch (e) {
       onError(e.toString());
     }
@@ -136,44 +91,6 @@ class SelectedFilesCubit extends Cubit<List<FileSelectModel>> {
 
   Future<bool> checkFilePermission({
     required void Function(String error) onError,
-  }) async {
-    if (platform.js || platform.desktop) {
-      return true;
-    } else {
-      if (await Permission.storage.request().isGranted) {
-        return true;
-      } else {
-        try {
-          final photoStatus = await Permission.photos.status;
-          final externalStorage = await Permission.manageExternalStorage.status;
-          talker.debug(externalStorage);
-          talker.debug(photoStatus);
-          final status = await Permission.storage.status;
-          switch (status) {
-            case PermissionStatus.denied:
-              onError('Permisson Denied');
-              openAppSettings();
-              return false;
-            case PermissionStatus.granted:
-              return true;
-            case PermissionStatus.restricted:
-              onError('Permisson Restricted');
-              return false;
-            case PermissionStatus.limited:
-              onError('Permisson Restricted');
-              return false;
-            case PermissionStatus.permanentlyDenied:
-              onError('Permisson Restricted');
-              return false;
-            case PermissionStatus.provisional:
-              onError('Provisionally restricted');
-              return false;
-          }
-        } on Exception catch (e) {
-          onError(e.toString());
-          return false;
-        }
-      }
-    }
-  }
+  }) =>
+      ensureStoragePermission(onError: onError);
 }
