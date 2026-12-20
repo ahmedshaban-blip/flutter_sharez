@@ -328,6 +328,60 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'Clear'
 	String get clearAll => 'Clear';
+
+	/// en: 'This session'
+	String get thisSession => 'This session';
+
+	/// en: 'Transfer log'
+	String get transferLog => 'Transfer log';
+
+	/// en: 'Privacy'
+	String get privacyTitle => 'Privacy';
+
+	/// en: 'Shortcuts'
+	String get shortcutsTitle => 'Shortcuts';
+
+	/// en: 'Push'
+	String get pushAction => 'Push';
+
+	/// en: 'Restart Discovery'
+	String get restartDiscovery => 'Restart Discovery';
+
+	/// en: 'Active Uploads'
+	String get activeUploads => 'Active Uploads';
+
+	/// en: 'Nearby Recipients'
+	String get nearbyRecipients => 'Nearby Recipients';
+
+	/// en: 'Discovery Error'
+	String get discoveryError => 'Discovery Error';
+
+	/// en: 'Looking for nearby devices...'
+	String get lookingForDevices => 'Looking for nearby devices...';
+
+	/// en: 'Start Server'
+	String get startServer => 'Start Server';
+
+	/// en: 'Download'
+	String get downloadAction => 'Download';
+
+	/// en: 'Open'
+	String get openAction => 'Open';
+
+	/// en: 'Paused $percent%'
+	String pausedPercent({required Object percent}) => 'Paused ${percent}%';
+
+	/// en: 'Stitching...'
+	String get stitching => 'Stitching...';
+
+	/// en: 'Enter device name'
+	String get enterDeviceName => 'Enter device name';
+
+	/// en: 'App Settings'
+	String get appSettings => 'App Settings';
+
+	/// en: 'size: $size'
+	String fileSizeLabel({required Object size}) => 'size: ${size}';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -429,6 +483,24 @@ extension on Translations {
 			'noDownloadsHint' => 'Files you receive will appear here.',
 			'recentlyShared' => 'Recently Shared',
 			'clearAll' => 'Clear',
+			'thisSession' => 'This session',
+			'transferLog' => 'Transfer log',
+			'privacyTitle' => 'Privacy',
+			'shortcutsTitle' => 'Shortcuts',
+			'pushAction' => 'Push',
+			'restartDiscovery' => 'Restart Discovery',
+			'activeUploads' => 'Active Uploads',
+			'nearbyRecipients' => 'Nearby Recipients',
+			'discoveryError' => 'Discovery Error',
+			'lookingForDevices' => 'Looking for nearby devices...',
+			'startServer' => 'Start Server',
+			'downloadAction' => 'Download',
+			'openAction' => 'Open',
+			'pausedPercent' => ({required Object percent}) => 'Paused ${percent}%',
+			'stitching' => 'Stitching...',
+			'enterDeviceName' => 'Enter device name',
+			'appSettings' => 'App Settings',
+			'fileSizeLabel' => ({required Object size}) => 'size: ${size}',
 			_ => null,
 		};
 	}

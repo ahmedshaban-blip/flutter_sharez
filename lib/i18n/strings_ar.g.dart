@@ -143,6 +143,24 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 	@override String get noDownloadsHint => 'أي ملف تستلمه هيظهر هنا.';
 	@override String get recentlyShared => 'اتشاركوا قريب';
 	@override String get clearAll => 'امسح';
+	@override String get thisSession => 'الجلسة دي';
+	@override String get transferLog => 'سجل النقل';
+	@override String get privacyTitle => 'الخصوصية';
+	@override String get shortcutsTitle => 'الاختصارات';
+	@override String get pushAction => 'ابعت';
+	@override String get restartDiscovery => 'ابحث تاني';
+	@override String get activeUploads => 'بيرفع دلوقتي';
+	@override String get nearbyRecipients => 'أجهزة قريبة';
+	@override String get discoveryError => 'مشكلة في البحث';
+	@override String get lookingForDevices => 'بندوّر على أجهزة قريبة...';
+	@override String get startServer => 'شغّل السيرفر';
+	@override String get downloadAction => 'نزّل';
+	@override String get openAction => 'افتح';
+	@override String pausedPercent({required Object percent}) => 'متوقف ${percent}%';
+	@override String get stitching => 'بنجمع الأجزاء...';
+	@override String get enterDeviceName => 'اكتب اسم الجهاز';
+	@override String get appSettings => 'إعدادات التطبيق';
+	@override String fileSizeLabel({required Object size}) => 'الحجم: ${size}';
 }
 
 /// The flat map containing all translations for locale <ar>.
@@ -244,6 +262,24 @@ extension on TranslationsAr {
 			'noDownloadsHint' => 'أي ملف تستلمه هيظهر هنا.',
 			'recentlyShared' => 'اتشاركوا قريب',
 			'clearAll' => 'امسح',
+			'thisSession' => 'الجلسة دي',
+			'transferLog' => 'سجل النقل',
+			'privacyTitle' => 'الخصوصية',
+			'shortcutsTitle' => 'الاختصارات',
+			'pushAction' => 'ابعت',
+			'restartDiscovery' => 'ابحث تاني',
+			'activeUploads' => 'بيرفع دلوقتي',
+			'nearbyRecipients' => 'أجهزة قريبة',
+			'discoveryError' => 'مشكلة في البحث',
+			'lookingForDevices' => 'بندوّر على أجهزة قريبة...',
+			'startServer' => 'شغّل السيرفر',
+			'downloadAction' => 'نزّل',
+			'openAction' => 'افتح',
+			'pausedPercent' => ({required Object percent}) => 'متوقف ${percent}%',
+			'stitching' => 'بنجمع الأجزاء...',
+			'enterDeviceName' => 'اكتب اسم الجهاز',
+			'appSettings' => 'إعدادات التطبيق',
+			'fileSizeLabel' => ({required Object size}) => 'الحجم: ${size}',
 			_ => null,
 		};
 	}

@@ -143,6 +143,24 @@ class TranslationsEs with BaseTranslations<AppLocale, Translations> implements T
 	@override String get noDownloadsHint => 'Los archivos que recibas aparecerán aquí.';
 	@override String get recentlyShared => 'Compartido recientemente';
 	@override String get clearAll => 'Borrar';
+	@override String get thisSession => 'Esta sesión';
+	@override String get transferLog => 'Registro de transferencias';
+	@override String get privacyTitle => 'Privacidad';
+	@override String get shortcutsTitle => 'Atajos';
+	@override String get pushAction => 'Enviar';
+	@override String get restartDiscovery => 'Reiniciar búsqueda';
+	@override String get activeUploads => 'Subidas activas';
+	@override String get nearbyRecipients => 'Receptores cercanos';
+	@override String get discoveryError => 'Error de búsqueda';
+	@override String get lookingForDevices => 'Buscando dispositivos cercanos...';
+	@override String get startServer => 'Iniciar el servidor';
+	@override String get downloadAction => 'Descargar';
+	@override String get openAction => 'Abrir';
+	@override String pausedPercent({required Object percent}) => 'En pausa ${percent}%';
+	@override String get stitching => 'Uniendo...';
+	@override String get enterDeviceName => 'Escribe el nombre del dispositivo';
+	@override String get appSettings => 'Ajustes de la app';
+	@override String fileSizeLabel({required Object size}) => 'tamaño: ${size}';
 }
 
 /// The flat map containing all translations for locale <es>.
@@ -244,6 +262,24 @@ extension on TranslationsEs {
 			'noDownloadsHint' => 'Los archivos que recibas aparecerán aquí.',
 			'recentlyShared' => 'Compartido recientemente',
 			'clearAll' => 'Borrar',
+			'thisSession' => 'Esta sesión',
+			'transferLog' => 'Registro de transferencias',
+			'privacyTitle' => 'Privacidad',
+			'shortcutsTitle' => 'Atajos',
+			'pushAction' => 'Enviar',
+			'restartDiscovery' => 'Reiniciar búsqueda',
+			'activeUploads' => 'Subidas activas',
+			'nearbyRecipients' => 'Receptores cercanos',
+			'discoveryError' => 'Error de búsqueda',
+			'lookingForDevices' => 'Buscando dispositivos cercanos...',
+			'startServer' => 'Iniciar el servidor',
+			'downloadAction' => 'Descargar',
+			'openAction' => 'Abrir',
+			'pausedPercent' => ({required Object percent}) => 'En pausa ${percent}%',
+			'stitching' => 'Uniendo...',
+			'enterDeviceName' => 'Escribe el nombre del dispositivo',
+			'appSettings' => 'Ajustes de la app',
+			'fileSizeLabel' => ({required Object size}) => 'tamaño: ${size}',
 			_ => null,
 		};
 	}

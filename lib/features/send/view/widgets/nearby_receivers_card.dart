@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_sharez/translation_pod.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_sharez/features/send/controller/receiver_discovery_cubit.dart';
 import 'package:flutter_sharez/features/send/controller/send_cubit.dart';
@@ -9,12 +11,13 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 /// Devices on this network that run the receiver, each with a push button.
 /// Stays out of the way while the browser is starting and explains itself
 /// when discovery could not start.
-class NearbyReceiversCard extends StatelessWidget {
+class NearbyReceiversCard extends ConsumerWidget {
   const NearbyReceiversCard({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = ShadTheme.of(context);
+    final t = ref.watch(translationsPod);
     context.read<ReceiverDiscoveryCubit>().ensureStarted();
     final receiversAsync = context.watch<ReceiverDiscoveryCubit>().state;
 
@@ -32,7 +35,7 @@ class NearbyReceiversCard extends StatelessWidget {
                       size: 16, color: theme.colorScheme.primary),
                   const SizedBox(width: 8),
                   Text(
-                    'Nearby Recipients',
+                    t.nearbyRecipients,
                     style: theme.textTheme.small
                         .copyWith(fontWeight: FontWeight.bold),
                   ),
@@ -61,7 +64,7 @@ class NearbyReceiversCard extends StatelessWidget {
                       ),
                       ShadButton.outline(
                         size: ShadButtonSize.sm,
-                        child: const Text('Push'),
+                        child: Text(t.pushAction),
                         onPressed: () =>
                             context.read<SendCubit>().pushTo(receiver),
                       ),
@@ -84,7 +87,7 @@ class NearbyReceiversCard extends StatelessWidget {
                   size: 32, color: theme.colorScheme.destructive),
               const SizedBox(height: 12),
               Text(
-                'Discovery Error',
+                t.discoveryError,
                 style:
                     theme.textTheme.small.copyWith(fontWeight: FontWeight.bold),
               ),
@@ -98,7 +101,7 @@ class NearbyReceiversCard extends StatelessWidget {
               const SizedBox(height: 16),
               ShadButton.outline(
                 size: ShadButtonSize.sm,
-                child: const Text('Restart Discovery'),
+                child: Text(t.restartDiscovery),
                 onPressed: () => context.read<ReceiverDiscoveryCubit>().restart(),
               ),
             ],

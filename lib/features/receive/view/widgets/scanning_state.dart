@@ -23,7 +23,7 @@ class ScanningState extends ConsumerWidget {
             style: theme.textTheme.large.copyWith(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 8),
-          Text('Looking for nearby devices...', style: theme.textTheme.muted),
+          Text(t.lookingForDevices, style: theme.textTheme.muted),
         ],
       ),
     );

@@ -39,7 +39,7 @@ void showDeviceNameDialog(
         padding: const EdgeInsets.symmetric(vertical: 20),
         child: ShadInput(
           controller: controller,
-          placeholder: const Text('Enter device name'),
+          placeholder: Text(t.enterDeviceName),
         ),
       ),
     ),

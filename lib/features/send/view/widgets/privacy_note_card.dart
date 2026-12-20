@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_sharez/translation_pod.dart';
 import 'package:flutter_sharez/core/theme/quvlox_palette.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Says plainly who can reach the portal while it is up.
-class PrivacyNoteCard extends StatelessWidget {
+class PrivacyNoteCard extends ConsumerWidget {
   const PrivacyNoteCard({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = ShadTheme.of(context);
     final palette = QuvloxPalette.of(context);
     return ShadCard(
@@ -17,7 +19,7 @@ class PrivacyNoteCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text('Privacy',
+              Text(ref.watch(translationsPod).privacyTitle,
                   style: theme.textTheme.small
                       .copyWith(fontWeight: FontWeight.bold)),
               const Spacer(),

@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sharez/core/local_storage/app_storage_pod.dart';
 import 'package:flutter_sharez/features/send/controller/shared_history_cubit.dart';
+import 'package:flutter_sharez/i18n/strings.g.dart';
+import 'package:flutter_sharez/translation_pod.dart';
 import 'package:flutter_sharez/features/send/controller/transfer_log_cubit.dart';
 import 'package:flutter_sharez/features/send/view/widgets/privacy_note_card.dart';
 import 'package:flutter_sharez/features/send/view/widgets/recently_shared_card.dart';
@@ -19,6 +21,7 @@ void main() {
   Widget host(Widget card) => ProviderScope(
         overrides: [
           appStorageProvider.overrideWithValue(MemoryStorage()),
+          translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
         ],
         child: MultiBlocProvider(
           providers: [

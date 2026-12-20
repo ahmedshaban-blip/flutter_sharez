@@ -1,5 +1,6 @@
 import 'package:file_sizes/file_sizes.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_sharez/translation_pod.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sharez/core/theme/quvlox_palette.dart';
@@ -19,6 +20,7 @@ class SessionSummaryCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final t = ref.watch(translationsPod);
     final session = context.watch<TransferLogCubit>().state;
     final palette = QuvloxPalette.of(context);
     final theme = ShadTheme.of(context);
@@ -47,7 +49,7 @@ class SessionSummaryCard extends ConsumerWidget {
         children: [
           Row(
             children: [
-              Text('This session',
+              Text(t.thisSession,
                   style: theme.textTheme.small
                       .copyWith(fontWeight: FontWeight.bold)),
               const Spacer(),

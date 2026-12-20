@@ -143,6 +143,24 @@ class TranslationsOr with BaseTranslations<AppLocale, Translations> implements T
 	@override String get noDownloadsHint => 'Files you receive will appear here.';
 	@override String get recentlyShared => 'Recently Shared';
 	@override String get clearAll => 'Clear';
+	@override String get thisSession => 'This session';
+	@override String get transferLog => 'Transfer log';
+	@override String get privacyTitle => 'Privacy';
+	@override String get shortcutsTitle => 'Shortcuts';
+	@override String get pushAction => 'Push';
+	@override String get restartDiscovery => 'Restart Discovery';
+	@override String get activeUploads => 'Active Uploads';
+	@override String get nearbyRecipients => 'Nearby Recipients';
+	@override String get discoveryError => 'Discovery Error';
+	@override String get lookingForDevices => 'Looking for nearby devices...';
+	@override String get startServer => 'Start Server';
+	@override String get downloadAction => 'Download';
+	@override String get openAction => 'Open';
+	@override String pausedPercent({required Object percent}) => 'Paused ${percent}%';
+	@override String get stitching => 'Stitching...';
+	@override String get enterDeviceName => 'Enter device name';
+	@override String get appSettings => 'App Settings';
+	@override String fileSizeLabel({required Object size}) => 'size: ${size}';
 }
 
 /// The flat map containing all translations for locale <or>.
@@ -244,6 +262,24 @@ extension on TranslationsOr {
 			'noDownloadsHint' => 'Files you receive will appear here.',
 			'recentlyShared' => 'Recently Shared',
 			'clearAll' => 'Clear',
+			'thisSession' => 'This session',
+			'transferLog' => 'Transfer log',
+			'privacyTitle' => 'Privacy',
+			'shortcutsTitle' => 'Shortcuts',
+			'pushAction' => 'Push',
+			'restartDiscovery' => 'Restart Discovery',
+			'activeUploads' => 'Active Uploads',
+			'nearbyRecipients' => 'Nearby Recipients',
+			'discoveryError' => 'Discovery Error',
+			'lookingForDevices' => 'Looking for nearby devices...',
+			'startServer' => 'Start Server',
+			'downloadAction' => 'Download',
+			'openAction' => 'Open',
+			'pausedPercent' => ({required Object percent}) => 'Paused ${percent}%',
+			'stitching' => 'Stitching...',
+			'enterDeviceName' => 'Enter device name',
+			'appSettings' => 'App Settings',
+			'fileSizeLabel' => ({required Object size}) => 'size: ${size}',
 			_ => null,
 		};
 	}

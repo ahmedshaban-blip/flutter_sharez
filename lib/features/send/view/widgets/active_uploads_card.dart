@@ -1,5 +1,6 @@
 import 'package:file_sizes/file_sizes.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_sharez/translation_pod.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sharez/data/service/sender/transfer_progress_pod.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -12,6 +13,7 @@ class ActiveUploadsCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = ShadTheme.of(context);
+    final t = ref.watch(translationsPod);
     final uploads = ref.watch(uploadProgressPod);
     if (uploads.isEmpty) return const SizedBox.shrink();
 
@@ -28,7 +30,7 @@ class ActiveUploadsCard extends ConsumerWidget {
                     size: 16, color: theme.colorScheme.primary),
                 const SizedBox(width: 8),
                 Text(
-                  'Active Uploads',
+                  t.activeUploads,
                   style:
                       theme.textTheme.small.copyWith(fontWeight: FontWeight.bold),
                 ),
