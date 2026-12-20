@@ -382,6 +382,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'size: $size'
 	String fileSizeLabel({required Object size}) => 'size: ${size}';
+
+	/// en: 'Accept'
+	String get acceptConnection => 'Accept';
+
+	/// en: 'Reject'
+	String get rejectConnection => 'Reject';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -501,6 +507,8 @@ extension on Translations {
 			'enterDeviceName' => 'Enter device name',
 			'appSettings' => 'App Settings',
 			'fileSizeLabel' => ({required Object size}) => 'size: ${size}',
+			'acceptConnection' => 'Accept',
+			'rejectConnection' => 'Reject',
 			_ => null,
 		};
 	}

@@ -161,6 +161,8 @@ class TranslationsEs with BaseTranslations<AppLocale, Translations> implements T
 	@override String get enterDeviceName => 'Escribe el nombre del dispositivo';
 	@override String get appSettings => 'Ajustes de la app';
 	@override String fileSizeLabel({required Object size}) => 'tamaño: ${size}';
+	@override String get acceptConnection => 'Aceptar';
+	@override String get rejectConnection => 'Rechazar';
 }
 
 /// The flat map containing all translations for locale <es>.
@@ -280,6 +282,8 @@ extension on TranslationsEs {
 			'enterDeviceName' => 'Escribe el nombre del dispositivo',
 			'appSettings' => 'Ajustes de la app',
 			'fileSizeLabel' => ({required Object size}) => 'tamaño: ${size}',
+			'acceptConnection' => 'Aceptar',
+			'rejectConnection' => 'Rechazar',
 			_ => null,
 		};
 	}

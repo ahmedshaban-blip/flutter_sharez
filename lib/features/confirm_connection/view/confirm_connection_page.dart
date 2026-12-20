@@ -1,12 +1,14 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sharez/data/model/receiver_model.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sharez/shared/widget/os_logo.dart';
+import 'package:flutter_sharez/translation_pod.dart';
 
 @RoutePage(
   deferredLoading: true,
 )
-class ConfirmConnectionDialogPage extends StatelessWidget {
+class ConfirmConnectionDialogPage extends ConsumerWidget {
   const ConfirmConnectionDialogPage({
     super.key,
     required this.receiverModel,
@@ -19,7 +21,8 @@ class ConfirmConnectionDialogPage extends StatelessWidget {
 
   final void Function(bool) onCofirmation;
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = ref.watch(translationsPod);
     final label = isConfirmingReceiver ? "Receiver" : "Sender";
     return Padding(
         padding: const EdgeInsets.all(40.0),
@@ -132,9 +135,9 @@ class ConfirmConnectionDialogPage extends StatelessWidget {
                 Navigator.pop(context);
                 onCofirmation(true);
               },
-              child: const Text(
-                "Accept",
-                style: TextStyle(color: Colors.green),
+              child: Text(
+                t.acceptConnection,
+                style: TextStyle(color: Theme.of(context).colorScheme.primary),
               ),
             ),
             ElevatedButton(
@@ -142,9 +145,9 @@ class ConfirmConnectionDialogPage extends StatelessWidget {
                 Navigator.pop(context);
                 onCofirmation(false);
               },
-              child: const Text(
-                "Reject",
-                style: TextStyle(color: Colors.red),
+              child: Text(
+                t.rejectConnection,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
             )
           ],

@@ -122,5 +122,7 @@
   "stitching": "بنجمع الأجزاء...",
   "enterDeviceName": "اكتب اسم الجهاز",
   "appSettings": "إعدادات التطبيق",
-  "fileSizeLabel": "الحجم: $size"
+  "fileSizeLabel": "الحجم: $size",
+  "acceptConnection": "اقبل",
+  "rejectConnection": "ارفض"
 }

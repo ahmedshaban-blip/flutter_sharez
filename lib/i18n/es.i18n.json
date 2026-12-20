@@ -122,5 +122,7 @@
   "stitching": "Uniendo...",
   "enterDeviceName": "Escribe el nombre del dispositivo",
   "appSettings": "Ajustes de la app",
-  "fileSizeLabel": "tamaño: $size"
+  "fileSizeLabel": "tamaño: $size",
+  "acceptConnection": "Aceptar",
+  "rejectConnection": "Rechazar"
 }

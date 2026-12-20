@@ -122,5 +122,7 @@
   "stitching": "Stitching...",
   "enterDeviceName": "Enter device name",
   "appSettings": "App Settings",
-  "fileSizeLabel": "size: $size"
+  "fileSizeLabel": "size: $size",
+  "acceptConnection": "Accept",
+  "rejectConnection": "Reject"
 }

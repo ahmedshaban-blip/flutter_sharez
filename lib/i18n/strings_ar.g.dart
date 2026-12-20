@@ -161,6 +161,8 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 	@override String get enterDeviceName => 'اكتب اسم الجهاز';
 	@override String get appSettings => 'إعدادات التطبيق';
 	@override String fileSizeLabel({required Object size}) => 'الحجم: ${size}';
+	@override String get acceptConnection => 'اقبل';
+	@override String get rejectConnection => 'ارفض';
 }
 
 /// The flat map containing all translations for locale <ar>.
@@ -280,6 +282,8 @@ extension on TranslationsAr {
 			'enterDeviceName' => 'اكتب اسم الجهاز',
 			'appSettings' => 'إعدادات التطبيق',
 			'fileSizeLabel' => ({required Object size}) => 'الحجم: ${size}',
+			'acceptConnection' => 'اقبل',
+			'rejectConnection' => 'ارفض',
 			_ => null,
 		};
 	}
