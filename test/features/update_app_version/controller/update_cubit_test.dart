@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart' show AsyncError;
 import 'package:flutter_sharez/data/model/update_model.dart';
+import 'package:flutter_sharez/data/model/update_model_json.dart';
 import 'package:flutter_sharez/features/update_app_version/controller/changelog_cubit.dart';
 import 'package:flutter_sharez/features/update_app_version/controller/update_cubit.dart';
 import 'package:flutter_sharez/features/update_app_version/data/update_source.dart';
@@ -7,7 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../../helpers/fake_update_source.dart';
 
-UpdateModel release(String name) => UpdateModel.fromMap({
+UpdateModel release(String name) => updateModelFromMap({
       'name': name,
       'tag_name': name,
       'body': 'notes',

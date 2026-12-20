@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_sharez/data/model/update_model.dart';
+import 'package:flutter_sharez/data/model/update_model_json.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 /// Where update information comes from: this app's version, the latest
@@ -31,7 +32,7 @@ class RemoteUpdateSource implements UpdateSource {
     // Debug builds never offer an update, same as before.
     if (kDebugMode) return null;
     final result = await api.get('/releases/latest');
-    return UpdateModel.fromMap(result.data);
+    return updateModelFromMap(result.data);
   }
 
   @override

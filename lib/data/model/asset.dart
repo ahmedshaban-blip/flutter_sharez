@@ -1,8 +1,9 @@
 // ignore_for_file: non_constant_identifier_names
-
 import 'dart:convert';
 
 import 'package:flutter_sharez/data/model/uploader.dart';
+import 'package:flutter_sharez/data/model/uploader_json.dart';
+
 
 class Asset {
   final String url;
@@ -91,7 +92,7 @@ class Asset {
       node_id: map['node_id'] ?? '',
       name: map['name'] ?? '',
       label: map['label'] ?? '',
-      uploader: Uploader.fromMap(map['uploader']),
+      uploader: uploaderFromMap(map['uploader']),
       content_type: map['content_type'] ?? '',
       state: map['state'] ?? '',
       size: map['size']?.toInt() ?? 0,

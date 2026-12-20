@@ -1,7 +1,5 @@
 // ignore_for_file: non_constant_identifier_names
 
-import 'dart:convert';
-
 class Uploader {
   final String login;
   final int id;
@@ -41,99 +39,6 @@ class Uploader {
     required this.type,
     required this.site_admin,
   });
-
-  Uploader copyWith({
-    String? login,
-    int? id,
-    String? node_id,
-    String? avatar_url,
-    String? gravatar_id,
-    String? url,
-    String? html_url,
-    String? followers_url,
-    String? following_url,
-    String? gists_url,
-    String? starred_url,
-    String? subscriptions_url,
-    String? organizations_url,
-    String? repos_url,
-    String? events_url,
-    String? received_events_url,
-    String? type,
-    bool? site_admin,
-  }) {
-    return Uploader(
-      login: login ?? this.login,
-      id: id ?? this.id,
-      node_id: node_id ?? this.node_id,
-      avatar_url: avatar_url ?? this.avatar_url,
-      gravatar_id: gravatar_id ?? this.gravatar_id,
-      url: url ?? this.url,
-      html_url: html_url ?? this.html_url,
-      followers_url: followers_url ?? this.followers_url,
-      following_url: following_url ?? this.following_url,
-      gists_url: gists_url ?? this.gists_url,
-      starred_url: starred_url ?? this.starred_url,
-      subscriptions_url: subscriptions_url ?? this.subscriptions_url,
-      organizations_url: organizations_url ?? this.organizations_url,
-      repos_url: repos_url ?? this.repos_url,
-      events_url: events_url ?? this.events_url,
-      received_events_url: received_events_url ?? this.received_events_url,
-      type: type ?? this.type,
-      site_admin: site_admin ?? this.site_admin,
-    );
-  }
-
-  Map<String, dynamic> toMap() {
-    return {
-      'login': login,
-      'id': id,
-      'node_id': node_id,
-      'avatar_url': avatar_url,
-      'gravatar_id': gravatar_id,
-      'url': url,
-      'html_url': html_url,
-      'followers_url': followers_url,
-      'following_url': following_url,
-      'gists_url': gists_url,
-      'starred_url': starred_url,
-      'subscriptions_url': subscriptions_url,
-      'organizations_url': organizations_url,
-      'repos_url': repos_url,
-      'events_url': events_url,
-      'received_events_url': received_events_url,
-      'type': type,
-      'site_admin': site_admin,
-    };
-  }
-
-  factory Uploader.fromMap(Map<String, dynamic> map) {
-    return Uploader(
-      login: map['login'] ?? '',
-      id: map['id']?.toInt() ?? 0,
-      node_id: map['node_id'] ?? '',
-      avatar_url: map['avatar_url'] ?? '',
-      gravatar_id: map['gravatar_id'] ?? '',
-      url: map['url'] ?? '',
-      html_url: map['html_url'] ?? '',
-      followers_url: map['followers_url'] ?? '',
-      following_url: map['following_url'] ?? '',
-      gists_url: map['gists_url'] ?? '',
-      starred_url: map['starred_url'] ?? '',
-      subscriptions_url: map['subscriptions_url'] ?? '',
-      organizations_url: map['organizations_url'] ?? '',
-      repos_url: map['repos_url'] ?? '',
-      events_url: map['events_url'] ?? '',
-      received_events_url: map['received_events_url'] ?? '',
-      type: map['type'] ?? '',
-      site_admin: map['site_admin'] ?? false,
-    );
-  }
-
-  String toJson() => json.encode(toMap());
-
-  factory Uploader.fromJson(String source) =>
-      Uploader.fromMap(json.decode(source));
 
   @override
   String toString() {
