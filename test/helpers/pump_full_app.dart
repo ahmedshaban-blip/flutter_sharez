@@ -53,7 +53,7 @@ class PumpedApp {
   /// which have nothing to do with what a test is checking.
   Future<void> tap(Finder finder) async {
     await tester.tap(finder);
-    await settle(8);
+    await settle(20);
   }
 
   /// Lets the deferred pages finish loading and the first frame settle.

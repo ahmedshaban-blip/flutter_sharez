@@ -41,9 +41,13 @@ void main() {
     final app = await pumpFullApp(tester);
 
     await app.tap(find.byIcon(LucideIcons.settings).first);
-    expect(find.byTooltip(AppThemeAccent.forest.name), findsOneWidget);
+    final swatch = find.descendant(
+      of: find.byTooltip(AppThemeAccent.forest.name),
+      matching: find.byType(AnimatedContainer),
+    );
+    expect(swatch, findsOneWidget);
 
-    await tester.tap(find.byTooltip(AppThemeAccent.forest.name));
+    await app.tap(swatch);
 
     final shad = tester.widget<ShadApp>(find.byType(ShadApp));
     expect(shad.theme?.colorScheme.primary, AppThemeAccent.forest.color);

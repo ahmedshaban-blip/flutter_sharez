@@ -18,7 +18,7 @@ Future<LanStatusCubit> _pump(
 }) async {
   final cubit = LanStatusCubit(
     read: () async => addresses,
-    interval: const Duration(hours: 1),
+    interval: Duration.zero,
   );
   addTearDown(cubit.close);
   if (settle) await cubit.refresh();
@@ -71,7 +71,7 @@ void main() {
           reads++;
           return const <LocalAddress>[];
         },
-        interval: const Duration(hours: 1),
+        interval: Duration.zero,
       );
       addTearDown(cubit.close);
       await tester.pumpWidget(
@@ -95,7 +95,7 @@ void main() {
         (tester) async {
       final cubit = LanStatusCubit(
         read: () async => const <LocalAddress>[],
-        interval: const Duration(hours: 1),
+        interval: Duration.zero,
       );
       addTearDown(cubit.close);
       await cubit.refresh();
