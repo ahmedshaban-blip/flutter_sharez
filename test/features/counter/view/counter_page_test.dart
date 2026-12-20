@@ -10,7 +10,6 @@ import 'package:flutter_sharez/bootstrap.dart';
 import 'package:flutter_sharez/core/local_storage/app_storage_pod.dart';
 import 'package:flutter_sharez/features/counter/controller/counter_state_pod.dart';
 import 'package:flutter_sharez/features/counter/view/counter_page.dart';
-import 'package:flutter_sharez/shared/pods/internet_checker_pod.dart';
 import 'package:flutter_sharez/translation_pod.dart';
 import 'package:flutter_sharez/i18n/strings.g.dart';
 import 'package:flutter_sharez/shared/riverpod_ext/riverpod_observer.dart';
@@ -33,9 +32,6 @@ void main() {
         ProviderScope(
           overrides: [
             translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
-            enableInternetCheckerPod.overrideWith(
-              (ref) => false,
-            ),
             appBoxProvider.overrideWithValue(appBox),
           ],
           child: const CounterPage(),
@@ -59,9 +55,6 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
-          enableInternetCheckerPod.overrideWith(
-            (ref) => false,
-          ),
           appBoxProvider.overrideWithValue(appBox),
           intialCounterValuePod.overrideWithValue(state),
         ],
@@ -87,9 +80,6 @@ void main() {
         ProviderScope(
           overrides: [
             translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
-            enableInternetCheckerPod.overrideWith(
-              (ref) => false,
-            ),
             appBoxProvider.overrideWithValue(appBox),
             intialCounterValuePod.overrideWithValue(state),
           ],
@@ -109,9 +99,6 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
-          enableInternetCheckerPod.overrideWith(
-            (ref) => false,
-          ),
           appBoxProvider.overrideWithValue(appBox),
           intialCounterValuePod.overrideWithValue(state),
         ],

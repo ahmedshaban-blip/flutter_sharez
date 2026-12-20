@@ -8,7 +8,6 @@ import 'package:flutter_sharez/shared/pods/locale_cubit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:flutter_sharez/core/local_storage/app_storage_pod.dart';
-import 'package:flutter_sharez/shared/pods/internet_checker_pod.dart';
 import 'package:flutter_sharez/shared/widget/app_locale_popup.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:flutter_sharez/i18n/strings.g.dart';
@@ -38,9 +37,6 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
-          enableInternetCheckerPod.overrideWith(
-            (ref) => false,
-          ),
           appBoxProvider.overrideWithValue(appBox),
           appStorageProvider.overrideWithValue(appStorage),
         ],
@@ -90,9 +86,6 @@ void main() {
         ProviderScope(
           overrides: [
             translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
-            enableInternetCheckerPod.overrideWith(
-              (ref) => false,
-            ),
             appBoxProvider.overrideWithValue(appBox),
             appStorageProvider.overrideWithValue(appStorage),
           ],

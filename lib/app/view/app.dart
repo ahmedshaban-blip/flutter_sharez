@@ -6,10 +6,14 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shadcn_ui/shadcn_ui.dart' hide AppLocaleUtils;
 import 'package:flutter_sharez/core/router/auto_route_observer.dart';
+import 'package:flutter_sharez/core/router/router.dart';
 import 'package:flutter_sharez/core/router/router_pod.dart';
 import 'package:flutter_sharez/core/theme/app_theme.dart';
 import 'package:flutter_sharez/core/theme/theme_cubit.dart';
 import 'package:flutter_sharez/core/theme/theme_cubit_pod.dart';
+import 'package:flutter_sharez/core/theme/theme_state.dart';
+import 'package:flutter_sharez/features/connection_status/controller/lan_status_cubit.dart';
+import 'package:flutter_sharez/features/connection_status/controller/lan_status_cubit_pod.dart';
 import 'package:flutter_sharez/features/downloads/controller/download_history_cubit.dart';
 import 'package:flutter_sharez/features/downloads/controller/download_history_cubit_pod.dart';
 import 'package:flutter_sharez/features/file_selector/controller/selected_files_cubit.dart';
@@ -51,9 +55,20 @@ class _AppState extends ConsumerState<App> with GlobalHelper {
   Widget build(BuildContext context) {
     final approuter = ref.watch(autorouterProvider);
     final themeCubit = ref.watch(themeCubitProvider);
-    final themeState = themeCubit.state;
-    final themeMode = themeState.mode;
 
+    // The theme is read inside the builder, so a mode or accent chosen in
+    // settings reaches every screen on the next frame instead of on the next
+    // launch.
+    return BlocProvider<ThemeCubit>.value(
+      value: themeCubit,
+      child: BlocBuilder<ThemeCubit, ThemeState>(
+        builder: (context, themeState) => _buildApp(approuter, themeState),
+      ),
+    );
+  }
+
+  Widget _buildApp(AppRouter approuter, ThemeState themeState) {
+    final themeMode = themeState.mode;
     return ShadApp.router(
       debugShowCheckedModeBanner: false,
       title: 'Quvlox Share',
@@ -77,10 +92,12 @@ class _AppState extends ConsumerState<App> with GlobalHelper {
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       builder: (context, child) => MultiBlocProvider(
         providers: [
+          BlocProvider<LanStatusCubit>.value(
+            value: ref.watch(lanStatusCubitProvider),
+          ),
           BlocProvider<SettingsCubit>.value(
             value: ref.watch(settingsCubitProvider),
           ),
-          BlocProvider<ThemeCubit>.value(value: themeCubit),
           BlocProvider<DownloadHistoryCubit>.value(
             value: ref.watch(downloadHistoryCubitProvider),
           ),

@@ -6,7 +6,7 @@ import 'package:flutter_sharez/app/wrapper/responsive_wrapper.dart';
 import 'package:flutter_sharez/app/wrapper/system_ui_wrapper.dart';
 import 'package:flutter_sharez/core/router/router_pod.dart';
 import 'package:flutter_sharez/shared/helper/talker_error_handler.dart';
-import 'package:flutter_sharez/shared/widget/no_internet_widget.dart';
+import 'package:flutter_sharez/shared/widget/connection_status_banner.dart';
 import 'package:flutter_sharez/shared/widget/shortcuts_wrapper.dart';
 
 class AppWrapper extends StatelessWidget {
@@ -17,22 +17,31 @@ class AppWrapper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Toast(
-      navigatorKey: navigatorKey,
-      child: AppGestureDetector(
-        child: TalkerErrorHandler(
-          child: ShortcutsWrapper(
-            child: ResponsiveWrapper(
-              child: MediaQueryWrapper(
-                child: SystemUiWrapper(
-                  currentTheme: currentTheme,
-                  child: child,
+    return Material(
+      child: Column(
+        children: [
+          const ConnectionStatusBanner(),
+          Expanded(
+            child: Toast(
+              navigatorKey: navigatorKey,
+              child: AppGestureDetector(
+                child: TalkerErrorHandler(
+                  child: ShortcutsWrapper(
+                    child: ResponsiveWrapper(
+                      child: MediaQueryWrapper(
+                        child: SystemUiWrapper(
+                          currentTheme: currentTheme,
+                          child: child,
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),
           ),
-        ),
+        ],
       ),
-    ).monitorConnection();
+    );
   }
 }
