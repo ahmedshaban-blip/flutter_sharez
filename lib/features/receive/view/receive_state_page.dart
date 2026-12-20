@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sharez/core/router/router.gr.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_sharez/features/receive/controller/receive_servers_cubit.dart';
-import 'package:flutter_sharez/features/receive/view/widget/connect_btn.dart';
 import 'package:flutter_sharez/features/receive/view/widgets/found_devices_list.dart';
 import 'package:flutter_sharez/features/receive/view/widgets/no_devices_state.dart';
 import 'package:flutter_sharez/features/receive/view/widgets/scanning_state.dart';
