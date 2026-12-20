@@ -34,7 +34,6 @@ import 'package:flutter_sharez/i18n/strings.g.dart';
 
 import 'package:flutter_sharez/app/wrapper/app_wrapper.dart';
 import 'package:flutter_sharez/shared/helper/global_helper.dart';
-import 'package:flutter_sharez/shared/widget/responsive_wrapper.dart';
 import 'package:flutter_sharez/translation_pod.dart';
 
 
