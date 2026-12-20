@@ -7,18 +7,11 @@ import 'package:flutter_sharez/core/router/router.gr.dart';
 import 'package:flutter_sharez/core/router/router_pod.dart';
 import 'package:flutter_sharez/data/model/server_info.dart';
 import 'package:flutter_sharez/features/file_selector/controller/selected_files_cubit.dart';
-import 'package:file_sizes/file_sizes.dart';
-import 'package:flutter_sharez/data/service/sender/transfer_progress_pod.dart';
 import 'package:flutter_sharez/features/send/view/widgets/files_bottomsheet.dart';
-import 'package:flutter_sharez/features/send/view/widgets/privacy_note_card.dart';
-import 'package:flutter_sharez/features/send/view/widgets/recently_shared_card.dart';
 import 'package:flutter_sharez/features/send/view/widgets/send_hero_card.dart';
-import 'package:flutter_sharez/features/send/view/widgets/server_info_box.dart';
-import 'package:flutter_sharez/features/send/view/widgets/session_summary_card.dart';
-import 'package:flutter_sharez/features/send/view/widgets/shortcuts_hint_card.dart';
-import 'package:flutter_sharez/features/send/view/widgets/transfer_log_card.dart';
+import 'package:flutter_sharez/features/send/view/widgets/active_uploads_card.dart';
 import 'package:flutter_sharez/features/send/view/widgets/nearby_receivers_card.dart';
-import 'package:flutter_sharez/features/send/view/widgets/send_actions.dart';
+import 'package:flutter_sharez/features/send/view/widgets/send_secondary_actions.dart';
 import 'package:flutter_sharez/features/send/view/widgets/server_qr_card.dart';
 import 'package:flutter_sharez/shared/helper/global_helper.dart';
 import 'package:flutter_sharez/translation_pod.dart';
@@ -101,7 +94,7 @@ class _StartedServerViewState extends ConsumerState<StartedServerView>
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _buildActiveTransfers(theme),
+                  const ActiveUploadsCard(),
                   _buildHeaderCard(theme, t, isWide),
                   const SizedBox(height: 12),
                   if (isWide)
@@ -110,7 +103,7 @@ class _StartedServerViewState extends ConsumerState<StartedServerView>
                       children: [
                         Expanded(flex: 2, child: ServerQrCard(serverInfo: widget.serverInfo)),
                         const SizedBox(width: 12),
-                        Expanded(flex: 3, child: _buildSecondaryActions()),
+                        Expanded(flex: 3, child: SendSecondaryActions(serverInfo: widget.serverInfo)),
                       ],
                     )
                   else ...[
@@ -118,7 +111,7 @@ class _StartedServerViewState extends ConsumerState<StartedServerView>
                     const SizedBox(height: 12),
                     const NearbyReceiversCard(),
                     const SizedBox(height: 12),
-                    _buildSecondaryActions(),
+                    SendSecondaryActions(serverInfo: widget.serverInfo),
                   ],
                 ],
               ),
@@ -144,88 +137,6 @@ class _StartedServerViewState extends ConsumerState<StartedServerView>
           builder: (context) => const FilesBottomsheetView(),
         );
       },
-    );
-  }
-
-  Widget _buildActiveTransfers(ShadThemeData theme) {
-    return Consumer(
-      builder: (context, ref, child) {
-        final uploads = ref.watch(uploadProgressPod);
-        if (uploads.isEmpty) return const SizedBox.shrink();
-
-        return Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: ShadCard(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Icon(LucideIcons.upload,
-                        size: 16, color: theme.colorScheme.primary),
-                    const SizedBox(width: 8),
-                    Text(
-                      "Active Uploads",
-                      style: theme.textTheme.small
-                          .copyWith(fontWeight: FontWeight.bold),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                ...uploads.values.map((info) => Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Expanded(
-                                child: Text(
-                                  info.fileName,
-                                  style: theme.textTheme.small,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                              Text(
-                                "${FileSize.getSize(info.speed.toInt())}/s",
-                                style: theme.textTheme.muted
-                                    .copyWith(fontSize: 10),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 6),
-                          ShadProgress(value: info.progress),
-                        ],
-                      ),
-                    )),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _buildSecondaryActions() {
-    return Column(
-      children: [
-        ServerInfoBox(serverInfo: widget.serverInfo),
-        const SizedBox(height: 12),
-        SendActions(serverInfo: widget.serverInfo),
-        const SizedBox(height: 12),
-        const SessionSummaryCard(),
-        const SizedBox(height: 12),
-        const TransferLogCard(),
-        const SizedBox(height: 12),
-        const RecentlySharedCard(),
-        const SizedBox(height: 12),
-        const PrivacyNoteCard(),
-        const SizedBox(height: 12),
-        const ShortcutsHintCard(),
-      ],
     );
   }
 }
