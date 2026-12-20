@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_sharez/app/view/app.dart';
+import 'package:flutter_sharez/app/view/widgets/responsive_wrappers.dart';
 
 class ResponsiveWrapper extends StatelessWidget {
   const ResponsiveWrapper({super.key, required this.child});
