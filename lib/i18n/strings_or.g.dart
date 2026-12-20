@@ -141,6 +141,8 @@ class TranslationsOr with BaseTranslations<AppLocale, Translations> implements T
 	@override String get goToSender => 'Go to sender';
 	@override String get noDownloadsYet => 'No Downloads Yet';
 	@override String get noDownloadsHint => 'Files you receive will appear here.';
+	@override String get recentlyShared => 'Recently Shared';
+	@override String get clearAll => 'Clear';
 }
 
 /// The flat map containing all translations for locale <or>.
@@ -240,6 +242,8 @@ extension on TranslationsOr {
 			'goToSender' => 'Go to sender',
 			'noDownloadsYet' => 'No Downloads Yet',
 			'noDownloadsHint' => 'Files you receive will appear here.',
+			'recentlyShared' => 'Recently Shared',
+			'clearAll' => 'Clear',
 			_ => null,
 		};
 	}

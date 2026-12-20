@@ -102,5 +102,7 @@
   "hostLabel": "Equipo",
   "goToSender": "Ir al emisor",
   "noDownloadsYet": "Aún no hay descargas",
-  "noDownloadsHint": "Los archivos que recibas aparecerán aquí."
+  "noDownloadsHint": "Los archivos que recibas aparecerán aquí.",
+  "recentlyShared": "Compartido recientemente",
+  "clearAll": "Borrar"
 }

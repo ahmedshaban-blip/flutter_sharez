@@ -102,5 +102,7 @@
   "hostLabel": "الجهاز",
   "goToSender": "روح للمرسل",
   "noDownloadsYet": "مفيش تنزيلات لسه",
-  "noDownloadsHint": "أي ملف تستلمه هيظهر هنا."
+  "noDownloadsHint": "أي ملف تستلمه هيظهر هنا.",
+  "recentlyShared": "اتشاركوا قريب",
+  "clearAll": "امسح"
 }

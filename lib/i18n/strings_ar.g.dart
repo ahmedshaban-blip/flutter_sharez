@@ -141,6 +141,8 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 	@override String get goToSender => 'روح للمرسل';
 	@override String get noDownloadsYet => 'مفيش تنزيلات لسه';
 	@override String get noDownloadsHint => 'أي ملف تستلمه هيظهر هنا.';
+	@override String get recentlyShared => 'اتشاركوا قريب';
+	@override String get clearAll => 'امسح';
 }
 
 /// The flat map containing all translations for locale <ar>.
@@ -240,6 +242,8 @@ extension on TranslationsAr {
 			'goToSender' => 'روح للمرسل',
 			'noDownloadsYet' => 'مفيش تنزيلات لسه',
 			'noDownloadsHint' => 'أي ملف تستلمه هيظهر هنا.',
+			'recentlyShared' => 'اتشاركوا قريب',
+			'clearAll' => 'امسح',
 			_ => null,
 		};
 	}

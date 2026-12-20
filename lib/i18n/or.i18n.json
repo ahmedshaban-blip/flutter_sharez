@@ -102,5 +102,7 @@
   "hostLabel": "Host",
   "goToSender": "Go to sender",
   "noDownloadsYet": "No Downloads Yet",
-  "noDownloadsHint": "Files you receive will appear here."
+  "noDownloadsHint": "Files you receive will appear here.",
+  "recentlyShared": "Recently Shared",
+  "clearAll": "Clear"
 }

@@ -322,6 +322,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'Files you receive will appear here.'
 	String get noDownloadsHint => 'Files you receive will appear here.';
+
+	/// en: 'Recently Shared'
+	String get recentlyShared => 'Recently Shared';
+
+	/// en: 'Clear'
+	String get clearAll => 'Clear';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -421,6 +427,8 @@ extension on Translations {
 			'goToSender' => 'Go to sender',
 			'noDownloadsYet' => 'No Downloads Yet',
 			'noDownloadsHint' => 'Files you receive will appear here.',
+			'recentlyShared' => 'Recently Shared',
+			'clearAll' => 'Clear',
 			_ => null,
 		};
 	}

@@ -141,6 +141,8 @@ class TranslationsEs with BaseTranslations<AppLocale, Translations> implements T
 	@override String get goToSender => 'Ir al emisor';
 	@override String get noDownloadsYet => 'Aún no hay descargas';
 	@override String get noDownloadsHint => 'Los archivos que recibas aparecerán aquí.';
+	@override String get recentlyShared => 'Compartido recientemente';
+	@override String get clearAll => 'Borrar';
 }
 
 /// The flat map containing all translations for locale <es>.
@@ -240,6 +242,8 @@ extension on TranslationsEs {
 			'goToSender' => 'Ir al emisor',
 			'noDownloadsYet' => 'Aún no hay descargas',
 			'noDownloadsHint' => 'Los archivos que recibas aparecerán aquí.',
+			'recentlyShared' => 'Compartido recientemente',
+			'clearAll' => 'Borrar',
 			_ => null,
 		};
 	}
