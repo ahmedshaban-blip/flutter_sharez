@@ -1,8 +1,7 @@
 import 'dart:async';
 import 'dart:io';
-import 'dart:isolate';
 
-import 'package:crypto/crypto.dart';
+import 'package:flutter_sharez/features/file_download_btn/controller/chunk_stitcher.dart';
 import 'package:dio/dio.dart';
 
 class ChunkedTransferManager {
@@ -187,42 +186,11 @@ class ChunkedTransferManager {
     }
   }
 
-  Future<({bool success, String? hash})> _stitchAndVerifyAsynchronously() async {
-    final path = savePath;
-    final chunks = parallelChunks;
-    final expectedSize = fileSize;
-
-    return await Isolate.run(() async {
-      try {
-        final finalFile = File(path);
-        if (finalFile.existsSync()) finalFile.deleteSync();
-
-        final sink = finalFile.openWrite();
-        for (int i = 0; i < chunks; i++) {
-          final partFile = File('$path.part$i');
-          if (!partFile.existsSync()) return (success: false, hash: null);
-
-          await sink.addStream(partFile.openRead());
-          partFile.deleteSync();
-        }
-        await sink.close();
-
-        // Verification phase
-        final verifyFile = File(path);
-        final int finalSize = await verifyFile.length();
-        if (finalSize != expectedSize) {
-          return (success: false, hash: null);
-        }
-
-        // Calculate SHA-256 for corruption check/logging
-        final input = verifyFile.openRead();
-        final sha = await sha256.bind(input).first;
-        final hashString = sha.toString();
-
-        return (success: true, hash: hashString);
-      } catch (e) {
-        return (success: false, hash: null);
-      }
-    });
+  Future<({bool success, String? hash})> _stitchAndVerifyAsynchronously() {
+    return stitchChunks(
+      path: savePath,
+      chunks: parallelChunks,
+      expectedSize: fileSize,
+    );
   }
 }
