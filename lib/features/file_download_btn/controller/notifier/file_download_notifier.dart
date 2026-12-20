@@ -1,9 +1,7 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_sharez/features/settings/controller/settings_cubit_pod.dart';
 import 'package:flutter_sharez/bootstrap.dart';
 import 'package:flutter_sharez/data/model/file_paths_model.dart';
 import 'package:flutter_sharez/features/file_download_btn/state/file_download_state.dart';
@@ -11,8 +9,7 @@ import 'package:flutter_sharez/features/file_download_btn/state/file_download_st
 import 'package:flutter_sharez/features/file_download_btn/controller/chunked_transfer_manager.dart';
 import 'package:flutter_sharez/data/model/download_item.dart';
 import 'package:flutter_sharez/features/downloads/controller/download_history_cubit_pod.dart';
-import 'package:open_filex/open_filex.dart';
-import 'package:path_provider/path_provider.dart';
+import 'package:flutter_sharez/features/file_download_btn/controller/download_destination.dart';
 import 'package:platform_info/platform_info.dart' as pinfo;
 
 class FileDownloaderNotifier extends AsyncNotifier<DownloadState> {
@@ -20,29 +17,9 @@ class FileDownloaderNotifier extends AsyncNotifier<DownloadState> {
   FileDownloaderNotifier(this.arg);
   ChunkedTransferManager? _manager;
 
-  Future<Directory> defaultDirectory() async {
-    final customPath = ref.read(settingsCubitProvider).state.downloadPath;
-    if (customPath != null) {
-      final dir = Directory(customPath);
-      if (await dir.exists()) return dir;
-    }
-    var directory = await pinfo.Platform.I.when(
-      android: () async {
-        var temp = Directory('/storage/emulated/0/Download/');
-        (await temp.exists()) ? temp : await getApplicationDocumentsDirectory();
-        return temp;
-      },
-      iOS: () async => await getApplicationDocumentsDirectory(),
-      desktop: () async => await getDownloadsDirectory(),
-      orElse: () async => await getTemporaryDirectory(),
-    );
-    return directory ?? Directory('/');
-  }
+  Future<Directory> defaultDirectory() => downloadDirectory(ref);
 
-  Future<String> getSavePath() async {
-    final Directory directory = await defaultDirectory();
-    return '${directory.path}${Platform.pathSeparator}${arg.file.name}';
-  }
+  Future<String> getSavePath() => downloadSavePath(ref, arg);
 
   String get _url => "http://${arg.link}";
 
@@ -152,18 +129,6 @@ class FileDownloaderNotifier extends AsyncNotifier<DownloadState> {
     await startDownload();
   }
 
-  void openFile() async {
-    final path = utf8.decode(
-      (await getSavePath()).codeUnits,
-      allowMalformed: true,
-    );
-    if (await File(path).exists()) {
-      final result = await OpenFilex.open(path);
-      if (result.type == ResultType.error) {
-        await OpenFilex.open((await defaultDirectory()).path);
-      }
-    } else {
-      startDownload();
-    }
-  }
+  void openFile() async =>
+      openDownloadedFile(ref, arg, startDownload: startDownload);
 }
