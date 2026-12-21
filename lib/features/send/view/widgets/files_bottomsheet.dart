@@ -96,7 +96,7 @@ class _FilesBottomsheetViewState extends ConsumerState<FilesBottomsheetView> {
       return ShadSheet(
         backgroundColor: theme.colorScheme.background,
         title: Text(t.noFileSelected),
-        description: const Text("Add some files to start sharing your world!"),
+        description: Text(t.addFilesToStartSharing),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 32),
           child: Column(

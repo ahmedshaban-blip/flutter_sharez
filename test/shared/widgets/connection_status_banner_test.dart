@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sharez/features/connection_status/controller/lan_status_cubit.dart';
 import 'package:flutter_sharez/shared/helper/network_helper.dart';
 import 'package:flutter_sharez/shared/widget/connection_status_banner.dart';
@@ -23,10 +24,12 @@ Future<LanStatusCubit> _pump(
   addTearDown(cubit.close);
   if (settle) await cubit.refresh();
   await tester.pumpWidget(
-    BlocProvider<LanStatusCubit>.value(
-      value: cubit,
-      child: const MaterialApp(
-        home: Scaffold(body: ConnectionStatusBanner()),
+    ProviderScope(
+      child: BlocProvider<LanStatusCubit>.value(
+        value: cubit,
+        child: const MaterialApp(
+          home: Scaffold(body: ConnectionStatusBanner()),
+        ),
       ),
     ),
   );
@@ -39,27 +42,27 @@ void main() {
     testWidgets('says nothing while this device has a Wi-Fi address',
         (tester) async {
       await _pump(tester, const [_wifi]);
-      expect(find.text(ConnectionStatusBanner.noLocalNetworkMessage),
+      expect(find.byKey(const ValueKey(ConnectionStatusBanner.messageKey)),
           findsNothing);
     });
 
     testWidgets('says nothing before the first read comes back', (tester) async {
       await _pump(tester, const [_wifi], settle: false);
-      expect(find.text(ConnectionStatusBanner.noLocalNetworkMessage),
+      expect(find.byKey(const ValueKey(ConnectionStatusBanner.messageKey)),
           findsNothing);
     });
 
     testWidgets('says so when the only address is a virtual adapter',
         (tester) async {
       await _pump(tester, const [_wsl]);
-      expect(find.text(ConnectionStatusBanner.noLocalNetworkMessage),
+      expect(find.byKey(const ValueKey(ConnectionStatusBanner.messageKey)),
           findsOneWidget);
     });
 
     testWidgets('says the device is not on a local network when it has none',
         (tester) async {
       await _pump(tester, const []);
-      expect(find.text(ConnectionStatusBanner.noLocalNetworkMessage),
+      expect(find.byKey(const ValueKey(ConnectionStatusBanner.messageKey)),
           findsOneWidget);
       expect(find.textContaining('internet'), findsNothing);
     });
@@ -75,10 +78,12 @@ void main() {
       );
       addTearDown(cubit.close);
       await tester.pumpWidget(
-        BlocProvider<LanStatusCubit>.value(
-          value: cubit,
-          child: const MaterialApp(
-            home: Scaffold(body: ConnectionStatusBanner()),
+        ProviderScope(
+          child: BlocProvider<LanStatusCubit>.value(
+            value: cubit,
+            child: const MaterialApp(
+              home: Scaffold(body: ConnectionStatusBanner()),
+            ),
           ),
         ),
       );
@@ -100,28 +105,30 @@ void main() {
       addTearDown(cubit.close);
       await cubit.refresh();
       await tester.pumpWidget(
-        BlocProvider<LanStatusCubit>.value(
-          value: cubit,
-          child: MaterialApp(
-            home: Column(
-              children: [
-                const ConnectionStatusBanner(),
-                Expanded(
-                  child: Scaffold(
-                    appBar: AppBar(
-                      leading: BackButton(onPressed: () {}),
-                      title: const Text('Settings'),
+        ProviderScope(
+          child: BlocProvider<LanStatusCubit>.value(
+            value: cubit,
+            child: MaterialApp(
+              home: Column(
+                children: [
+                  const ConnectionStatusBanner(),
+                  Expanded(
+                    child: Scaffold(
+                      appBar: AppBar(
+                        leading: BackButton(onPressed: () {}),
+                        title: const Text('Settings'),
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
       );
       await tester.pump();
       final banner = tester.getRect(
-        find.text(ConnectionStatusBanner.noLocalNetworkMessage),
+        find.byKey(const ValueKey(ConnectionStatusBanner.messageKey)),
       );
       final appBar = tester.getRect(find.byType(AppBar));
       final back = tester.getRect(find.byType(BackButton));

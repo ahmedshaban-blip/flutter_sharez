@@ -187,6 +187,39 @@ class TranslationsEs with BaseTranslations<AppLocale, Translations> implements T
 	@override String get labelVersion => 'Versión';
 	@override String get scanCodeSaved => '¡Código guardado!';
 	@override String get scanAlignHint => 'Alinea el QR dentro del marco';
+	@override String get checkAgain => 'Comprobar de nuevo';
+	@override String get noLocalNetworkMessage => 'No hay red local. Este dispositivo no está en una red Wi-Fi ni LAN, así que ningún otro dispositivo puede alcanzarlo. Conéctate a la misma red que el otro dispositivo.';
+	@override String get noRequestsYet => 'Aún no hay solicitudes.';
+	@override String get addFilesToStartSharing => '¡Añade archivos para empezar a compartir tu mundo!';
+	@override String get backTooltip => 'Atrás';
+	@override String get languageNotSupported => 'Idioma no compatible';
+	@override String get errorTimeout => 'Tiempo de conexión agotado';
+	@override String get errorServerUnreachable => 'No se puede conectar al servidor. Inténtalo de nuevo más tarde.';
+	@override String get errorInternetReliability => 'Comprueba la estabilidad de tu conexión a internet.';
+	@override String get errorCertificate => 'Actualiza tu sistema o añade un certificado.';
+	@override String get errorSomethingWrong => 'Algo salió mal. Inténtalo de nuevo más tarde.';
+	@override String get errorRequestCancelled => 'Solicitud cancelada';
+	@override String get errorCheckInternet => 'Comprueba tu conexión a internet.';
+	@override String get splashTagline => 'Compartir local al instante';
+	@override String get splashInitial => 'Iniciando...';
+	@override String get splashStarting => 'Sharez se está iniciando...';
+	@override String get splashPreparingStorage => 'Preparando el almacenamiento...';
+	@override String get splashApplyingSettings => 'Aplicando ajustes...';
+	@override String get splashSecuringStorage => 'Protegiendo el almacenamiento...';
+	@override String get splashOpeningData => 'Abriendo el almacén de datos...';
+	@override String get splashFinalizing => 'Finalizando la configuración...';
+	@override String get splashDone => 'Listo';
+	@override String get splashFailed => 'Error al iniciar';
+	@override String get traySendFiles => 'Enviar archivos';
+	@override String get trayReceiveFiles => 'Recibir archivos';
+	@override String get trayDownloadHistory => 'Historial de descargas';
+	@override String get trayClose => 'Cerrar Quvlox Share';
+	@override String get portalTitle => 'Quvlox Share - Portal';
+	@override String portalSharingNow({required Object device}) => '${device} está compartiendo';
+	@override String get portalDeviceInfo => 'Información del dispositivo';
+	@override String get portalAddress => 'Dirección';
+	@override String get portalHostname => 'Nombre de host';
+	@override String get portalSecureNote => 'Compartir entre pares seguro activado. Los archivos se sirven directamente desde el dispositivo.';
 }
 
 /// The flat map containing all translations for locale <es>.
@@ -332,6 +365,39 @@ extension on TranslationsEs {
 			'labelVersion' => 'Versión',
 			'scanCodeSaved' => '¡Código guardado!',
 			'scanAlignHint' => 'Alinea el QR dentro del marco',
+			'checkAgain' => 'Comprobar de nuevo',
+			'noLocalNetworkMessage' => 'No hay red local. Este dispositivo no está en una red Wi-Fi ni LAN, así que ningún otro dispositivo puede alcanzarlo. Conéctate a la misma red que el otro dispositivo.',
+			'noRequestsYet' => 'Aún no hay solicitudes.',
+			'addFilesToStartSharing' => '¡Añade archivos para empezar a compartir tu mundo!',
+			'backTooltip' => 'Atrás',
+			'languageNotSupported' => 'Idioma no compatible',
+			'errorTimeout' => 'Tiempo de conexión agotado',
+			'errorServerUnreachable' => 'No se puede conectar al servidor. Inténtalo de nuevo más tarde.',
+			'errorInternetReliability' => 'Comprueba la estabilidad de tu conexión a internet.',
+			'errorCertificate' => 'Actualiza tu sistema o añade un certificado.',
+			'errorSomethingWrong' => 'Algo salió mal. Inténtalo de nuevo más tarde.',
+			'errorRequestCancelled' => 'Solicitud cancelada',
+			'errorCheckInternet' => 'Comprueba tu conexión a internet.',
+			'splashTagline' => 'Compartir local al instante',
+			'splashInitial' => 'Iniciando...',
+			'splashStarting' => 'Sharez se está iniciando...',
+			'splashPreparingStorage' => 'Preparando el almacenamiento...',
+			'splashApplyingSettings' => 'Aplicando ajustes...',
+			'splashSecuringStorage' => 'Protegiendo el almacenamiento...',
+			'splashOpeningData' => 'Abriendo el almacén de datos...',
+			'splashFinalizing' => 'Finalizando la configuración...',
+			'splashDone' => 'Listo',
+			'splashFailed' => 'Error al iniciar',
+			'traySendFiles' => 'Enviar archivos',
+			'trayReceiveFiles' => 'Recibir archivos',
+			'trayDownloadHistory' => 'Historial de descargas',
+			'trayClose' => 'Cerrar Quvlox Share',
+			'portalTitle' => 'Quvlox Share - Portal',
+			'portalSharingNow' => ({required Object device}) => '${device} está compartiendo',
+			'portalDeviceInfo' => 'Información del dispositivo',
+			'portalAddress' => 'Dirección',
+			'portalHostname' => 'Nombre de host',
+			'portalSecureNote' => 'Compartir entre pares seguro activado. Los archivos se sirven directamente desde el dispositivo.',
 			_ => null,
 		};
 	}

@@ -9,6 +9,7 @@ import 'package:flutter_sharez/data/model/sender_model.dart';
 import 'package:flutter_sharez/data/model/server_info.dart';
 import 'package:flutter_sharez/data/service/sender/sender_file_handler.dart';
 import 'package:flutter_sharez/shared/helper/file_list_html_render.dart';
+import 'package:flutter_sharez/translation_pod.dart';
 import 'package:shelf/shelf.dart';
 import 'package:shelf_router/shelf_router.dart';
 import 'package:shelf_web_socket/shelf_web_socket.dart';
@@ -69,7 +70,11 @@ Router buildSenderRouter(SenderRouteDeps deps) {
 
   // Browser-friendly UI: Allows downloading files via a simple HTML page.
   router.get('/web', (Request request) {
-    final html = htmlFiles(files: deps.files(), serverInfo: deps.serverInfo());
+    final html = htmlFiles(
+      files: deps.files(),
+      serverInfo: deps.serverInfo(),
+      t: deps.ref.read(translationsPod),
+    );
     return Response.ok(html, headers: {'content-type': 'text/html'});
   });
 

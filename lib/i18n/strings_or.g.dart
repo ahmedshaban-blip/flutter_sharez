@@ -187,6 +187,39 @@ class TranslationsOr with BaseTranslations<AppLocale, Translations> implements T
 	@override String get labelVersion => 'Version';
 	@override String get scanCodeSaved => 'Code Saved!';
 	@override String get scanAlignHint => 'Align QR within frame';
+	@override String get checkAgain => 'ପୁଣି ଯାଞ୍ଚ କରନ୍ତୁ';
+	@override String get noLocalNetworkMessage => 'କୌଣସି ସ୍ଥାନୀୟ ନେଟୱାର୍କ ନାହିଁ। ଏହି ଡିଭାଇସ୍ ୱାଇ-ଫାଇ କିମ୍ବା ଲାନ୍‌ରେ ନାହିଁ, ତେଣୁ ଅନ୍ୟ କୌଣସି ଡିଭାଇସ୍ ଏହାକୁ ପାଇପାରିବ ନାହିଁ। ଅନ୍ୟ ଡିଭାଇସ୍ ସହିତ ସମାନ ନେଟୱାର୍କରେ ଯୋଡ଼ନ୍ତୁ।';
+	@override String get noRequestsYet => 'ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଅନୁରୋଧ ନାହିଁ।';
+	@override String get addFilesToStartSharing => 'ଆପଣଙ୍କ ଜଗତ ଅଂଶୀଦାର କରିବା ପାଇଁ କିଛି ଫାଇଲ୍ ଯୋଡ଼ନ୍ତୁ!';
+	@override String get backTooltip => 'ପଛକୁ';
+	@override String get languageNotSupported => 'ଭାଷା ସମର୍ଥିତ ନୁହେଁ';
+	@override String get errorTimeout => 'ସଂଯୋଗ ସମୟ ସମାପ୍ତ';
+	@override String get errorServerUnreachable => 'ସର୍ଭର ସହିତ ସଂଯୋଗ କରିପାରିଲା ନାହିଁ। ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
+	@override String get errorInternetReliability => 'ଆପଣଙ୍କ ଇଣ୍ଟରନେଟ୍ ସଂଯୋଗର ସ୍ଥିରତା ଯାଞ୍ଚ କରନ୍ତୁ।';
+	@override String get errorCertificate => 'ଦୟାକରି ଆପଣଙ୍କ OS ଅପଡେଟ୍ କରନ୍ତୁ କିମ୍ବା ସାର୍ଟିଫିକେଟ୍ ଯୋଡ଼ନ୍ତୁ।';
+	@override String get errorSomethingWrong => 'କିଛି ଭୁଲ୍ ହୋଇଗଲା। ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
+	@override String get errorRequestCancelled => 'ଅନୁରୋଧ ବାତିଲ୍ ହୋଇଛି';
+	@override String get errorCheckInternet => 'ଦୟାକରି ଆପଣଙ୍କ ଇଣ୍ଟରନେଟ୍ ସଂଯୋଗ ଯାଞ୍ଚ କରନ୍ତୁ।';
+	@override String get splashTagline => 'ତତ୍କ୍ଷଣାତ୍ ସ୍ଥାନୀୟ ସେୟାରିଂ';
+	@override String get splashInitial => 'ଆରମ୍ଭ ହେଉଛି...';
+	@override String get splashStarting => 'Sharez ଆରମ୍ଭ ହେଉଛି...';
+	@override String get splashPreparingStorage => 'ଷ୍ଟୋରେଜ୍ ପ୍ରସ୍ତୁତ ହେଉଛି...';
+	@override String get splashApplyingSettings => 'ସେଟିଂସ୍ ପ୍ରୟୋଗ ହେଉଛି...';
+	@override String get splashSecuringStorage => 'ଷ୍ଟୋରେଜ୍ ସୁରକ୍ଷିତ ହେଉଛି...';
+	@override String get splashOpeningData => 'ଡାଟା ବକ୍ସ ଖୋଲୁଛି...';
+	@override String get splashFinalizing => 'ସେଟଅପ୍ ସମାପ୍ତ ହେଉଛି...';
+	@override String get splashDone => 'ପ୍ରସ୍ତୁତ';
+	@override String get splashFailed => 'ଆରମ୍ଭ ବିଫଳ ହେଲା';
+	@override String get traySendFiles => 'ଫାଇଲ୍ ପଠାନ୍ତୁ';
+	@override String get trayReceiveFiles => 'ଫାଇଲ୍ ଗ୍ରହଣ କରନ୍ତୁ';
+	@override String get trayDownloadHistory => 'ଡାଉନଲୋଡ୍ ଇତିହାସ';
+	@override String get trayClose => 'Quvlox Share ବନ୍ଦ କରନ୍ତୁ';
+	@override String get portalTitle => 'Quvlox Share - ପୋର୍ଟାଲ୍';
+	@override String portalSharingNow({required Object device}) => '${device} ଅଂଶୀଦାର କରୁଛି';
+	@override String get portalDeviceInfo => 'ଡିଭାଇସ୍ ସୂଚନା';
+	@override String get portalAddress => 'ଠିକଣା';
+	@override String get portalHostname => 'ହୋଷ୍ଟନାମ';
+	@override String get portalSecureNote => 'ସୁରକ୍ଷିତ ପିଅର୍-ଟୁ-ପିଅର୍ ସେୟାରିଂ ସକ୍ରିୟ। ଫାଇଲ୍‌ଗୁଡ଼ିକ ସିଧାସଳଖ ଡିଭାଇସ୍‌ରୁ ଦିଆଯାଉଛି।';
 }
 
 /// The flat map containing all translations for locale <or>.
@@ -332,6 +365,39 @@ extension on TranslationsOr {
 			'labelVersion' => 'Version',
 			'scanCodeSaved' => 'Code Saved!',
 			'scanAlignHint' => 'Align QR within frame',
+			'checkAgain' => 'ପୁଣି ଯାଞ୍ଚ କରନ୍ତୁ',
+			'noLocalNetworkMessage' => 'କୌଣସି ସ୍ଥାନୀୟ ନେଟୱାର୍କ ନାହିଁ। ଏହି ଡିଭାଇସ୍ ୱାଇ-ଫାଇ କିମ୍ବା ଲାନ୍‌ରେ ନାହିଁ, ତେଣୁ ଅନ୍ୟ କୌଣସି ଡିଭାଇସ୍ ଏହାକୁ ପାଇପାରିବ ନାହିଁ। ଅନ୍ୟ ଡିଭାଇସ୍ ସହିତ ସମାନ ନେଟୱାର୍କରେ ଯୋଡ଼ନ୍ତୁ।',
+			'noRequestsYet' => 'ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଅନୁରୋଧ ନାହିଁ।',
+			'addFilesToStartSharing' => 'ଆପଣଙ୍କ ଜଗତ ଅଂଶୀଦାର କରିବା ପାଇଁ କିଛି ଫାଇଲ୍ ଯୋଡ଼ନ୍ତୁ!',
+			'backTooltip' => 'ପଛକୁ',
+			'languageNotSupported' => 'ଭାଷା ସମର୍ଥିତ ନୁହେଁ',
+			'errorTimeout' => 'ସଂଯୋଗ ସମୟ ସମାପ୍ତ',
+			'errorServerUnreachable' => 'ସର୍ଭର ସହିତ ସଂଯୋଗ କରିପାରିଲା ନାହିଁ। ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।',
+			'errorInternetReliability' => 'ଆପଣଙ୍କ ଇଣ୍ଟରନେଟ୍ ସଂଯୋଗର ସ୍ଥିରତା ଯାଞ୍ଚ କରନ୍ତୁ।',
+			'errorCertificate' => 'ଦୟାକରି ଆପଣଙ୍କ OS ଅପଡେଟ୍ କରନ୍ତୁ କିମ୍ବା ସାର୍ଟିଫିକେଟ୍ ଯୋଡ଼ନ୍ତୁ।',
+			'errorSomethingWrong' => 'କିଛି ଭୁଲ୍ ହୋଇଗଲା। ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।',
+			'errorRequestCancelled' => 'ଅନୁରୋଧ ବାତିଲ୍ ହୋଇଛି',
+			'errorCheckInternet' => 'ଦୟାକରି ଆପଣଙ୍କ ଇଣ୍ଟରନେଟ୍ ସଂଯୋଗ ଯାଞ୍ଚ କରନ୍ତୁ।',
+			'splashTagline' => 'ତତ୍କ୍ଷଣାତ୍ ସ୍ଥାନୀୟ ସେୟାରିଂ',
+			'splashInitial' => 'ଆରମ୍ଭ ହେଉଛି...',
+			'splashStarting' => 'Sharez ଆରମ୍ଭ ହେଉଛି...',
+			'splashPreparingStorage' => 'ଷ୍ଟୋରେଜ୍ ପ୍ରସ୍ତୁତ ହେଉଛି...',
+			'splashApplyingSettings' => 'ସେଟିଂସ୍ ପ୍ରୟୋଗ ହେଉଛି...',
+			'splashSecuringStorage' => 'ଷ୍ଟୋରେଜ୍ ସୁରକ୍ଷିତ ହେଉଛି...',
+			'splashOpeningData' => 'ଡାଟା ବକ୍ସ ଖୋଲୁଛି...',
+			'splashFinalizing' => 'ସେଟଅପ୍ ସମାପ୍ତ ହେଉଛି...',
+			'splashDone' => 'ପ୍ରସ୍ତୁତ',
+			'splashFailed' => 'ଆରମ୍ଭ ବିଫଳ ହେଲା',
+			'traySendFiles' => 'ଫାଇଲ୍ ପଠାନ୍ତୁ',
+			'trayReceiveFiles' => 'ଫାଇଲ୍ ଗ୍ରହଣ କରନ୍ତୁ',
+			'trayDownloadHistory' => 'ଡାଉନଲୋଡ୍ ଇତିହାସ',
+			'trayClose' => 'Quvlox Share ବନ୍ଦ କରନ୍ତୁ',
+			'portalTitle' => 'Quvlox Share - ପୋର୍ଟାଲ୍',
+			'portalSharingNow' => ({required Object device}) => '${device} ଅଂଶୀଦାର କରୁଛି',
+			'portalDeviceInfo' => 'ଡିଭାଇସ୍ ସୂଚନା',
+			'portalAddress' => 'ଠିକଣା',
+			'portalHostname' => 'ହୋଷ୍ଟନାମ',
+			'portalSecureNote' => 'ସୁରକ୍ଷିତ ପିଅର୍-ଟୁ-ପିଅର୍ ସେୟାରିଂ ସକ୍ରିୟ। ଫାଇଲ୍‌ଗୁଡ଼ିକ ସିଧାସଳଖ ଡିଭାଇସ୍‌ରୁ ଦିଆଯାଉଛି।',
 			_ => null,
 		};
 	}

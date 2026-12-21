@@ -76,6 +76,7 @@ const List<LocalAddress> wifiOnly = [
 Future<PumpedApp> pumpFullApp(
   WidgetTester tester, {
   List<LocalAddress> lanAddresses = wifiOnly,
+  Translations? translations,
 }) async {
   final storage = MemoryStorage();
   final themeCubit = ThemeCubit(storage);
@@ -87,7 +88,7 @@ Future<PumpedApp> pumpFullApp(
     ProviderScope(
       overrides: [
         appStorageProvider.overrideWithValue(storage),
-        translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
+        translationsPod.overrideWith((ref) => translations ?? AppLocale.en.buildSync()),
         themeCubitProvider.overrideWithValue(themeCubit),
         lanStatusCubitProvider.overrideWithValue(lanStatusCubit),
         settingsCubitProvider.overrideWithValue(SettingsCubit(storage)),

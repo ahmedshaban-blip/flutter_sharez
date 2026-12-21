@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sharez/features/connection_status/controller/lan_status_cubit.dart';
 import 'package:flutter_sharez/features/connection_status/state/lan_status.dart';
+import 'package:flutter_sharez/translation_pod.dart';
 
 /// Says the one network thing this app has to be honest about: whether another
 /// device on the same Wi-Fi or LAN can reach this machine.
@@ -9,15 +11,14 @@ import 'package:flutter_sharez/features/connection_status/state/lan_status.dart'
 /// It is laid out above the app's own header, never over it, so it cannot hide
 /// a page title or its back control. It stays quiet while the answer is
 /// unknown and while the device is reachable.
-class ConnectionStatusBanner extends StatelessWidget {
+class ConnectionStatusBanner extends ConsumerWidget {
   const ConnectionStatusBanner({super.key});
 
-  static const String noLocalNetworkMessage =
-      'No local network. This device is not on Wi-Fi or a LAN, so no other '
-      'device can reach it. Join the same network as the other device.';
+  static const String messageKey = 'connection_status_message';
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = ref.watch(translationsPod);
     return BlocBuilder<LanStatusCubit, LanStatus>(
       builder: (context, status) {
         if (!status.checked || status.isReachable) {
@@ -41,7 +42,8 @@ class ConnectionStatusBanner extends StatelessWidget {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      noLocalNetworkMessage,
+                      t.noLocalNetworkMessage,
+                      key: const ValueKey(messageKey),
                       style: TextStyle(
                         color: scheme.onErrorContainer,
                         fontSize: 12.5,
@@ -53,7 +55,7 @@ class ConnectionStatusBanner extends StatelessWidget {
                     key: const ValueKey('connection_status_recheck'),
                     onPressed: () =>
                         context.read<LanStatusCubit>().refresh(),
-                    child: const Text('Check again'),
+                    child: Text(t.checkAgain),
                   ),
                 ],
               ),

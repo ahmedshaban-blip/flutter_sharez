@@ -29,7 +29,7 @@ class TransferLogCard extends ConsumerWidget {
                       .copyWith(fontWeight: FontWeight.bold)),
               const Spacer(),
               Text(
-                'THIS SESSION',
+                t.thisSession.toUpperCase(),
                 style: theme.textTheme.small.copyWith(
                   fontSize: 9,
                   letterSpacing: 1.4,
@@ -40,7 +40,7 @@ class TransferLogCard extends ConsumerWidget {
           ),
           const SizedBox(height: 10),
           if (session.entries.isEmpty)
-            Text('No requests yet.', style: theme.textTheme.muted)
+            Text(t.noRequestsYet, style: theme.textTheme.muted)
           else
             ...session.entries.take(4).map(
                   (entry) => Padding(

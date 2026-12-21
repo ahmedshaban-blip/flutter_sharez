@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sharez/core/router/router.gr.dart';
 import 'package:flutter_sharez/core/router/router_pod.dart';
 import 'package:flutter_sharez/data/service/sender/sender_service_pod.dart';
+import 'package:flutter_sharez/translation_pod.dart';
 import 'package:tray_manager/tray_manager.dart';
 import 'package:window_manager/window_manager.dart';
 
@@ -27,29 +28,30 @@ class DesktopTrayService with TrayListener, WindowListener {
           : 'assets/images/logo/ic_launcher_adaptive_fore.png',
     );
     
+    final t = _container?.read(translationsPod);
     final Menu menu = Menu(
       items: [
         MenuItem(
           key: 'send',
-          label: 'Send Files',
+          label: t?.traySendFiles ?? 'Send Files',
         ),
         MenuItem(
           key: 'receive',
-          label: 'Receive Files',
+          label: t?.trayReceiveFiles ?? 'Receive Files',
         ),
         MenuItem.separator(),
         MenuItem(
           key: 'downloads',
-          label: 'Download History',
+          label: t?.trayDownloadHistory ?? 'Download History',
         ),
         MenuItem(
           key: 'settings',
-          label: 'Settings',
+          label: t?.settingsPage ?? 'Settings',
         ),
         MenuItem.separator(),
         MenuItem(
           key: 'exit_app',
-          label: 'Close Quvlox Share',
+          label: t?.trayClose ?? 'Close Quvlox Share',
         ),
       ],
     );

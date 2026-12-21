@@ -1,8 +1,10 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_sharez/translation_pod.dart';
 
 /// Turns a DioException into something a person can read.
-class DefaultDioErrorWidget extends StatelessWidget {
+class DefaultDioErrorWidget extends ConsumerWidget {
   const DefaultDioErrorWidget({
     required this.dioError,
     super.key,
@@ -10,32 +12,33 @@ class DefaultDioErrorWidget extends StatelessWidget {
   final DioException dioError;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = ref.watch(translationsPod);
     String message = '';
     switch (dioError.type) {
       case DioExceptionType.connectionTimeout:
-        message = 'Connection Timeout Error';
+        message = t.errorTimeout;
         break;
       case DioExceptionType.sendTimeout:
-        message = 'Unable to connect to the server.Please try again later.';
+        message = t.errorServerUnreachable;
         break;
       case DioExceptionType.receiveTimeout:
-        message = 'Check you internet connection reliability.';
+        message = t.errorInternetReliability;
         break;
       case DioExceptionType.badCertificate:
-        message = 'Please update your OS or add certificate.';
+        message = t.errorCertificate;
         break;
       case DioExceptionType.badResponse:
-        message = 'Something went wrong.Please try again later.';
+        message = t.errorSomethingWrong;
         break;
       case DioExceptionType.cancel:
-        message = 'Request Cancelled';
+        message = t.errorRequestCancelled;
         break;
       case DioExceptionType.connectionError:
-        message = 'Unable to connect to server.Please try again later.';
+        message = t.errorServerUnreachable;
         break;
       case DioExceptionType.unknown:
-        message = 'Please check your internet connection.';
+        message = t.errorCheckInternet;
         break;
     }
     return Flexible(

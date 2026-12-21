@@ -49,4 +49,38 @@ void main() {
       }
     }
   });
+
+  test('no value in any locale is left empty', () {
+    for (final entry in files.entries) {
+      final json = read(entry.value);
+      for (final item in json.entries) {
+        final value = item.value;
+        if (value is String) {
+          expect(value.trim(), isNotEmpty,
+              reason: '${entry.key}.${item.key} is empty');
+        }
+      }
+    }
+  });
+
+  test('Arabic is really Arabic, not English left in place', () {
+    final en = read(files['en']!);
+    final ar = read(files['ar']!);
+    const brand = ['Quvlox', 'Sharez', 'GitHub', 'IP', 'OS', 'QR', 'Wi-Fi'];
+    final leftovers = <String>[];
+    for (final entry in en.entries) {
+      final english = entry.value;
+      final arabic = ar[entry.key];
+      if (english is! String || arabic is! String) continue;
+      // A sentence, not a name: one word or a brand may stay the same.
+      if (!english.contains(' ')) continue;
+      if (brand.any(english.contains)) continue;
+      if (arabic == english) leftovers.add(entry.key);
+    }
+    expect(
+      leftovers,
+      isEmpty,
+      reason: 'These keys are still English in ar.i18n.json: $leftovers',
+    );
+  });
 }

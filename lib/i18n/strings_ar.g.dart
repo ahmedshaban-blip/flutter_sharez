@@ -187,6 +187,39 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 	@override String get labelVersion => 'الإصدار';
 	@override String get scanCodeSaved => 'تم حفظ الكود!';
 	@override String get scanAlignHint => 'حط الـ QR جوه الإطار';
+	@override String get checkAgain => 'تحقق مرة أخرى';
+	@override String get noLocalNetworkMessage => 'لا توجد شبكة محلية. هذا الجهاز غير متصل بواي فاي أو شبكة محلية، لذلك لا يستطيع أي جهاز آخر الوصول إليه. اتصل بنفس الشبكة التي عليها الجهاز الآخر.';
+	@override String get noRequestsYet => 'لا توجد طلبات بعد.';
+	@override String get addFilesToStartSharing => 'أضف بعض الملفات لتبدأ مشاركة عالمك!';
+	@override String get backTooltip => 'رجوع';
+	@override String get languageNotSupported => 'اللغة غير مدعومة';
+	@override String get errorTimeout => 'انتهت مهلة الاتصال';
+	@override String get errorServerUnreachable => 'تعذر الاتصال بالخادم. حاول مرة أخرى لاحقًا.';
+	@override String get errorInternetReliability => 'تحقق من استقرار اتصال الإنترنت.';
+	@override String get errorCertificate => 'حدّث نظام التشغيل أو أضف شهادة.';
+	@override String get errorSomethingWrong => 'حدث خطأ ما. حاول مرة أخرى لاحقًا.';
+	@override String get errorRequestCancelled => 'أُلغي الطلب';
+	@override String get errorCheckInternet => 'تحقق من اتصال الإنترنت.';
+	@override String get splashTagline => 'مشاركة محلية فورية';
+	@override String get splashInitial => 'يبدأ...';
+	@override String get splashStarting => 'Sharez يبدأ الآن...';
+	@override String get splashPreparingStorage => 'تجهيز التخزين...';
+	@override String get splashApplyingSettings => 'تطبيق الإعدادات...';
+	@override String get splashSecuringStorage => 'تأمين التخزين...';
+	@override String get splashOpeningData => 'فتح صندوق البيانات...';
+	@override String get splashFinalizing => 'إنهاء الإعدادات...';
+	@override String get splashDone => 'جاهز';
+	@override String get splashFailed => 'فشل التشغيل';
+	@override String get traySendFiles => 'إرسال ملفات';
+	@override String get trayReceiveFiles => 'استقبال ملفات';
+	@override String get trayDownloadHistory => 'سجل التنزيلات';
+	@override String get trayClose => 'إغلاق Quvlox Share';
+	@override String get portalTitle => 'Quvlox Share - البوابة';
+	@override String portalSharingNow({required Object device}) => '${device} يشارك الآن';
+	@override String get portalDeviceInfo => 'معلومات الجهاز';
+	@override String get portalAddress => 'العنوان';
+	@override String get portalHostname => 'اسم المضيف';
+	@override String get portalSecureNote => 'المشاركة المباشرة بين الأجهزة مفعّلة. تُقدَّم الملفات من الجهاز نفسه.';
 }
 
 /// The flat map containing all translations for locale <ar>.
@@ -332,6 +365,39 @@ extension on TranslationsAr {
 			'labelVersion' => 'الإصدار',
 			'scanCodeSaved' => 'تم حفظ الكود!',
 			'scanAlignHint' => 'حط الـ QR جوه الإطار',
+			'checkAgain' => 'تحقق مرة أخرى',
+			'noLocalNetworkMessage' => 'لا توجد شبكة محلية. هذا الجهاز غير متصل بواي فاي أو شبكة محلية، لذلك لا يستطيع أي جهاز آخر الوصول إليه. اتصل بنفس الشبكة التي عليها الجهاز الآخر.',
+			'noRequestsYet' => 'لا توجد طلبات بعد.',
+			'addFilesToStartSharing' => 'أضف بعض الملفات لتبدأ مشاركة عالمك!',
+			'backTooltip' => 'رجوع',
+			'languageNotSupported' => 'اللغة غير مدعومة',
+			'errorTimeout' => 'انتهت مهلة الاتصال',
+			'errorServerUnreachable' => 'تعذر الاتصال بالخادم. حاول مرة أخرى لاحقًا.',
+			'errorInternetReliability' => 'تحقق من استقرار اتصال الإنترنت.',
+			'errorCertificate' => 'حدّث نظام التشغيل أو أضف شهادة.',
+			'errorSomethingWrong' => 'حدث خطأ ما. حاول مرة أخرى لاحقًا.',
+			'errorRequestCancelled' => 'أُلغي الطلب',
+			'errorCheckInternet' => 'تحقق من اتصال الإنترنت.',
+			'splashTagline' => 'مشاركة محلية فورية',
+			'splashInitial' => 'يبدأ...',
+			'splashStarting' => 'Sharez يبدأ الآن...',
+			'splashPreparingStorage' => 'تجهيز التخزين...',
+			'splashApplyingSettings' => 'تطبيق الإعدادات...',
+			'splashSecuringStorage' => 'تأمين التخزين...',
+			'splashOpeningData' => 'فتح صندوق البيانات...',
+			'splashFinalizing' => 'إنهاء الإعدادات...',
+			'splashDone' => 'جاهز',
+			'splashFailed' => 'فشل التشغيل',
+			'traySendFiles' => 'إرسال ملفات',
+			'trayReceiveFiles' => 'استقبال ملفات',
+			'trayDownloadHistory' => 'سجل التنزيلات',
+			'trayClose' => 'إغلاق Quvlox Share',
+			'portalTitle' => 'Quvlox Share - البوابة',
+			'portalSharingNow' => ({required Object device}) => '${device} يشارك الآن',
+			'portalDeviceInfo' => 'معلومات الجهاز',
+			'portalAddress' => 'العنوان',
+			'portalHostname' => 'اسم المضيف',
+			'portalSecureNote' => 'المشاركة المباشرة بين الأجهزة مفعّلة. تُقدَّم الملفات من الجهاز نفسه.',
 			_ => null,
 		};
 	}

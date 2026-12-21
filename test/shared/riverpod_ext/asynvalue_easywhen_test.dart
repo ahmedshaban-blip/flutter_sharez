@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_sharez/i18n/strings.g.dart';
 import 'package:flutter_sharez/shared/riverpod_ext/asynvalue_easy_when.dart';
 
 import '../../helpers/pump_app.dart';
@@ -9,6 +10,8 @@ import '../../helpers/pump_app.dart';
 final testAsyncValuePod = FutureProvider.autoDispose<String>((ref) async {
   return "Hi";
 });
+
+final t = AppLocale.en.buildSync();
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -219,7 +222,7 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(find.byType(DefaultDioErrorWidget), findsOneWidget);
-        expect(find.text('Connection Timeout Error'), findsOneWidget);
+        expect(find.text(t.errorTimeout), findsOneWidget);
       },
     );
     testWidgets(
@@ -254,7 +257,7 @@ void main() {
         expect(find.byType(DefaultDioErrorWidget), findsOneWidget);
         expect(
             find.text(
-                'Unable to connect to the server.Please try again later.'),
+                t.errorServerUnreachable),
             findsOneWidget);
       },
     );
@@ -288,7 +291,7 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(find.byType(DefaultDioErrorWidget), findsOneWidget);
-        expect(find.text('Check you internet connection reliability.'),
+        expect(find.text(t.errorInternetReliability),
             findsOneWidget);
       },
     );
@@ -322,7 +325,7 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(find.byType(DefaultDioErrorWidget), findsOneWidget);
-        expect(find.text('Please update your OS or add certificate.'),
+        expect(find.text(t.errorCertificate),
             findsOneWidget);
       },
     );
@@ -356,7 +359,7 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(find.byType(DefaultDioErrorWidget), findsOneWidget);
-        expect(find.text('Something went wrong.Please try again later.'),
+        expect(find.text(t.errorSomethingWrong),
             findsOneWidget);
       },
     );
@@ -390,7 +393,7 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(find.byType(DefaultDioErrorWidget), findsOneWidget);
-        expect(find.text('Request Cancelled'), findsOneWidget);
+        expect(find.text(t.errorRequestCancelled), findsOneWidget);
       },
     );
     testWidgets(
@@ -423,7 +426,7 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(find.byType(DefaultDioErrorWidget), findsOneWidget);
-        expect(find.text('Unable to connect to server.Please try again later.'),
+        expect(find.text(t.errorServerUnreachable),
             findsOneWidget);
       },
     );
@@ -457,7 +460,7 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(find.byType(DefaultDioErrorWidget), findsOneWidget);
-        expect(find.text('Please check your internet connection.'),
+        expect(find.text(t.errorCheckInternet),
             findsOneWidget);
       },
     );

@@ -19,6 +19,7 @@ import 'package:flutter_sharez/features/update_app_version/controller/changelog_
 import 'package:flutter_sharez/features/update_app_version/controller/update_cubit.dart';
 import 'package:flutter_sharez/i18n/strings.g.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shadcn_ui/shadcn_ui.dart' hide AppLocaleUtils;
 
 import 'fake_update_source.dart';
 import 'memory_storage.dart';
@@ -26,7 +27,7 @@ import 'memory_storage.dart';
 extension PumpApp on WidgetTester {
   /// Pumps [widget] inside the app's translations and both app-wide cubits,
   /// so a screen that reads settings or the theme works in a test.
-  Future<void> pumpApp(Widget widget) {
+  Future<void> pumpApp(Widget widget, {Locale? locale, bool shad = false}) {
     final storage = MemoryStorage();
     return pumpWidget(
       MultiBlocProvider(
@@ -67,12 +68,21 @@ extension PumpApp on WidgetTester {
           ),
         ],
         child: TranslationProvider(
-          child: MaterialApp(
-            debugShowCheckedModeBanner: false,
-            supportedLocales: AppLocaleUtils.supportedLocales,
-            localizationsDelegates: GlobalMaterialLocalizations.delegates,
-            home: widget,
-          ),
+          child: shad
+              ? ShadApp(
+                  debugShowCheckedModeBanner: false,
+                  locale: locale,
+                  supportedLocales: AppLocaleUtils.supportedLocales,
+                  localizationsDelegates: GlobalMaterialLocalizations.delegates,
+                  home: widget,
+                )
+              : MaterialApp(
+                  debugShowCheckedModeBanner: false,
+                  locale: locale,
+                  supportedLocales: AppLocaleUtils.supportedLocales,
+                  localizationsDelegates: GlobalMaterialLocalizations.delegates,
+                  home: widget,
+                ),
         ),
       ),
     );

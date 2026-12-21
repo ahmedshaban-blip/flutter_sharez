@@ -45,7 +45,7 @@ class SettingsPage extends ConsumerWidget {
             backgroundColor: theme.colorScheme.background,
             leading: IconButton(
               key: const ValueKey(backButtonKey),
-              tooltip: 'Back',
+              tooltip: t.backTooltip,
               icon: const Icon(LucideIcons.arrowLeft),
               onPressed: () => _leave(context),
             ),

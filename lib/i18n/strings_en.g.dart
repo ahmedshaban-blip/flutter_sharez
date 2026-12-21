@@ -460,6 +460,105 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	/// en: 'Align QR within frame'
 	String get scanAlignHint => 'Align QR within frame';
+
+	/// en: 'Check again'
+	String get checkAgain => 'Check again';
+
+	/// en: 'No local network. This device is not on Wi-Fi or a LAN, so no other device can reach it. Join the same network as the other device.'
+	String get noLocalNetworkMessage => 'No local network. This device is not on Wi-Fi or a LAN, so no other device can reach it. Join the same network as the other device.';
+
+	/// en: 'No requests yet.'
+	String get noRequestsYet => 'No requests yet.';
+
+	/// en: 'Add some files to start sharing your world!'
+	String get addFilesToStartSharing => 'Add some files to start sharing your world!';
+
+	/// en: 'Back'
+	String get backTooltip => 'Back';
+
+	/// en: 'Language not supported'
+	String get languageNotSupported => 'Language not supported';
+
+	/// en: 'Connection timeout'
+	String get errorTimeout => 'Connection timeout';
+
+	/// en: 'Unable to connect to the server. Please try again later.'
+	String get errorServerUnreachable => 'Unable to connect to the server. Please try again later.';
+
+	/// en: 'Check your internet connection reliability.'
+	String get errorInternetReliability => 'Check your internet connection reliability.';
+
+	/// en: 'Please update your OS or add a certificate.'
+	String get errorCertificate => 'Please update your OS or add a certificate.';
+
+	/// en: 'Something went wrong. Please try again later.'
+	String get errorSomethingWrong => 'Something went wrong. Please try again later.';
+
+	/// en: 'Request cancelled'
+	String get errorRequestCancelled => 'Request cancelled';
+
+	/// en: 'Please check your internet connection.'
+	String get errorCheckInternet => 'Please check your internet connection.';
+
+	/// en: 'Instant Local Sharing'
+	String get splashTagline => 'Instant Local Sharing';
+
+	/// en: 'Starting...'
+	String get splashInitial => 'Starting...';
+
+	/// en: 'Sharez is starting...'
+	String get splashStarting => 'Sharez is starting...';
+
+	/// en: 'Preparing storage...'
+	String get splashPreparingStorage => 'Preparing storage...';
+
+	/// en: 'Applying settings...'
+	String get splashApplyingSettings => 'Applying settings...';
+
+	/// en: 'Securing storage...'
+	String get splashSecuringStorage => 'Securing storage...';
+
+	/// en: 'Opening data box...'
+	String get splashOpeningData => 'Opening data box...';
+
+	/// en: 'Finalizing setups...'
+	String get splashFinalizing => 'Finalizing setups...';
+
+	/// en: 'Ready'
+	String get splashDone => 'Ready';
+
+	/// en: 'Initialization failed'
+	String get splashFailed => 'Initialization failed';
+
+	/// en: 'Send Files'
+	String get traySendFiles => 'Send Files';
+
+	/// en: 'Receive Files'
+	String get trayReceiveFiles => 'Receive Files';
+
+	/// en: 'Download History'
+	String get trayDownloadHistory => 'Download History';
+
+	/// en: 'Close Quvlox Share'
+	String get trayClose => 'Close Quvlox Share';
+
+	/// en: 'Quvlox Share - Portal'
+	String get portalTitle => 'Quvlox Share - Portal';
+
+	/// en: '$device is sharing'
+	String portalSharingNow({required Object device}) => '${device} is sharing';
+
+	/// en: 'Device Info'
+	String get portalDeviceInfo => 'Device Info';
+
+	/// en: 'Address'
+	String get portalAddress => 'Address';
+
+	/// en: 'Hostname'
+	String get portalHostname => 'Hostname';
+
+	/// en: 'Secure peer-to-peer sharing enabled. Files are served directly from the device.'
+	String get portalSecureNote => 'Secure peer-to-peer sharing enabled. Files are served directly from the device.';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -605,6 +704,39 @@ extension on Translations {
 			'labelVersion' => 'Version',
 			'scanCodeSaved' => 'Code Saved!',
 			'scanAlignHint' => 'Align QR within frame',
+			'checkAgain' => 'Check again',
+			'noLocalNetworkMessage' => 'No local network. This device is not on Wi-Fi or a LAN, so no other device can reach it. Join the same network as the other device.',
+			'noRequestsYet' => 'No requests yet.',
+			'addFilesToStartSharing' => 'Add some files to start sharing your world!',
+			'backTooltip' => 'Back',
+			'languageNotSupported' => 'Language not supported',
+			'errorTimeout' => 'Connection timeout',
+			'errorServerUnreachable' => 'Unable to connect to the server. Please try again later.',
+			'errorInternetReliability' => 'Check your internet connection reliability.',
+			'errorCertificate' => 'Please update your OS or add a certificate.',
+			'errorSomethingWrong' => 'Something went wrong. Please try again later.',
+			'errorRequestCancelled' => 'Request cancelled',
+			'errorCheckInternet' => 'Please check your internet connection.',
+			'splashTagline' => 'Instant Local Sharing',
+			'splashInitial' => 'Starting...',
+			'splashStarting' => 'Sharez is starting...',
+			'splashPreparingStorage' => 'Preparing storage...',
+			'splashApplyingSettings' => 'Applying settings...',
+			'splashSecuringStorage' => 'Securing storage...',
+			'splashOpeningData' => 'Opening data box...',
+			'splashFinalizing' => 'Finalizing setups...',
+			'splashDone' => 'Ready',
+			'splashFailed' => 'Initialization failed',
+			'traySendFiles' => 'Send Files',
+			'trayReceiveFiles' => 'Receive Files',
+			'trayDownloadHistory' => 'Download History',
+			'trayClose' => 'Close Quvlox Share',
+			'portalTitle' => 'Quvlox Share - Portal',
+			'portalSharingNow' => ({required Object device}) => '${device} is sharing',
+			'portalDeviceInfo' => 'Device Info',
+			'portalAddress' => 'Address',
+			'portalHostname' => 'Hostname',
+			'portalSecureNote' => 'Secure peer-to-peer sharing enabled. Files are served directly from the device.',
 			_ => null,
 		};
 	}

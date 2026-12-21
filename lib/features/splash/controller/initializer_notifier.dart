@@ -3,6 +3,7 @@ import 'package:flutter_sharez/bootstrap.dart';
 import 'package:flutter_sharez/core/local_storage/app_storage_pod.dart';
 import 'package:flutter_sharez/features/splash/controller/box_encryption_key_pod.dart';
 import 'package:flutter_sharez/i18n/strings.g.dart';
+import 'package:flutter_sharez/features/splash/state/init_step.dart';
 import 'package:flutter_sharez/init.dart';
 import 'package:flutter_sharez/translation_pod.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
@@ -13,14 +14,14 @@ enum InitializationStatus { idle, initializing, success, failure }
 
 class InitializerState {
   final InitializationStatus status;
-  final String step;
+  final InitStep step;
   final ProviderContainer? container;
   final Object? error;
   final StackTrace? stackTrace;
 
   InitializerState({
     this.status = InitializationStatus.idle,
-    this.step = "Starting...",
+    this.step = InitStep.starting,
     this.container,
     this.error,
     this.stackTrace,
@@ -28,7 +29,7 @@ class InitializerState {
 
   InitializerState copyWith({
     InitializationStatus? status,
-    String? step,
+    InitStep? step,
     ProviderContainer? container,
     Object? error,
     StackTrace? stackTrace,
@@ -57,7 +58,7 @@ class InitializerNotifier extends Notifier<InitializerState> {
 
     state = state.copyWith(
       status: InitializationStatus.initializing,
-      step: "Sharez is starting...",
+      step: InitStep.starting,
     );
 
     await Future.delayed(const Duration(milliseconds: 300));
@@ -68,24 +69,24 @@ class InitializerNotifier extends Notifier<InitializerState> {
       await init();
       await _breathe();
 
-      state = state.copyWith(step: "Preparing storage...");
+      state = state.copyWith(step: InitStep.preparingStorage);
       await Hive.initFlutter('hive');
       await _breathe();
 
-      state = state.copyWith(step: "Applying settings...");
+      state = state.copyWith(step: InitStep.applyingSettings);
       AppLocale deviceLocale = AppLocaleUtils.findDeviceLocale();
       final translations = await deviceLocale.build();
       await _breathe();
 
       HiveAesCipher? encryptionCipher;
       if (platform.mobile) {
-        state = state.copyWith(step: "Securing storage...");
+        state = state.copyWith(step: InitStep.securingStorage);
         final encryptionKey = await ref.read(boxEncryptionKeyPod.future);
         encryptionCipher = HiveAesCipher(encryptionKey);
         await _breathe();
       }
 
-      state = state.copyWith(step: "Opening data box...");
+      state = state.copyWith(step: InitStep.openingData);
       talker.info("Opening Hive box 'FlutterSharezBox'...");
       final appBox = await Hive.openBox(
         'FlutterSharezBox',
@@ -96,7 +97,7 @@ class InitializerNotifier extends Notifier<InitializerState> {
       talker.info("Hive box opened successfully.");
       await _breathe();
 
-      state = state.copyWith(step: "Finalizing setups...");
+      state = state.copyWith(step: InitStep.finalizing);
       final container = ProviderContainer(
         overrides: [
           appBoxProvider.overrideWithValue(appBox),
@@ -114,7 +115,7 @@ class InitializerNotifier extends Notifier<InitializerState> {
 
       state = state.copyWith(
         status: InitializationStatus.success,
-        step: "Initialization Complete",
+        step: InitStep.done,
         container: container,
       );
       talker.info("Initialization sequence completed successfully.");
@@ -122,7 +123,7 @@ class InitializerNotifier extends Notifier<InitializerState> {
       talker.error("Failed to initialize app: $e", e, st);
       state = state.copyWith(
         status: InitializationStatus.failure,
-        step: "Initialization Failed: $e",
+        step: InitStep.failed,
         error: e,
         stackTrace: st,
       );

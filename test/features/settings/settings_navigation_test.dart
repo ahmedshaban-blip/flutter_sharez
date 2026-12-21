@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_sharez/features/settings/view/settings_page.dart';
+import 'package:flutter_sharez/shared/widget/connection_status_banner.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -58,7 +59,9 @@ void main() {
     final back = find.byKey(const ValueKey(SettingsPage.backButtonKey));
     expect(back, findsOneWidget);
     final backRect = tester.getRect(back);
-    final bannerRect = tester.getRect(find.textContaining('No local network'));
+    final bannerRect = tester.getRect(
+      find.byKey(const ValueKey(ConnectionStatusBanner.messageKey)),
+    );
     expect(bannerRect.overlaps(backRect), isFalse);
     expect(backRect.top, greaterThanOrEqualTo(bannerRect.bottom));
 
